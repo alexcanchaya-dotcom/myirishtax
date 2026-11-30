@@ -11,9 +11,10 @@ describe('sitemap lastmod and /rental-calculator noindex', () => {
 
   it('every sitemap URL has a YYYY-MM-DD lastmod no later than today', () => {
     expect(entries.length).toBeGreaterThanOrEqual(15);
+    const today = new Date().toISOString().slice(0, 10);
     for (const e of entries) {
       expect(e.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(e.lastModified! <= '2026-10-23').toBe(true);
+      expect(e.lastModified! <= today).toBe(true);
     }
     expect(entries.find((e) => e.url.endsWith('/exit-tax-ireland'))?.lastModified).toBe('2026-10-21');
   });

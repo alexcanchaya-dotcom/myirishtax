@@ -54,8 +54,8 @@ const CONFIRMED: Array<[string, unknown, unknown]> = [
   ['prsi.creditTopWeekly (unchanged, DSP Class A page)', BUDGET_2027.prsi.creditTopWeekly, 424],
   ['prsi.classSMinimum (unchanged, DSP PRSI page)', BUDGET_2027.prsi.classSMinimum, 650],
   ['sources.prsi', BUDGET_2027.sources.prsi, 'https://www.irishstatutebook.ie/eli/2024/act/24/section/3/enacted/en/html'],
-  ['figuresCheckedOn', BUDGET_2027.figuresCheckedOn, '20 Oct 2026'],
-  ['figuresCheckedOnIso', BUDGET_2027.figuresCheckedOnIso, '2026-10-20'],
+  ['figuresCheckedOn', BUDGET_2027.figuresCheckedOn, '30 Nov 2026'],
+  ['figuresCheckedOnIso', BUDGET_2027.figuresCheckedOnIso, '2026-11-30'],
   ['sources.financeBill (Oireachtas, Bill No. 98 of 2026)', BUDGET_2027.sources.financeBill, 'https://www.oireachtas.ie/en/bills/bill/2026/98/'],
   ['singleOnly (off: Finance (No. 2) Bill 2026 s.3 confirms the couple and one-parent figures)', BUDGET_2027.singleOnly, false],
   ['status', BUDGET_2027.status, 'confirmed'],
@@ -186,7 +186,7 @@ describe('/budget-2027 confirmed', () => {
     expect(html).toMatch(/a week better off/);
     expect(html).toContain('Difference a week');
     expect(html).toMatch(/<table/);
-    expect(html).toContain('Figures checked: 20 Oct 2026.');
+    expect(html).toContain('Figures checked: 30 Nov 2026.');
     expect(html).not.toContain('The figures are coming');
     expect(html).toContain('4.5% from 1 October 2027');
     expect(html).toContain('€70,044');
@@ -224,6 +224,10 @@ describe('/budget-2027 confirmed', () => {
   it('lists the Finance Bill as a source', () => {
     expect(html).toContain('href="https://www.oireachtas.ie/en/bills/bill/2026/98/"');
     expect(html).toContain('Finance (No. 2) Bill 2026</a>');
+    expect(html).toContain('passed the Dáil on 25 Nov 2026');
+    expect(html).toContain('awaiting the Seanad and enactment');
+    expect(html).toContain('It is not law yet, so the figures could still change before it becomes law.');
+    expect(html).not.toContain('The Dáil and Seanad can still change it.');
   });
 
   it('the compare widget offers single, single parent and married', () => {
@@ -239,6 +243,6 @@ describe('/budget-2027 confirmed', () => {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const sitemap = require('../../app/sitemap').default as () => { url: string; lastModified?: string }[];
     const e = sitemap().find((x) => x.url.endsWith('/budget-2027'));
-    expect(e?.lastModified).toBe('2026-10-20');
+    expect(e?.lastModified).toBe('2026-11-30');
   });
 });

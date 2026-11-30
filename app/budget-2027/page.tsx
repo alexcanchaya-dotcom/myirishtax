@@ -236,8 +236,8 @@ export default function Budget2027Page() {
             {b.sources.speech || b.sources.prsi ? '.' : ''}
           </p>
           <p>
-            The Finance (No. 2) Bill 2026 puts these figures into law once it is passed, as the Finance Act. The Dáil
-            and Seanad can still change it.
+            The Finance (No. 2) Bill 2026 passed the Dáil on 25 Nov 2026. It is awaiting the Seanad and enactment. It
+            is not law yet, so the figures could still change before it becomes law.
           </p>
           {headline ? (
             <p className="text-ink">
