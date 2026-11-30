@@ -13,8 +13,8 @@ export const BUDGET_2027 = {
   // 20 Oct 2026: Finance (No. 2) Bill 2026 s.3 confirms them, so 2027 is on for everyone (single, single parents,
   // married / civil partners). Setting this back to true makes the engine, API and UI refuse couples and one-parent for 2027 again.
   singleOnly: false as boolean,
-  figuresCheckedOn: '20 Oct 2026' as Pending<string>, // [[FIGURES_CHECKED_DATE]] shown as text
-  figuresCheckedOnIso: '2026-10-20' as Pending<string>, // same date as YYYY-MM-DD, used for the sitemap lastmod of /budget-2027
+  figuresCheckedOn: '30 Nov 2026' as Pending<string>, // [[FIGURES_CHECKED_DATE]] shown as text; wording/status re-checked 30 Nov 2026 after Dáil passage (figures unchanged)
+  figuresCheckedOnIso: '2026-11-30' as Pending<string>, // same date as YYYY-MM-DD, used for the sitemap lastmod of /budget-2027
   startDate: '1 January 2027' as Pending<string>, // [[2027_START_DATE]] TPC p.4 (most changes)
   sources: {
     speech: 'https://www.gov.ie/en/department-of-finance/speeches/statement-by-minister-harris-on-budget-2027/' as Pending<string>, // [[LINK_BUDGET_2027_SPEECH]]
