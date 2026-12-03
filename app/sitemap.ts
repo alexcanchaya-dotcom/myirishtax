@@ -12,6 +12,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/cookies': '2026-09-29',
   '/disclaimer': '2026-10-07',
   '/contractor-calculator': '2026-10-10',
+  '/contractor-vs-employee': '2026-12-03',
   '/redundancy-calculator': '2026-10-07',
   '/auto-enrolment-calculator': '2026-10-10',
   '/rent-tax-credit': '2026-10-10',

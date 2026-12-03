@@ -6,6 +6,7 @@ export type CalculatorKey =
   | 'auto-enrolment'
   | 'rent-credit'
   | 'contractor'
+  | 'contractor-vs-employee'
   | 'redundancy'
   | 'payslip-october-prsi'
   | 'rent-a-room'
@@ -35,6 +36,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/contractor-calculator',
     label: 'Contractor',
     blurb: 'Self-employed tax and Class S PRSI.',
+  },
+  {
+    key: 'contractor-vs-employee',
+    href: '/contractor-vs-employee',
+    label: 'Contractor vs employee',
+    blurb: 'Same gross as PAYE or as a sole trader.',
   },
   {
     key: 'redundancy',

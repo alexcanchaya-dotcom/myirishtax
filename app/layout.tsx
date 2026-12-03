@@ -84,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <ul className="mt-3 space-y-2 text-sm text-ink">
                     <li><Link href="/" className="hover:text-brand-700">PAYE take-home</Link></li>
                     <li><Link href="/contractor-calculator" className="hover:text-brand-700">Contractor</Link></li>
+                    <li><Link href="/contractor-vs-employee" className="hover:text-brand-700">Contractor vs employee</Link></li>
                     <li><Link href="/rent-tax-credit" className="hover:text-brand-700">Rent tax credit</Link></li>
                     <li><Link href="/rent-a-room-relief" className="hover:text-brand-700">Rent-a-Room Relief</Link></li>
                     <li><Link href="/redundancy-calculator" className="hover:text-brand-700">Redundancy</Link></li>
