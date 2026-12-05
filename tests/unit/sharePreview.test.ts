@@ -24,6 +24,7 @@ const PAGES: Array<[string, string]> = [
   ['app/redundancy-calculator/page.tsx', '/redundancy-calculator'],
   ['app/rent-a-room-relief/page.tsx', '/rent-a-room-relief'],
   ['app/rent-tax-credit/page.tsx', '/rent-tax-credit'],
+  ['app/remote-working-relief/page.tsx', '/remote-working-relief'],
   ['app/rental-calculator/page.tsx', '/rental-calculator'],
   ['app/second-income-form-12/page.tsx', '/second-income-form-12'],
   ['app/small-benefit-exemption/page.tsx', '/small-benefit-exemption'],

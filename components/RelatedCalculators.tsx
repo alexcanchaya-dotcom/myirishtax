@@ -16,7 +16,8 @@ export type CalculatorKey =
   | 'second-income'
   | 'small-benefit'
   | 'leaving-ireland'
-  | 'paye-refund-check';
+  | 'paye-refund-check'
+  | 'remote-working';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -95,6 +96,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/tax-back-leaving-ireland',
     label: 'Tax back when leaving Ireland',
     blurb: 'Claim your refund when you move abroad.',
+  },
+  {
+    key: 'remote-working',
+    href: '/remote-working-relief',
+    label: 'Working from home tax relief',
+    blurb: 'Remote Working Relief and the €3.20 daily allowance.',
   },
 ];
 
