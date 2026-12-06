@@ -92,19 +92,40 @@ export default function RemoteWorkingReliefClient() {
         />
       </div>
 
-      <section className="card mt-6 space-y-3 text-sm text-ink">
+      <section aria-live="polite" className="card mt-6 space-y-3 text-sm text-ink">
         <h2 className="text-lg font-semibold">Your estimate</h2>
+        {r.daysCapped ? (
+          <p>
+            This estimate uses 365 days, the number of days in 2026. Extra days are left out. Revenue
+            also says not to count weekends, public holidays or annual leave unless you had to work
+            those days.
+          </p>
+        ) : null}
         <p>Bills counted for those days: {euro(r.apportionedBills)}</p>
-        {r.employerPaid > 0 ? <p>Less employer payment: {euro(r.afterEmployer)}</p> : null}
+        {r.employerPaid > 0 ? (
+          <p>
+            After deducting the employer payment of {euro(r.employerPaid)}: {euro(r.afterEmployer)}
+          </p>
+        ) : null}
+        {r.employerPaid > 0 && r.afterEmployer === 0 ? (
+          <p>
+            The employer payment is at least the bills counted for those days, so there is no Remote
+            Working Relief to claim.
+          </p>
+        ) : null}
         <p>Allowable cost (30%): {euro(r.allowableCost)}</p>
-        <p className="font-serif text-2xl">Income tax you may get back: {euro(r.taxRelief)}</p>
+        <p className="font-serif text-2xl">
+          Income tax you may get back{taxRate === '0.2' ? ' (at 20%)' : ' (at 40%)'}: {euro(r.taxRelief)}
+        </p>
         <p className="text-ink-muted">
           Your employer may pay up to {euro(r.taxFreeEmployerAllowance)} tax-free for these{' '}
-          {r.remoteDays} days ({euro(REMOTE_WORKING_DAILY_ALLOWANCE)} × each day).{' '}
-          {r.employerTaxableExcess > 0
-            ? `Any amount above that, ${euro(r.employerTaxableExcess)} here, is taxable.`
-            : null}
+          {r.remoteDays} days ({euro(REMOTE_WORKING_DAILY_ALLOWANCE)} × each day).
         </p>
+        {r.employerTaxableExcess > 0 ? (
+          <p>
+            Any employer payment above that, {euro(r.employerTaxableExcess)} here, is taxable.
+          </p>
+        ) : null}
       </section>
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-ink-muted">
