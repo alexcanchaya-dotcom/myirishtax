@@ -35,11 +35,20 @@ export default function MedicalExpensesReliefClient() {
   const [nursingHomeFees, setNursingHomeFees] = useState(3_000);
   const [income, setIncome] = useState(60_000);
   const [spouseIncome, setSpouseIncome] = useState(0);
+  const [incomeTaxPaid, setIncomeTaxPaid] = useState(0);
   const [household, setHousehold] = useState<Household>('single');
 
   const r = useMemo(
-    () => calculateMedicalExpensesRelief({ otherExpenses, nursingHomeFees, income, spouseIncome, household }),
-    [otherExpenses, nursingHomeFees, income, spouseIncome, household],
+    () => calculateMedicalExpensesRelief({
+        otherExpenses,
+        nursingHomeFees,
+        income,
+        spouseIncome,
+        household,
+        // Empty or 0 means "not entered": no cap is applied.
+        incomeTaxPaid: incomeTaxPaid > 0 ? incomeTaxPaid : undefined,
+      }),
+    [otherExpenses, nursingHomeFees, income, spouseIncome, household, incomeTaxPaid],
   );
 
   const twoIncomes = household === 'married-two-incomes';
@@ -105,6 +114,13 @@ export default function MedicalExpensesReliefClient() {
             hint="Used for the increased standard rate band: €53,000 plus the lower of €35,000 or the lower earner's income."
           />
         ) : null}
+        <CalculatorInput
+          label="Income tax you paid for the year (optional)"
+          value={incomeTaxPaid}
+          onChange={setIncomeTaxPaid}
+          prefix="€"
+          hint="After tax credits, from your payslips or Revenue myAccount. If you enter it, the refund will not be more than this. Leave empty if you do not know."
+        />
       </div>
 
       <section aria-live="polite" className="card mt-6 space-y-3 text-sm text-ink">
@@ -137,9 +153,17 @@ export default function MedicalExpensesReliefClient() {
           </p>
         ) : null}
         <p className="font-serif text-2xl">Income tax you may get back: {euro(r.totalRelief)}</p>
+        {r.cappedByTaxPaid ? (
+          <p>
+            The relief due is {euro(r.reliefBeforeCap)}, but you paid only {euro(incomeTaxPaid)} income
+            tax, and Revenue gives this relief as a refund of tax paid. So the refund is limited to{' '}
+            {euro(r.totalRelief)}. {euro(r.reliefLostToCap)} of the relief is not refunded.
+          </p>
+        ) : null}
         <p className="text-ink-muted">
-          The refund cannot be more than the income tax you paid for the year. If your income tax after
-          credits is low, you may get back less than this.
+          {incomeTaxPaid > 0
+            ? 'You entered the income tax you paid, so the refund is limited to that amount.'
+            : 'You did not enter the income tax you paid, so no limit is applied. The refund cannot be more than the income tax you paid for the year, so add it above if your tax bill is low.'}
         </p>
       </section>
 
@@ -198,8 +222,8 @@ export default function MedicalExpensesReliefClient() {
         <h2 className="text-xl font-semibold text-ink">What this estimate does not cover</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            The limit set by the income tax you paid. Tax credits can bring your income tax down, and
-            the refund cannot be more than the income tax paid.
+            Working out your income tax after credits. You can enter the income tax you paid to limit the
+            refund. Revenue says you must have paid tax in the year to benefit.
           </li>
           <li>
             Age exemption limits and marginal relief for people aged 65 or over, and pension

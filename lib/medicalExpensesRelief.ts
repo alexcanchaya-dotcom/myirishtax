@@ -24,7 +24,8 @@
  * - Revenue, "How do you claim health expenses?": claim within the four-year rule; keep receipts six years.
  *   https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/health-expenses/how-do-you-claim-health-expenses.aspx
  *
- * Limits: income tax only (not USC or PRSI). Does not model age exemption / marginal relief, pension
+ * Limits: income tax only (not USC or PRSI). The refund is capped at income tax paid only when that is entered
+ * (Revenue: relief is a tax refund; you must have paid tax in the year). Does not model age exemption / marginal relief, pension
  * contributions, or the non-transferable second-earner band between spouses.
  */
 
@@ -51,6 +52,12 @@ export type MedicalExpensesInput = {
   household: Household;
   /** Married with two incomes only: the other spouse's income. */
   spouseIncome?: number;
+  /**
+   * Optional: income tax paid for the year (after credits). Revenue gives health expenses relief "by way of a
+   * tax refund. To benefit, you must have paid tax in the relevant year", so the refund cannot be more than this.
+   * Leave undefined when not known: no cap is applied. 0 is a real value (no tax paid, no refund).
+   */
+  incomeTaxPaid?: number;
 };
 
 export type MedicalExpensesResult = {
@@ -68,6 +75,13 @@ export type MedicalExpensesResult = {
   nursingRelief: number;
   nursingHigherRateRelief: number;
   nursingStandardRateRelief: number;
+  /** Relief due before any cap for income tax paid. */
+  reliefBeforeCap: number;
+  /** True when an income tax paid figure was given and it limited the refund. */
+  cappedByTaxPaid: boolean;
+  /** Relief that cannot be refunded because it is more than the income tax paid. */
+  reliefLostToCap: number;
+  /** The refund: relief due, limited to income tax paid when that was given. */
   totalRelief: number;
 };
 
@@ -114,6 +128,10 @@ export function calculateMedicalExpensesRelief(input: MedicalExpensesInput): Med
   const nursingRelief =
     nursingAtHigherRate * HEALTH_EXPENSES_HIGHER_RATE + nursingAtStandardRate * HEALTH_EXPENSES_STANDARD_RATE;
   const otherRelief = otherExpenses * HEALTH_EXPENSES_STANDARD_RATE;
+  const reliefBeforeCap = roundEuro(nursingRelief + otherRelief);
+  const taxPaid = input.incomeTaxPaid;
+  const hasTaxPaid = taxPaid !== undefined && Number.isFinite(taxPaid);
+  const totalRelief = hasTaxPaid ? Math.min(reliefBeforeCap, roundEuro(clean(taxPaid))) : reliefBeforeCap;
   return {
     otherExpenses,
     nursingHomeFees,
@@ -126,6 +144,9 @@ export function calculateMedicalExpensesRelief(input: MedicalExpensesInput): Med
     nursingRelief: roundEuro(nursingRelief),
     nursingHigherRateRelief: roundEuro(nursingAtHigherRate * HEALTH_EXPENSES_HIGHER_RATE),
     nursingStandardRateRelief: roundEuro(nursingAtStandardRate * HEALTH_EXPENSES_STANDARD_RATE),
-    totalRelief: roundEuro(nursingRelief + otherRelief),
+    reliefBeforeCap,
+    cappedByTaxPaid: totalRelief < reliefBeforeCap,
+    reliefLostToCap: roundEuro(reliefBeforeCap - totalRelief),
+    totalRelief,
   };
 }

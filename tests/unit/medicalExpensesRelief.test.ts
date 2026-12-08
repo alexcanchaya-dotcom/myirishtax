@@ -166,6 +166,59 @@ describe('medical (health) expenses relief', () => {
     expect(r.totalRelief).toBe(20.01);
   });
 
+  it('caps the refund at income tax paid when given, and reports what was lost', () => {
+    const base = { otherExpenses: 2_000, nursingHomeFees: 3_000, income: 60_000, household: 'single' as const };
+    const none = calculateMedicalExpensesRelief(base);
+    expect(none.reliefBeforeCap).toBe(1_600);
+    expect(none.cappedByTaxPaid).toBe(false);
+    const high = calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: 11_200 });
+    expect(high.totalRelief).toBe(1_600);
+    expect(high.cappedByTaxPaid).toBe(false);
+    expect(high.reliefLostToCap).toBe(0);
+    const low = calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: 900 });
+    expect(low.reliefBeforeCap).toBe(1_600);
+    expect(low.totalRelief).toBe(900);
+    expect(low.cappedByTaxPaid).toBe(true);
+    expect(low.reliefLostToCap).toBe(700);
+    const exact = calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: 1_600 });
+    expect(exact.totalRelief).toBe(1_600);
+    expect(exact.cappedByTaxPaid).toBe(false);
+  });
+
+  it('income tax paid of 0 means no refund; negative or NaN is treated as 0; undefined means no cap', () => {
+    const base = { otherExpenses: 1_000, nursingHomeFees: 0, income: 30_000, household: 'single' as const };
+    expect(calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: 0 }).totalRelief).toBe(0);
+    expect(calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: -50 }).totalRelief).toBe(0);
+    expect(calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: Number.NaN }).totalRelief).toBe(200);
+    expect(calculateMedicalExpensesRelief({ ...base, incomeTaxPaid: undefined }).totalRelief).toBe(200);
+  });
+
+  it('Revenue Example 2 is not capped by the €5,450 income tax paid in the example', () => {
+    const r = calculateMedicalExpensesRelief({
+      otherExpenses: 1_000,
+      nursingHomeFees: 9_000,
+      income: 46_000,
+      household: 'single',
+      incomeTaxPaid: 5_450,
+    });
+    expect(r.totalRelief).toBe(2_400);
+  });
+
+  it('nursing home fees exactly equal to income above the cut-off all get 40%', () => {
+    const r = calculateMedicalExpensesRelief({ otherExpenses: 0, nursingHomeFees: 6_000, income: 50_000, household: 'single' });
+    expect(r.nursingAtHigherRate).toBe(6_000);
+    expect(r.nursingAtStandardRate).toBe(0);
+    expect(r.totalRelief).toBe(2_400);
+  });
+
+  it('page shows the income tax paid input and the cap note', () => {
+    const client = read('app/medical-expenses-relief/MedicalExpensesReliefClient.tsx');
+    expect(client).toContain('Income tax you paid for the year (optional)');
+    expect(client).toContain('incomeTaxPaid: incomeTaxPaid > 0 ? incomeTaxPaid : undefined');
+    expect(client).toContain('Revenue gives this relief as a refund of tax paid');
+    expect(client).toContain('no limit is applied');
+  });
+
   it('page wiring: meta, OG tags, canonical, trust strip, related box, sitemap, menu, footer', () => {
     const page = read('app/medical-expenses-relief/page.tsx');
     const client = read('app/medical-expenses-relief/MedicalExpensesReliefClient.tsx');
