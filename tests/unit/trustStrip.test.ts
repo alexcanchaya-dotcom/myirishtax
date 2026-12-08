@@ -13,6 +13,7 @@ const PAGES = [
   'app/rent-tax-credit/RentTaxCreditClient.tsx',
   'app/small-benefit-exemption/page.tsx',
   'app/second-income-form-12/page.tsx',
+  'app/help-to-buy-calculator/HelpToBuyClient.tsx',
 ];
 
 describe('trust strip', () => {
