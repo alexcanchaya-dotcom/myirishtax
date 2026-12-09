@@ -11,7 +11,7 @@ import { projectDeemedDisposal } from '@/lib/deemedDisposal';
 
 const EBRIEF_016 = 'https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0162026.aspx';
 const TDM_27_01A_02 =
-  'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-27/27-01a-02-20210906132652.pdf';
+  'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-27/27-01a-02.pdf';
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 const euro = (n: number) => `€${Math.round(n).toLocaleString('en-IE')}`;
 
@@ -46,7 +46,7 @@ export default function DeemedDisposalClient() {
           <table className="mt-3 w-full text-sm">
             <thead>
               <tr className="text-left text-ink-muted">
-                <th className="py-2">Year</th><th className="py-2 text-right">Value</th><th className="py-2 text-right">Gain taxed</th><th className="py-2 text-right">Tax (38%)</th>
+                <th className="py-2">Year</th><th className="py-2 text-right">Value</th><th className="py-2 text-right">Gain since you bought</th><th className="py-2 text-right">Tax at 38%</th><th className="py-2 text-right">Less earlier tax</th><th className="py-2 text-right">Tax to pay</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -55,7 +55,9 @@ export default function DeemedDisposalClient() {
                   <td className="py-2">{e.year}</td>
                   <td className="py-2 text-right tabular-nums">{euro(e.value)}</td>
                   <td className="py-2 text-right tabular-nums">{euro(e.gain)}</td>
-                  <td className="py-2 text-right tabular-nums">{euro(e.tax)}</td>
+                  <td className="py-2 text-right tabular-nums">{euro(e.taxBeforeCredit)}</td>
+                  <td className="py-2 text-right tabular-nums">{euro(e.credit)}</td>
+                  <td className="py-2 text-right tabular-nums">{e.tax < 0 ? `Repaid ${euro(-e.tax)}` : euro(e.tax)}</td>
                 </tr>
               ))}
             </tbody>
@@ -77,7 +79,12 @@ export default function DeemedDisposalClient() {
         <ul className="list-disc space-y-2 pl-5">
           <li>Exit tax at 38%, the rate for individuals since 1 January 2026. A cut to 35% is proposed in the Finance (No. 2) Bill 2026 but is not law yet, so it is not used here. See the <Link href="/exit-tax-ireland" className={link}>exit tax guide</Link>.</li>
           <li>Steady growth each year, no extra contributions, no dividends, and deemed-disposal tax paid from other money.</li>
-          <li>Losses cannot be offset against exit tax, and the CGT annual exemption does not apply.</li>
+          <li>
+            Each 8th anniversary is taxed on the gain since you bought. Revenue disregards the earlier 8-year event when
+            working out the next gain, and any exit tax you already paid is set off against it. If the fund has fallen
+            since the last anniversary, the overpaid tax is repaid.
+          </li>
+          <li>A loss gets no relief: it cannot be set against other gains or income, and the CGT annual exemption does not apply.</li>
         </ul>
       </section>
 
