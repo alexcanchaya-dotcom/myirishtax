@@ -16,7 +16,8 @@ export type CalculatorKey =
   | 'second-income'
   | 'small-benefit'
   | 'leaving-ireland'
-  | 'paye-refund-check';
+  | 'paye-refund-check'
+  | 'tuition-fees';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -95,6 +96,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/tax-back-leaving-ireland',
     label: 'Tax back when leaving Ireland',
     blurb: 'Claim your refund when you move abroad.',
+  },
+  {
+    key: 'tuition-fees',
+    href: '/tuition-fees-relief',
+    label: 'Tuition fees relief',
+    blurb: '20% back on college fees, after the disregard.',
   },
 ];
 

@@ -27,6 +27,7 @@ describe('guides link to the calculators and other guides', () => {
       '/second-income-form-12',
       '/small-benefit-exemption',
       '/exit-tax-ireland',
+      '/tuition-fees-relief',
     ]) {
       expect(rel).toContain(`href: '${href}'`);
     }
