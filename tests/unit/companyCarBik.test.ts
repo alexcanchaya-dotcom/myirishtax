@@ -104,6 +104,41 @@ describe('company car BIK 2026', () => {
     expect(r.notionalPay).toBe(700);
   });
 
+  it("matches Revenue Examples 1 to 3: Original Market Value is the Irish price, and a purchase discount reduces it (€25,000 at 90% = €22,500)", () => {
+    // Example 1: second-hand car originally worth €25,000 → OMV €25,000 (no discount).
+    expect(calculateCompanyCarBik({ omv: 25_000, co2: 105, businessKm: 22_000 }).omv).toBe(25_000);
+    // Example 2: imported car, Irish value at first registration €25,000 → OMV €25,000 (the foreign €27,000 is ignored).
+    expect(calculateCompanyCarBik({ omv: 25_000, co2: 105, businessKm: 22_000 }).omvEntered).toBe(25_000);
+    // Example 3: €25,000 cars with a 10% discount an ordinary retail customer would get → €22,500.
+    const r = calculateCompanyCarBik({ omv: 25_000, purchaseDiscountPct: 10, co2: 105, businessKm: 22_000 });
+    expect(r.omv).toBe(22_500);
+    expect(r.omvEntered).toBe(25_000);
+    // Then the usual 2026 steps: €22,500 − €10,000 = €12,500 at 30% = €3,750.
+    expect(r.reducedOmv).toBe(12_500);
+    expect(r.cashEquivalent).toBe(3_750);
+  });
+
+  it('keeps the discount between 0% and 100% and treats blank or negative as none', () => {
+    expect(calculateCompanyCarBik({ omv: 30_000, purchaseDiscountPct: -5, co2: 105, businessKm: 22_000 }).omv).toBe(30_000);
+    expect(calculateCompanyCarBik({ omv: 30_000, purchaseDiscountPct: Number.NaN, co2: 105, businessKm: 22_000 }).omv).toBe(30_000);
+    const full = calculateCompanyCarBik({ omv: 30_000, purchaseDiscountPct: 250, co2: 105, businessKm: 22_000 });
+    expect(full.discountPct).toBe(100);
+    expect(full.omv).toBe(0);
+    expect(full.notionalPay).toBe(0);
+  });
+
+  it('Revenue Example 5 (category E) is unchanged by a 0% discount and the electric reduction needs 0 g/km', () => {
+    const e = calculateCompanyCarBik({ omv: 50_000, co2: 195, businessKm: 24_000, isElectric: true });
+    expect(e.evReduction).toBe(0);
+    expect(e.notionalPay).toBe(18_750);
+  });
+
+  it('page offers a purchase discount input with the 10% guidance', () => {
+    const client = read('app/company-car-bik/CompanyCarBikClient.tsx');
+    expect(client).toContain('Discount you got when the car was bought (%)');
+    expect(client).toContain('usually no more than 10%');
+  });
+
   it('does not give the electric-car reduction to a hybrid, even if marked electric', () => {
     const r = calculateCompanyCarBik({
       omv: 55_000,

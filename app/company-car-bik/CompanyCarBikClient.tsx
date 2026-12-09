@@ -29,6 +29,7 @@ const pct = (n: number) => `${(n * 100).toLocaleString('en-IE', { maximumFractio
 export default function CompanyCarBikClient() {
   // Revenue Example 6 (2026 electric car) so the official figures can be checked on sight.
   const [omv, setOmv] = useState(55_000);
+  const [discountPct, setDiscountPct] = useState(0);
   const [co2, setCo2] = useState(0);
   const [businessKm, setBusinessKm] = useState(23_000);
   const [isElectric, setIsElectric] = useState<'yes' | 'no'>('yes');
@@ -40,6 +41,7 @@ export default function CompanyCarBikClient() {
     () =>
       calculateCompanyCarBik({
         omv,
+        purchaseDiscountPct: discountPct,
         co2,
         businessKm,
         isElectric: isElectric === 'yes',
@@ -47,7 +49,7 @@ export default function CompanyCarBikClient() {
         purchaseContribution,
         taxRate: taxRate === '0.2' ? 0.2 : 0.4,
       }),
-    [omv, co2, businessKm, isElectric, runningContribution, purchaseContribution, taxRate],
+    [omv, discountPct, co2, businessKm, isElectric, runningContribution, purchaseContribution, taxRate],
   );
 
   const electricIgnored = isElectric === 'yes' && r.co2 > 0;
@@ -76,6 +78,12 @@ export default function CompanyCarBikClient() {
           onChange={setOmv}
           prefix="€"
           hint="The Irish list price when the car was first registered, including VAT and VRT. Use this even if the car was bought second-hand."
+        />
+        <CalculatorInput
+          label="Discount you got when the car was bought (%)"
+          value={discountPct}
+          onChange={setDiscountPct}
+          hint="Optional. Revenue allows the Original Market Value to be cut by the discount an ordinary customer would get, usually no more than 10%. For an imported car, use the Irish value on the date of first registration. Leave empty for no discount."
         />
         <CalculatorInput
           label="CO2 emissions"
@@ -137,6 +145,15 @@ export default function CompanyCarBikClient() {
           <p>
             The electric-car reduction is not applied, because hybrids and other cars above 0 g/km
             do not qualify.
+          </p>
+        ) : null}
+        {r.discountPct > 0 ? (
+          <p>
+            Original Market Value after the {r.discountPct}% purchase discount: {euro(r.omv)} (from{' '}
+            {euro(r.omvEntered)}).
+            {r.discountPct > 10
+              ? ' Revenue says the discount is usually no more than 10%. A higher discount is allowed only where an ordinary retail customer could get it.'
+              : ''}
           </p>
         ) : null}
         <p>

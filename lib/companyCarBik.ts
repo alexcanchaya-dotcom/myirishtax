@@ -43,7 +43,14 @@ export const BIK_RATES_2026: { minKm: number; maxKm: number | null; rates: Recor
 ];
 
 export type CompanyCarBikInput = {
+  /** Original Market Value: the Irish list price at first registration, including VAT and VRT. */
   omv: number;
+  /**
+   * Purchase discount, as a percentage of the Original Market Value (Revenue example 3: €25,000 less 15% fleet
+   * discount, taken as the 10% an ordinary retail customer would get, gives €22,500). Revenue says the discount
+   * is usually no more than 10%; higher only where it is available to an ordinary retail customer.
+   */
+  purchaseDiscountPct?: number;
   /** Official CO2 emissions in g/km. 0 g/km is category A1. */
   co2: number;
   businessKm: number;
@@ -61,6 +68,10 @@ export type CompanyCarBikInput = {
 };
 
 export type CompanyCarBikResult = {
+  /** Original Market Value as entered, before any purchase discount. */
+  omvEntered: number;
+  discountPct: number;
+  /** Original Market Value after the purchase discount, before the 2026 reductions. */
   omv: number;
   co2: number;
   businessKm: number;
@@ -107,7 +118,9 @@ export function rateFor(category: VehicleCategory, businessKm: number): number {
 }
 
 export function calculateCompanyCarBik(input: CompanyCarBikInput): CompanyCarBikResult {
-  const omv = clean(input.omv);
+  const omvEntered = clean(input.omv);
+  const discountPct = Math.min(100, clean(input.purchaseDiscountPct));
+  const omv = roundEuro(omvEntered * (1 - discountPct / 100));
   const co2 = clean(input.co2);
   const businessKm = Math.floor(clean(input.businessKm));
   const category = categoryFromCo2(co2);
@@ -125,6 +138,8 @@ export function calculateCompanyCarBik(input: CompanyCarBikInput): CompanyCarBik
   const notionalPay = roundEuro(Math.max(0, cashEquivalent - runningContribution - purchaseContribution));
 
   return {
+    omvEntered,
+    discountPct,
     omv,
     co2,
     businessKm,
