@@ -90,6 +90,26 @@ describe('Help to Buy', () => {
     expect(r.refund).toBe(30_000);
   });
 
+  it('edge cases: 10% equals the cap at €350,000 (new limit), cents are rounded, and each limit is named', () => {
+    const tie = calculateHelpToBuy({ purchaseValue: 350_000, incomeTaxPaid: 90_000, dirtPaid: 0, period: NEW });
+    expect(tie.tenPercent).toBe(35_000);
+    expect(tie.refund).toBe(35_000);
+    const cents = calculateHelpToBuy({ purchaseValue: 333_333.33, incomeTaxPaid: 90_000, dirtPaid: 0, period: NEW });
+    expect(cents.tenPercent).toBe(33_333.33);
+    expect(cents.refund).toBe(33_333.33);
+    expect(calculateHelpToBuy({ purchaseValue: 450_000, incomeTaxPaid: 12_345.67, dirtPaid: 0.5, period: NEW }).refund).toBe(12_346.17);
+    expect(calculateHelpToBuy({ purchaseValue: 450_000, incomeTaxPaid: 40_000, dirtPaid: 0, period: OLD }).limitedBy).toBe('cap');
+    expect(calculateHelpToBuy({ purchaseValue: 200_000, incomeTaxPaid: 40_000, dirtPaid: 0, period: NEW }).limitedBy).toBe('ten-percent');
+  });
+
+  it('an unknown period falls back to the current €35,000 cap, and DIRT alone can give a refund', () => {
+    const r = calculateHelpToBuy({ purchaseValue: 400_000, incomeTaxPaid: 0, dirtPaid: 3_000, period: 'bad' as never });
+    expect(r.cap).toBe(35_000);
+    expect(r.fromIncomeTax).toBe(0);
+    expect(r.fromDirt).toBe(3_000);
+    expect(r.refund).toBe(3_000);
+  });
+
   it('treats zero, negative and non-numeric inputs as 0', () => {
     expect(calculateHelpToBuy({ purchaseValue: 0, incomeTaxPaid: 10_000, dirtPaid: 0, period: NEW }).refund).toBe(0);
     expect(calculateHelpToBuy({ purchaseValue: -5, incomeTaxPaid: 10_000, dirtPaid: 0, period: NEW }).eligibleByPrice).toBe(false);
