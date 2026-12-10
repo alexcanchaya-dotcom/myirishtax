@@ -5,7 +5,7 @@ import { pageMeta } from '@/lib/pageMeta';
 export const metadata = pageMeta({
   title: 'About MyIrishTax',
   description:
-    'MyIrishTax is a free Irish take-home pay calculator built by Aleksander Canchaya. Estimates from published Revenue and gov.ie rates; not financial or tax advice.',
+    'MyIrishTax is a free Irish take-home pay calculator. Estimates from published Revenue and gov.ie rates; not financial or tax advice.',
   path: '/about',
 });
 
@@ -18,9 +18,9 @@ export default function AboutPage() {
 
       <div className="space-y-10 text-base leading-relaxed text-ink-muted">
         <section>
-          <h2 className="text-xl font-semibold text-ink">Aleksander Canchaya</h2>
+          <h2 className="text-xl font-semibold text-ink">Who runs MyIrishTax</h2>
           <p className="mt-3">
-            Aleksander built MyIrishTax so people in Ireland can see a clear take-home estimate
+            MyIrishTax (site operator) built this site so people in Ireland can see a clear take-home estimate
             without signing up. The figures come from published Revenue and gov.ie rates and are
             estimates only. They are not financial or tax advice.
           </p>
