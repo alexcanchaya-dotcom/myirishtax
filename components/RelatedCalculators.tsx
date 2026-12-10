@@ -16,7 +16,8 @@ export type CalculatorKey =
   | 'second-income'
   | 'small-benefit'
   | 'leaving-ireland'
-  | 'paye-refund-check';
+  | 'paye-refund-check'
+  | 'company-car-bik';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -95,6 +96,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/tax-back-leaving-ireland',
     label: 'Tax back when leaving Ireland',
     blurb: 'Claim your refund when you move abroad.',
+  },
+  {
+    key: 'company-car-bik',
+    href: '/company-car-bik',
+    label: 'Company car BIK',
+    blurb: 'Taxable benefit on an employer-provided car, 2026 rates.',
   },
 ];
 
