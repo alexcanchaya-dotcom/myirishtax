@@ -42,6 +42,7 @@ describe('number boxes (UX 1)', () => {
       'app/contractor-calculator/ContractorCalculatorClient.tsx',
       'app/auto-enrolment-calculator/AutoEnrolmentCalculatorClient.tsx',
       'app/rent-tax-credit/RentTaxCreditClient.tsx',
+      'app/tuition-fees-relief/TuitionFeesReliefClient.tsx',
     ]) {
       expect(read(p)).not.toContain('type="number"');
     }
