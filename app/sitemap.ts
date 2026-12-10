@@ -24,6 +24,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/emergency-tax-ireland': '2026-10-15',
   '/paye-refund-check': '2026-10-23',
   '/tax-back-leaving-ireland': '2026-10-23',
+  '/help-to-buy-calculator': '2026-12-07',
 };
 export const SITEMAP_PATHS = Object.keys(SITEMAP_LASTMOD);
 

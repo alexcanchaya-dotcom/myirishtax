@@ -16,6 +16,7 @@ const PAGES: Array<[string, string]> = [
   ['app/disclaimer/page.tsx', '/disclaimer'],
   ['app/exit-tax-ireland/page.tsx', '/exit-tax-ireland'],
   ['app/marginal-tax-rate-ireland/page.tsx', '/marginal-tax-rate-ireland'],
+  ['app/help-to-buy-calculator/page.tsx', '/help-to-buy-calculator'],
   ['app/emergency-tax-ireland/page.tsx', '/emergency-tax-ireland'],
   ['app/paye-refund-check/page.tsx', '/paye-refund-check'],
   ['app/tax-back-leaving-ireland/page.tsx', '/tax-back-leaving-ireland'],
