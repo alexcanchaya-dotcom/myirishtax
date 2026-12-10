@@ -13,6 +13,7 @@ export type CalculatorKey =
   | 'budget-2027'
   | 'emergency-tax'
   | 'exit-tax'
+  | 'deemed-disposal'
   | 'second-income'
   | 'small-benefit'
   | 'leaving-ireland'
@@ -83,6 +84,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/exit-tax-ireland',
     label: 'Exit tax (funds and ETFs)',
     blurb: 'Tax on fund gains and the 8-year rule.',
+  },
+  {
+    key: 'deemed-disposal',
+    href: '/deemed-disposal-calculator',
+    label: 'Deemed disposal calculator',
+    blurb: 'Exit tax every 8 years on ETFs and funds.',
   },
   {
     key: 'paye-refund-check',

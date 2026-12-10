@@ -88,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link href="/rent-a-room-relief" className="hover:text-brand-700">Rent-a-Room Relief</Link></li>
                     <li><Link href="/redundancy-calculator" className="hover:text-brand-700">Redundancy</Link></li>
                     <li><Link href="/auto-enrolment-calculator" className="hover:text-brand-700">Auto-enrolment</Link></li>
+                    <li><Link href="/deemed-disposal-calculator" className="hover:text-brand-700">Deemed disposal (ETFs)</Link></li>
                     <li><Link href="/rental-calculator" className="text-ink-muted hover:text-brand-700">Rental (coming soon)</Link></li>
                   </ul>
                   <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Guides</h3>

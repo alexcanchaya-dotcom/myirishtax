@@ -101,6 +101,13 @@ export default function ExitTaxIrelandPage() {
 
         <section>
           <h2 className={h2}>Deemed disposal: the 8-year rule</h2>
+          <p className="mt-2">
+            Try your own numbers in the{' '}
+            <Link href="/deemed-disposal-calculator" className={link}>
+              deemed disposal calculator
+            </Link>
+            .
+          </p>
           <p className="mt-3">
             Every {EXIT_TAX.deemedDisposalYears} years after you buy, you are taxed as if you had sold, even if you
             haven&apos;t. Budget 2027 did not change this.
