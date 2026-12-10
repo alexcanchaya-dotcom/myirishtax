@@ -63,3 +63,54 @@ export function splitTaxableGainByRate(
   }
   return { cgtDue: parts.reduce((sum, p) => sum + p.cgtDue, 0), parts };
 }
+
+export interface CGTPaymentDue {
+  /** Payment due date as YYYY-MM-DD (Irish calendar date). */
+  dueDate: string;
+  /** 'initial' = disposal 1 Jan to 30 Nov (due 15 Dec the same year); 'later' = December disposal (due 31 Jan the next year). */
+  period: 'initial' | 'later';
+}
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/**
+ * Revenue: CGT on disposals from 1 January to 30 November is due by 15 December of the same year;
+ * CGT on disposals from 1 to 31 December is due by 31 January of the following year.
+ * Uses the disposal's Irish calendar day. Returns null if there's no usable date.
+ */
+export function cgtPaymentDueDate(disposalDate?: string | null): CGTPaymentDue | null {
+  const day = irishDisposalDay(disposalDate);
+  if (day === null) return null;
+  const year = Number(day.slice(0, 4));
+  const month = Number(day.slice(5, 7));
+  const dom = Number(day.slice(8, 10));
+  if (!Number.isInteger(year) || month < 1 || month > 12 || dom < 1 || dom > 31) return null;
+  // Reject impossible days such as 30 February (round-trip through UTC).
+  const check = new Date(Date.UTC(year, month - 1, dom));
+  if (check.getUTCMonth() !== month - 1 || check.getUTCDate() !== dom) return null;
+  return month === 12
+    ? { dueDate: `${year + 1}-01-31`, period: 'later' }
+    : { dueDate: `${year}-12-15`, period: 'initial' };
+}
+
+/** '2027-01-31' -> '31 January 2027'. */
+export function formatIrishDate(day: string): string {
+  const [y, m, d] = day.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/** The two CGT payment deadlines that apply to disposals in a tax year. */
+export function cgtPaymentDueDatesForTaxYear(taxYear: number): {
+  /** Due date for disposals 1 Jan to 30 Nov of the tax year (15 December of the tax year). */
+  janToNov: string;
+  /** Due date for disposals 1 to 31 Dec of the tax year (31 January of the next year). */
+  december: string;
+} {
+  return {
+    janToNov: cgtPaymentDueDate(`${taxYear}-01-01`)!.dueDate,
+    december: cgtPaymentDueDate(`${taxYear}-12-31`)!.dueDate,
+  };
+}

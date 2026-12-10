@@ -17,6 +17,10 @@ import {
   Plus,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  cgtPaymentDueDatesForTaxYear,
+  formatIrishDate,
+} from "@/lib/taxEngine/cgtRate";
 
 interface PortfolioSummary {
   totalValue: number;
@@ -38,6 +42,15 @@ interface Holding {
   value: number;
   gain: number;
   gainPercent: number;
+}
+
+/** Revenue: 1 Jan to 30 Nov disposals are paid by 15 Dec the same year; December disposals by 31 Jan the next year. */
+function cgtDeadlineText(taxYear: number): string {
+  const due = cgtPaymentDueDatesForTaxYear(taxYear);
+  return (
+    `CGT on disposals from 1 January to 30 November ${taxYear} is due by ${formatIrishDate(due.janToNov)}. ` +
+    `CGT on December ${taxYear} disposals is due by ${formatIrishDate(due.december)}.`
+  );
 }
 
 export default function PortfolioPage() {
@@ -188,7 +201,7 @@ export default function PortfolioPage() {
               <h3 className="font-semibold text-gray-900 mb-1">Tax Year: {selectedYear}</h3>
               <p className="text-sm text-gray-700">
                 Viewing realized gains and CGT for tax year {selectedYear}.
-                CGT due by 15 December {selectedYear}.
+                {cgtDeadlineText(selectedYear)}
               </p>
               <p className="mt-1 text-sm text-gray-700">
                 Irish funds and most EU ETFs pay exit tax, not CGT.{" "}
