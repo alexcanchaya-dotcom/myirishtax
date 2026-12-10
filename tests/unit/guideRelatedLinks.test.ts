@@ -27,6 +27,7 @@ describe('guides link to the calculators and other guides', () => {
       '/second-income-form-12',
       '/small-benefit-exemption',
       '/exit-tax-ireland',
+      '/capital-gains-tax-calculator',
     ]) {
       expect(rel).toContain(`href: '${href}'`);
     }
