@@ -40,6 +40,7 @@ describe('number boxes (UX 1)', () => {
     for (const p of [
       'app/HomeClient.tsx',
       'app/contractor-calculator/ContractorCalculatorClient.tsx',
+      'app/contractor-vs-employee/ContractorVsEmployeeClient.tsx',
       'app/auto-enrolment-calculator/AutoEnrolmentCalculatorClient.tsx',
       'app/rent-tax-credit/RentTaxCreditClient.tsx',
     ]) {
