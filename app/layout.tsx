@@ -7,6 +7,9 @@ import Link from 'next/link';
 import { BUDGET_2027 } from '@/lib/config/taxYear2027';
 import { Analytics } from '@vercel/analytics/next';
 import { ConsentBanner } from '@/components/ConsentBanner';
+import { ConsentMode } from '@/components/ConsentMode';
+import { CookieSettingsLink } from '@/components/CookieSettingsLink';
+import { SiteAdvert } from '@/components/SiteAdvert';
 
 const sans = Source_Sans_3({
   subsets: ['latin'],
@@ -63,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SessionProvider>
           <NavBar />
           <div className="flex-1">{children}</div>
+          <SiteAdvert />
           <footer className="border-t border-line bg-white">
             <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
               <div className="grid gap-10 sm:grid-cols-3">
@@ -107,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link href="/privacy" className="hover:text-brand-700">Privacy</Link></li>
                     <li><Link href="/terms" className="hover:text-brand-700">Terms</Link></li>
                     <li><Link href="/cookies" className="hover:text-brand-700">Cookies</Link></li>
+                    <CookieSettingsLink />
                     <li><Link href="/disclaimer" className="hover:text-brand-700">Disclaimer</Link></li>
                   </ul>
                   <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Sister sites</h3>
@@ -134,6 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </footer>
         </SessionProvider>
         <Analytics />
+        <ConsentMode />
         <ConsentBanner />
       </body>
     </html>

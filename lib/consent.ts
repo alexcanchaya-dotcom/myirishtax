@@ -31,3 +31,13 @@ export function subscribeConsent(cb: () => void) {
     window.removeEventListener('storage', cb);
   };
 }
+
+/** "Cookie settings": forget the stored choice so the banner asks again. Ads stay off until a new choice is made. */
+export function clearConsent() {
+  try {
+    window.localStorage.removeItem(CONSENT_KEY);
+  } catch {
+    /* private mode: nothing stored */
+  }
+  window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: null }));
+}
