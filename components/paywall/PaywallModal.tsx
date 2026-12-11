@@ -5,6 +5,7 @@ import { X, Check, Sparkles, Crown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { isStripeCheckoutEnabled } from "@/lib/config/payments";
+import { startCheckout } from "@/lib/billing/client";
 
 interface PaywallModalProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ export function PaywallModal({
   const router = useRouter();
   const { data: session } = useSession();
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -31,22 +33,15 @@ export function PaywallModal({
       return;
     }
 
+    setError(null);
     setIsLoading(true);
-    try {
-      const response = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
-      });
-
-      const data = await response.json();
-      if (data.url) {
-        window.location.href = data.url;
-      }
-    } catch (error) {
-      console.error("Checkout error:", error);
-      setIsLoading(false);
+    const result = await startCheckout(plan);
+    if ("url" in result) {
+      window.location.href = result.url;
+      return;
     }
+    setError(result.error);
+    setIsLoading(false);
   };
 
   return (
@@ -226,6 +221,12 @@ export function PaywallModal({
             </button>
           </div>
         </div>
+
+        {error && (
+          <p role="alert" className="px-6 pb-2 text-center text-sm text-red-700">
+            {error}
+          </p>
+        )}
 
         <div className="p-6 bg-gray-50 border-t border-gray-200">
           <p className="text-sm text-gray-600 text-center">

@@ -6,6 +6,26 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+/** Copies the user's plan from the database onto the session token. */
+async function refreshSubscription(
+  token: { subscriptionTier?: unknown; subscriptionStatus?: unknown; stripeCustomerId?: unknown },
+  userId: string
+) {
+  const dbUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      subscriptionTier: true,
+      subscriptionStatus: true,
+      stripeCustomerId: true,
+    },
+  });
+  if (dbUser) {
+    token.subscriptionTier = dbUser.subscriptionTier;
+    token.subscriptionStatus = dbUser.subscriptionStatus;
+    token.stripeCustomerId = dbUser.stripeCustomerId;
+  }
+}
+
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
   providers: [
@@ -57,28 +77,13 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
-
-        // Fetch user subscription data
-        const dbUser = await prisma.user.findUnique({
-          where: { id: user.id },
-          select: {
-            subscriptionTier: true,
-            subscriptionStatus: true,
-            stripeCustomerId: true,
-          },
-        });
-
-        if (dbUser) {
-          token.subscriptionTier = dbUser.subscriptionTier;
-          token.subscriptionStatus = dbUser.subscriptionStatus;
-          token.stripeCustomerId = dbUser.stripeCustomerId;
-        }
+        await refreshSubscription(token, user.id);
       }
 
-      // Handle session update trigger
-      if (trigger === "update" && session) {
-        token.subscriptionTier = session.subscriptionTier;
-        token.subscriptionStatus = session.subscriptionStatus;
+      // update() from the browser: re-read the plan from the database. Never copy what the browser sent,
+      // or any signed-in user could give themselves a paid plan.
+      if (trigger === "update" && token.id) {
+        await refreshSubscription(token, token.id);
       }
 
       return token;
