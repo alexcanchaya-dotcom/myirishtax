@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { CalculatorInput } from '@/components/CalculatorInput';
 import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
@@ -24,7 +24,7 @@ const euro = (n: number) =>
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 
-export default function CapitalGainsTaxClient() {
+export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: ReactNode }) {
   const dateId = useId();
   // Starts on Revenue's "How to calculate CGT" Example 1 (Mary), moved to a 2026 date to show the current rate.
   const [disposalDate, setDisposalDate] = useState('2026-11-20');
@@ -197,6 +197,8 @@ export default function CapitalGainsTaxClient() {
           </>
         )}
       </section>
+
+      {proNote}
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-ink-muted">
         <h2 className="text-xl font-semibold text-ink">How the tax is worked out</h2>

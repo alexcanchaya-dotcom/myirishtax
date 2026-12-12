@@ -1,4 +1,5 @@
 import CapitalGainsTaxClient from './CapitalGainsTaxClient';
+import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { pageMeta } from '@/lib/pageMeta';
 
 export const metadata = pageMeta({
@@ -9,5 +10,6 @@ export const metadata = pageMeta({
 });
 
 export default function Page() {
-  return <CapitalGainsTaxClient />;
+  // Hidden unless NEXT_PUBLIC_STRIPE_ENABLED=true.
+  return <CapitalGainsTaxClient proNote={<CgtProCta />} />;
 }
