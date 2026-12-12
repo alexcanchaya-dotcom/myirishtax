@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
+import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { EXIT_TAX, deemedDisposalExample, exitTaxExampleRows } from '@/lib/exitTax';
 import { pageMeta } from '@/lib/pageMeta';
 
@@ -175,6 +176,7 @@ export default function ExitTaxIrelandPage() {
         </section>
       </div>
 
+      <CgtProCta />
       <RelatedCalculators current="exit-tax" />
     </main>
   );

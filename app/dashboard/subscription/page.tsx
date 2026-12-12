@@ -5,11 +5,27 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check, Crown, Sparkles, Loader2 } from "lucide-react";
 import { isStripeCheckoutEnabled } from "@/lib/config/payments";
+import { openBillingPortal, startCheckout } from "@/lib/billing/client";
 
 export default function SubscriptionPage() {
-  const { data: session, status } = useSession();
+  const { data: session, status, update } = useSession();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ kind: "error" | "info"; text: string } | null>(null);
+  // Stripe sends people back here with ?checkout=success or ?checkout=cancelled. The banners only show once the
+  // session has loaded, so the first server and browser renders match.
+  const [returned] = useState<string | null>(() =>
+    typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("checkout")
+  );
+
+  // After a successful payment, re-read the plan from the database (the webhook may take a moment).
+  useEffect(() => {
+    if (returned !== "success" || status !== "authenticated") return;
+    update();
+    const t = setTimeout(() => update(), 5000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [returned, status]);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -18,27 +34,27 @@ export default function SubscriptionPage() {
   }, [status, router]);
 
   const handleUpgrade = async (plan: "premium" | "professional") => {
+    setMessage(null);
     setIsLoading(plan);
-    try {
-      const response = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
-      });
-
-      const data = await response.json();
-      if (data.url) {
-        window.location.href = data.url;
-      }
-    } catch (error) {
-      console.error("Checkout error:", error);
-      setIsLoading(null);
+    const result = await startCheckout(plan);
+    if ("url" in result) {
+      window.location.href = result.url;
+      return;
     }
+    setMessage({ kind: "error", text: result.error });
+    setIsLoading(null);
   };
 
   const handleManageSubscription = async () => {
-    // TODO: Create Stripe customer portal session
-    console.log("Manage subscription");
+    setMessage(null);
+    setIsLoading("portal");
+    const result = await openBillingPortal();
+    if ("url" in result) {
+      window.location.href = result.url;
+      return;
+    }
+    setMessage({ kind: "error", text: result.error });
+    setIsLoading(null);
   };
 
   if (status === "loading") {
@@ -70,6 +86,26 @@ export default function SubscriptionPage() {
             Get the tools you need to manage your Irish taxes
           </p>
         </div>
+
+        {returned === "success" && (
+          <p role="status" className="mx-auto mb-6 max-w-3xl rounded-lg border border-green-200 bg-green-50 p-4 text-center text-sm text-green-800">
+            Thanks. Your plan updates as soon as Stripe confirms the payment. If it still shows Free in a minute,
+            refresh the page.
+          </p>
+        )}
+        {returned === "cancelled" && (
+          <p role="status" className="mx-auto mb-6 max-w-3xl rounded-lg border border-gray-200 bg-white p-4 text-center text-sm text-gray-700">
+            Checkout was cancelled. You have not been charged.
+          </p>
+        )}
+        {message && (
+          <p
+            role="alert"
+            className="mx-auto mb-6 max-w-3xl rounded-lg border border-red-200 bg-red-50 p-4 text-center text-sm text-red-800"
+          >
+            {message.text}
+          </p>
+        )}
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {/* Free Plan */}

@@ -4,6 +4,7 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { AffiliateRefundCTA } from '@/components/AffiliateRefundCTA';
+import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { pageMeta } from '@/lib/pageMeta';
 
 export const metadata = pageMeta({
@@ -314,6 +315,7 @@ export default function SecondIncomeForm12Page() {
         </section>
       </div>
 
+      <CgtProCta />
       <RelatedCalculators current="second-income" />
     </main>
   );
