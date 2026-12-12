@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FeatureGate } from "@/components/paywall/FeatureGate";
+import type { PortfolioSummaryResult } from "@/lib/portfolio/summary";
 import {
   TrendingUp,
   TrendingDown,
@@ -23,12 +24,12 @@ import {
 } from "@/lib/taxEngine/cgtRate";
 
 interface PortfolioSummary {
-  totalValue: number;
+  totalValue: number | null;
   totalCost: number;
-  totalGain: number;
-  totalGainPercent: number;
+  totalGain: number | null;
+  totalGainPercent: number | null;
   realizedGains: number;
-  unrealizedGains: number;
+  unrealizedGains: number | null;
   cgtDue: number;
 }
 
@@ -38,10 +39,10 @@ interface Holding {
   type: 'crypto' | 'stock' | 'etf';
   quantity: number;
   avgCost: number;
-  currentPrice: number;
-  value: number;
-  gain: number;
-  gainPercent: number;
+  currentPrice: number | null;
+  value: number | null;
+  gain: number | null;
+  gainPercent: number | null;
 }
 
 /** Revenue: 1 Jan to 30 Nov disposals are paid by 15 Dec the same year; December disposals by 31 Jan the next year. */
@@ -66,6 +67,9 @@ export default function PortfolioPage() {
     cgtDue: 0,
   });
   const [holdings, setHoldings] = useState<Holding[]>([]);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [coverage, setCoverage] = useState<PortfolioSummaryResult["coverage"] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [isLoading, setIsLoading] = useState(true);
 
@@ -79,15 +83,26 @@ export default function PortfolioPage() {
     // Fetch portfolio data
     const fetchPortfolio = async () => {
       setIsLoading(true);
+      setLoadError(null);
       try {
         const response = await fetch(`/api/portfolio/summary?year=${selectedYear}`);
         if (response.ok) {
           const data = await response.json();
           setSummary(data.summary);
           setHoldings(data.holdings);
+          setNotes(data.notes ?? []);
+          setCoverage(data.coverage ?? null);
+        } else {
+          // Never show zeros as if they were real figures.
+          setLoadError(
+            response.status === 403
+              ? "The portfolio needs an active Professional subscription."
+              : "We couldn't load your portfolio just now. Nothing below is a real figure."
+          );
         }
       } catch (error) {
         console.error("Error fetching portfolio:", error);
+        setLoadError("We couldn't load your portfolio just now. Nothing below is a real figure.");
       } finally {
         setIsLoading(false);
       }
@@ -135,6 +150,12 @@ export default function PortfolioPage() {
           </div>
         </div>
 
+        {loadError && (
+          <div role="alert" className="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-6 text-sm">
+            {loadError}
+          </div>
+        )}
+
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
@@ -143,7 +164,7 @@ export default function PortfolioPage() {
               <Wallet className="h-5 w-5 text-blue-600" />
             </div>
             <div className="text-3xl font-bold text-gray-900">
-              €{summary.totalValue.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              {summary.totalValue === null ? "Not available" : `€${summary.totalValue.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
             </div>
             <div className="text-sm text-gray-500 mt-1">
               Cost: €{summary.totalCost.toLocaleString(undefined, { maximumFractionDigits: 0 })}
@@ -153,18 +174,24 @@ export default function PortfolioPage() {
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-medium text-gray-600">Total Gain/Loss</span>
-              {summary.totalGain >= 0 ? (
+              {(summary.totalGain ?? 0) >= 0 ? (
                 <TrendingUp className="h-5 w-5 text-green-600" />
               ) : (
                 <TrendingDown className="h-5 w-5 text-red-600" />
               )}
             </div>
-            <div className={`text-3xl font-bold ${summary.totalGain >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-              {summary.totalGain >= 0 ? '+' : ''}€{summary.totalGain.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-            </div>
-            <div className={`text-sm mt-1 ${summary.totalGainPercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-              {summary.totalGainPercent >= 0 ? '+' : ''}{summary.totalGainPercent.toFixed(2)}%
-            </div>
+            {summary.totalGain === null || summary.totalGainPercent === null ? (
+              <div className="text-3xl font-bold text-gray-900">Not available</div>
+            ) : (
+              <>
+                <div className={`text-3xl font-bold ${summary.totalGain >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  {summary.totalGain >= 0 ? '+' : ''}€{summary.totalGain.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+                </div>
+                <div className={`text-sm mt-1 ${summary.totalGainPercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  {summary.totalGainPercent >= 0 ? '+' : ''}{summary.totalGainPercent.toFixed(2)}%
+                </div>
+              </>
+            )}
           </div>
 
           <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
@@ -173,10 +200,10 @@ export default function PortfolioPage() {
               <BarChart3 className="h-5 w-5 text-purple-600" />
             </div>
             <div className="text-3xl font-bold text-gray-900">
-              €{summary.unrealizedGains.toLocaleString(undefined, { maximumFractionDigits: 0 })}
+              {summary.unrealizedGains === null ? "Not available" : `€${summary.unrealizedGains.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
             </div>
             <div className="text-sm text-gray-500 mt-1">
-              Not yet taxable
+              {summary.unrealizedGains === null ? "No market prices yet" : "Not yet taxable"}
             </div>
           </div>
 
@@ -223,6 +250,26 @@ export default function PortfolioPage() {
             </select>
           </div>
         </div>
+
+        {!loadError && (notes.length > 0 || coverage) && (
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8 text-sm text-gray-700">
+            {coverage && (
+              <p className="mb-2 font-medium text-gray-900">
+                {coverage.tradesUsed} trade{coverage.tradesUsed === 1 ? "" : "s"} used
+                {coverage.rowsExcluded > 0 ? `, ${coverage.rowsExcluded} imported row${coverage.rowsExcluded === 1 ? "" : "s"} left out` : ""}.
+                {coverage.incompleteHistory.length > 0 &&
+                  ` Sales without a matching earlier purchase (left out): ${coverage.incompleteHistory
+                    .map((i) => `${i.symbol} x${i.unmatchedQuantity}`)
+                    .join(", ")}.`}
+              </p>
+            )}
+            <ul className="list-disc pl-5 space-y-1">
+              {notes.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Holdings Table */}
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-8">
@@ -310,20 +357,24 @@ export default function PortfolioPage() {
                         €{holding.avgCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                       </td>
                       <td className="px-6 py-4 text-right text-sm text-gray-900">
-                        €{holding.currentPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                        {holding.currentPrice === null ? "n/a" : `€${holding.currentPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}`}
                       </td>
                       <td className="px-6 py-4 text-right text-sm font-medium text-gray-900">
-                        €{holding.value.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                        {holding.value === null ? "n/a" : `€${holding.value.toLocaleString(undefined, { maximumFractionDigits: 2 })}`}
                       </td>
                       <td className="px-6 py-4 text-right text-sm">
-                        <div className={holding.gain >= 0 ? 'text-green-600' : 'text-red-600'}>
-                          <div className="font-medium">
-                            {holding.gain >= 0 ? '+' : ''}€{holding.gain.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                        {holding.gain === null || holding.gainPercent === null ? (
+                          <span className="text-gray-500">n/a</span>
+                        ) : (
+                          <div className={holding.gain >= 0 ? 'text-green-600' : 'text-red-600'}>
+                            <div className="font-medium">
+                              {holding.gain >= 0 ? '+' : ''}€{holding.gain.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                            </div>
+                            <div className="text-xs">
+                              {holding.gainPercent >= 0 ? '+' : ''}{holding.gainPercent.toFixed(2)}%
+                            </div>
                           </div>
-                          <div className="text-xs">
-                            {holding.gainPercent >= 0 ? '+' : ''}{holding.gainPercent.toFixed(2)}%
-                          </div>
-                        </div>
+                        )}
                       </td>
                     </tr>
                   ))}

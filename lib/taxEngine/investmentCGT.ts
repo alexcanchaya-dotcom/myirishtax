@@ -2,6 +2,7 @@ import {
   CGT_RATE_BEFORE_7_OCT_2026,
   CGT_RATE_FROM_7_OCT_2026,
   cgtRateForDisposal,
+  irishDisposalDay,
   splitTaxableGainByRate,
   type CGTRatePart,
 } from './cgtRate';
@@ -141,8 +142,9 @@ export function calculateCGT(
   // Filter disposals for the tax year
   const disposals = investments.filter((inv) => {
     if (!inv.disposalDate) return false;
-    const year = new Date(inv.disposalDate).getFullYear();
-    return year === taxYear;
+    // The disposal's Irish calendar year, not the server's local one.
+    const day = irishDisposalDay(inv.disposalDate);
+    return day !== null && Number(day.slice(0, 4)) === taxYear;
   });
 
   // Calculate total proceeds from disposals
