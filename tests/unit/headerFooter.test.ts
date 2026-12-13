@@ -49,4 +49,17 @@ describe('header, sticky bar, favicon, footer', () => {
     expect(l).not.toContain('Registered company details on request');
     expect(l).toContain('Estimate only, not financial or tax advice.');
   });
+  it('footer has no "coming soon" items and no link to the unbuilt /rental-calculator', () => {
+    const layout = read('app/layout.tsx');
+    const footer = layout.slice(layout.indexOf('<footer'));
+    expect(footer.length).toBeGreaterThan(0);
+    expect(footer).not.toMatch(/coming soon/i);
+    expect(footer).not.toContain('/rental-calculator');
+    expect(layout).not.toContain('href="/rental-calculator"');
+  });
+
+  it('navigation does not surface /rental-calculator either', () => {
+    expect(read('components/NavBar.tsx')).not.toContain('/rental-calculator');
+    expect(read('components/NavBar.tsx')).not.toMatch(/coming soon/i);
+  });
 });
