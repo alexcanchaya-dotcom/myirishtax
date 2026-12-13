@@ -8,17 +8,21 @@ describe('header, sticky bar, favicon, footer', () => {
   it('has a favicon (app/icon.svg)', () => {
     expect(read('app/icon.svg')).toContain('<svg');
   });
-  it('no sign-in, sign-up or pay entry point in the header, footer or pages (code and routes kept)', () => {
+  it('no sign-in, sign-up or pay entry point in the header, footer or pages unless accounts are switched on', () => {
+    // #90 hid them. They are now mounted only through components that render nothing while
+    // NEXT_PUBLIC_ACCOUNTS_ENABLED is off (see tests/unit/accountsFlag.test.tsx for the render checks).
     const nav = read('components/NavBar.tsx');
-    expect(nav).not.toContain('UserNav');
+    expect(nav).toContain('UserNav');
+    expect(read('components/auth/UserNav.tsx')).toContain('if (!accountsEnabled(env ?? publicAccountsEnv())) return null;');
     const layout = read('app/layout.tsx');
-    expect(layout).not.toContain('FooterAccountLinks');
+    expect(layout).toContain('<FooterAccountLinks />');
+    expect(read('components/auth/FooterAccountLinks.tsx')).toContain('if (!accountsEnabled(env ?? publicAccountsEnv())) return null;');
     const c = read('app/contractor-calculator/ContractorCalculatorClient.tsx');
     expect(c).not.toContain('/auth/login');
     expect(c).not.toContain('Save Calculation');
     expect(c).not.toContain('Export PDF');
     expect(read('app/exit-tax-ireland/page.tsx')).not.toContain('href="/portfolio"');
-    // Account, DB and Stripe code stays in place, just unlinked.
+    // Account, DB and Stripe code stays in place.
     for (const f of ['components/auth/UserNav.tsx', 'components/auth/FooterAccountLinks.tsx', 'app/auth/login/page.tsx', 'app/auth/signup/page.tsx', 'components/paywall/PaywallModal.tsx']) {
       expect(fs.existsSync(path.join(root, f))).toBe(true);
     }
