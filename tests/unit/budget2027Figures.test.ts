@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { BUDGET_2027 } from '../../lib/config/taxYear2027';
+import { CGT_BILL_STATUS } from '../../lib/capitalGainsTax';
 import { getTaxYearConfig, isTaxYearAvailable, listSupportedYears, toTaxYearConfig } from '../../lib/config/taxYearConfig';
 import { calculateNetIncome } from '../../lib/taxEngine';
 import Budget2027Page, { metadata } from '../../app/budget-2027/page';
@@ -224,8 +225,13 @@ describe('/budget-2027 confirmed', () => {
   it('lists the Finance Bill as a source', () => {
     expect(html).toContain('href="https://www.oireachtas.ie/en/bills/bill/2026/98/"');
     expect(html).toContain('Finance (No. 2) Bill 2026</a>');
-    expect(html).toContain('passed the Dáil on 25 Nov 2026');
-    expect(html).toContain('awaiting the Seanad and enactment');
+    // Same source as the CGT page, so the two cannot drift apart.
+    expect(html).toContain('passed the Dáil on 25 November 2026');
+    expect(html).toContain('completed Seanad Second, Third and Fourth Stages on 8 December 2026');
+    expect(html).toContain('The Seanad Final Stage and signing into law by the President are listed as future stages.');
+    expect(html).toContain('Checked on 13 Dec 2026.');
+    expect(html).toContain(CGT_BILL_STATUS.summary);
+    expect(html).not.toContain('awaiting the Seanad and enactment');
     expect(html).toContain('It is not law yet, so the figures could still change before it becomes law.');
     expect(html).not.toContain('The Dáil and Seanad can still change it.');
   });
