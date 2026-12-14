@@ -8,7 +8,7 @@
 export type Pending<T> = T | null;
 
 export const BUDGET_2027 = {
-  status: 'confirmed' as 'pending' | 'confirmed', // Al: 'go ahead with all' (10 Oct 2026)
+  status: 'confirmed' as 'pending' | 'confirmed', // the site owner: 'go ahead with all' (10 Oct 2026)
   // PM 11 Oct 2026 made 2027 single-only until the Finance Bill confirmed the couple and one-parent figures.
   // 20 Oct 2026: Finance (No. 2) Bill 2026 s.3 confirms them, so 2027 is on for everyone (single, single parents,
   // married / civil partners). Setting this back to true makes the engine, API and UI refuse couples and one-parent for 2027 again.
