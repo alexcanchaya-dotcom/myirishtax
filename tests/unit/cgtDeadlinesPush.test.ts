@@ -1,6 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import CapitalGainsTaxClient from '../../app/capital-gains-tax-calculator/CapitalGainsTaxClient';
 import { CGT_BILL_STATUS } from '../../lib/capitalGainsTax';
+import { cgtCalculatorFaq } from '../../lib/cgtCalculatorFaq';
+import { cgtSchedule } from '../../lib/cgtDeadlinePhase';
 
 const read = (p: string) =>
   fs.readFileSync(path.join(__dirname, '..', '..', p), 'utf8');
@@ -11,12 +16,16 @@ describe('CGT deadline push (calculator page dates box + FAQ, deadlines article)
   );
   const article = read('app/cgt-payment-deadlines-ireland/page.tsx');
 
-  it('calculator page shows both 2026 payment dates and a 7-question FAQ', () => {
-    expect(client).toContain('15 December 2026');
-    expect(client).toContain('31 January 2027');
-    expect(client).toContain('<Faq items={CGT_FAQ} />');
-    expect((client.match(/^\s+q: '/gm) ?? []).length).toBe(7);
-    expect(client).toContain('href="/cgt-payment-deadlines-ireland"');
+  it('calculator page (before 16 Dec) shows both 2026 payment dates and a 7-question FAQ', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(CapitalGainsTaxClient, { serverDay: '2026-12-14' })
+    );
+    expect(html).toContain('15 December 2026');
+    expect(html).toContain('31 January 2027');
+    expect(html).toContain('href="/cgt-payment-deadlines-ireland"');
+    expect(client).toContain('<Faq items={faqItems} />');
+    expect(cgtCalculatorFaq(cgtSchedule('2026-12-14')!)).toHaveLength(7);
+    expect(html).toContain('FAQPage');
   });
 
   it('both pages keep the provisional 31% caveat and the Bill status line from the shared constant', () => {

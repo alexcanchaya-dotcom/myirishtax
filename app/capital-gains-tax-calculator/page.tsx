@@ -1,13 +1,23 @@
 import CapitalGainsTaxClient from './CapitalGainsTaxClient';
 import { pageMeta } from '@/lib/pageMeta';
+import {
+  calculatorMeta,
+  cgtSchedule,
+  irishToday
+} from '@/lib/cgtDeadlinePhase';
 
-export const metadata = pageMeta({
-  title: 'CGT Calculator Ireland 2026: 31% Rate, Pay by 15 Dec/31 Jan',
-  description:
-    'Estimate Irish capital gains tax: 31% rate from 7 Oct 2026 (provisional), €1,270 exemption, pay by 15 Dec or 31 Jan. Free. Estimate only, not tax advice.',
-  path: '/capital-gains-tax-calculator',
-});
+// Rebuild the static page hourly so the dates box, FAQ and title move on from 15 December without a deploy.
+export const revalidate = 3600;
+
+export function generateMetadata() {
+  const { title, description } = calculatorMeta(cgtSchedule(irishToday())!);
+  return pageMeta({
+    title,
+    description,
+    path: '/capital-gains-tax-calculator'
+  });
+}
 
 export default function Page() {
-  return <CapitalGainsTaxClient />;
+  return <CapitalGainsTaxClient serverDay={irishToday()} />;
 }
