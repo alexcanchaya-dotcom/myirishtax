@@ -9,7 +9,7 @@ import { headlineWeekly } from '@/lib/budget/compareYears';
 import { Budget2027Compare } from '@/components/budget/Budget2027Compare';
 import { TrustStrip } from '@/components/TrustStrip';
 
-// Live once BUDGET_2027.status is 'confirmed' (Al, 10 Oct 2026). While pending, PendingPage reads no figures,
+// Live once BUDGET_2027.status is 'confirmed' (the site owner, 10 Oct 2026). While pending, PendingPage reads no figures,
 // so partial figures can never reach the page.
 const confirmed = BUDGET_2027.status === 'confirmed';
 
