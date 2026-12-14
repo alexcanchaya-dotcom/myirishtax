@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
+import { Faq, WebAppJsonLd, type FaqItem } from '@/components/Faq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
@@ -17,6 +18,37 @@ const TDM_LOSSES =
   'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-19/19-02-05.pdf';
 const FIN_RES =
   'https://www.oireachtas.ie/en/debates/debate/dail/2026-10-06/16/member-speech/Gerald-Nash.D.2011-03-09/';
+
+const CGT_FAQ: FaqItem[] = [
+  {
+    q: 'When do I have to pay capital gains tax in Ireland?',
+    a: 'It depends on when you sold. For disposals between 1 January and 30 November, pay by 15 December of the same year. For disposals in December, pay by 31 January of the next year. For 2026 that means 15 December 2026 and 31 January 2027 (Revenue).',
+  },
+  {
+    q: 'What is the CGT rate in Ireland in 2026?',
+    a: '33% for disposals up to 6 October 2026, and 31% for most disposals from 7 October 2026. The 31% is provisional: it was set by a Financial Resolution on 6 October 2026 and applies until the Finance (No. 2) Bill 2026 is enacted. If the Bill is not enacted, the rate would go back to 33% around 7 February 2027. The Bill was not law when we last checked the Oireachtas bill tracker on 13 December 2026.',
+  },
+  {
+    q: 'How much of my gain is tax-free?',
+    a: 'An individual has a personal exemption of €1,270 each year. If your chargeable gain for the year is less than that, you do not pay CGT.',
+  },
+  {
+    q: 'Do I need to file a return if I owe no CGT?',
+    a: 'Yes. If you disposed of an asset, you file a CGT return by 31 October of the year after the disposal, even if no tax is due because of reliefs or allowable losses (Revenue).',
+  },
+  {
+    q: 'What is the date of sale if I sign a contract?',
+    a: 'For a disposal under a written contract, the time of disposal is usually the date of the contract (Revenue). That date decides whether you pay by 15 December or 31 January.',
+  },
+  {
+    q: 'Can a loss reduce my CGT?',
+    a: 'An allowable loss can be deducted from chargeable gains in the same tax year. Unused losses can be carried forward to later years. Revenue also has rules for spouses and civil partners. See the Revenue page on losses linked above.',
+  },
+  {
+    q: 'Is tax on ETFs and funds the same as CGT?',
+    a: 'Usually not. Many funds and ETFs are taxed under exit tax instead: 38% from 1 January 2026, with a deemed disposal every 8 years. See the exit tax guide on this site.',
+  },
+];
 
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 const euro = (n: number) =>
@@ -55,7 +87,7 @@ export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: Re
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <PageHeader title="Capital gains tax calculator">
+      <PageHeader title="Irish capital gains tax (CGT) calculator, 2026">
         <p>
           Capital gains tax (CGT) is charged on the profit when you sell or give away an asset, such as
           shares or a property. Enter the date and the figures to estimate the tax, and see when to pay it.
@@ -69,6 +101,32 @@ export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: Re
         />
         <TaxDisclaimer />
       </PageHeader>
+
+      <section aria-labelledby="cgt-dates-heading" className="card mb-6 text-sm text-ink">
+        <h2 id="cgt-dates-heading" className="text-lg font-semibold">
+          When is CGT due for 2026 sales?
+        </h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            Sold, gifted or transferred between 1 January and 30 November 2026: pay by{' '}
+            <strong>15 December 2026</strong>. Revenue says late payment incurs interest.
+          </li>
+          <li>
+            Sold, gifted or transferred in December 2026: pay by <strong>31 January 2027</strong>.
+          </li>
+        </ul>
+        <p className="mt-3 text-ink-muted">
+          The CGT return for 2026 is due by 31 October 2027, even if no tax is due. Source:{' '}
+          <a href={WHEN} className={link} target="_blank" rel="noopener noreferrer">
+            Revenue: when and how to pay and file
+          </a>
+          . Read the{' '}
+          <Link href="/cgt-payment-deadlines-ireland" className={link}>
+            deadlines explained
+          </Link>
+          .
+        </p>
+      </section>
 
       <div className="card grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-1.5 text-sm font-medium text-ink">
@@ -275,6 +333,12 @@ export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: Re
         </p>
       </section>
 
+      <Faq items={CGT_FAQ} />
+      <WebAppJsonLd
+        name="Irish capital gains tax calculator"
+        path="/capital-gains-tax-calculator"
+        description="Estimate Irish capital gains tax on a sale or gift, with the 2026 rate, the exemption and payment dates. Free to use, no account needed."
+      />
       <RelatedCalculators current="capital-gains-tax" />
     </main>
   );

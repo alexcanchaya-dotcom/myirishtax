@@ -486,6 +486,10 @@ export default function HomePage() {
         <Link href="/auto-enrolment-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
           auto-enrolment
         </Link>
+        ,{' '}
+        <Link href="/capital-gains-tax-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+          capital gains tax (due 15 December or 31 January)
+        </Link>
         .
       </p>
     </main>

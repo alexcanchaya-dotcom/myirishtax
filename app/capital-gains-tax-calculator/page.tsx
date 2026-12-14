@@ -3,9 +3,9 @@ import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { pageMeta } from '@/lib/pageMeta';
 
 export const metadata = pageMeta({
-  title: 'Capital gains tax calculator (Ireland, 2026): CGT on a sale | MyIrishTax',
+  title: 'CGT Calculator Ireland 2026: 31% Rate, Pay by 15 Dec/31 Jan',
   description:
-    'Estimate Irish capital gains tax on a sale or gift: allowable costs, losses, the €1,270 exemption, the 31% rate from 7 October 2026 (provisional until the Finance (No. 2) Bill is enacted) and when to pay. Estimate only; not financial or tax advice.',
+    'Estimate Irish capital gains tax: 31% rate from 7 Oct 2026 (provisional), €1,270 exemption, pay by 15 Dec or 31 Jan. Free. Estimate only, not tax advice.',
   path: '/capital-gains-tax-calculator',
 });
 
