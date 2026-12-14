@@ -91,7 +91,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link href="/redundancy-calculator" className="hover:text-brand-700">Redundancy</Link></li>
                     <li><Link href="/auto-enrolment-calculator" className="hover:text-brand-700">Auto-enrolment</Link></li>
                     <li><Link href="/capital-gains-tax-calculator" className="hover:text-brand-700">Capital gains tax</Link></li>
-                    <li><Link href="/rental-calculator" className="text-ink-muted hover:text-brand-700">Rental (coming soon)</Link></li>
                   </ul>
                   <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-ink-muted">Guides</h3>
                   <ul className="mt-3 space-y-2 text-sm text-ink">
@@ -99,6 +98,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link href="/second-income-form-12" className="hover:text-brand-700">Second income / Form 12</Link></li>
                     <li><Link href="/payslip-october-prsi" className="hover:text-brand-700">Why October pay dropped</Link></li>
                     <li><Link href="/exit-tax-ireland" className="hover:text-brand-700">Exit tax (funds and ETFs)</Link></li>
+                    <li><Link href="/cgt-payment-deadlines-ireland" className="hover:text-brand-700">CGT payment deadlines</Link></li>
                     <li><Link href="/paye-refund-check" className="hover:text-brand-700">PAYE refund check</Link></li>
                     <li><Link href="/tax-back-leaving-ireland" className="hover:text-brand-700">Tax back when leaving Ireland</Link></li>
                   </ul>
