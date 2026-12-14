@@ -54,7 +54,7 @@ describe('Stripe test-mode config: price ids from env, fail closed', () => {
     expect(r.missing).toEqual(['STRIPE_WEBHOOK_SECRET', 'STRIPE_PRICE_ID_PREMIUM']);
     expect(r.checkoutReady).toBe(false);
   });
-  it('a live key is refused until STRIPE_LIVE_MODE_APPROVED=true (Al\'s switch)', () => {
+  it('a live key is refused until STRIPE_LIVE_MODE_APPROVED=true (the site owner\'s switch)', () => {
     const live = { ...ENV, STRIPE_SECRET_KEY: 'sk_live_51Habcdef123456' };
     expect(stripeMode(live)).toBe('live');
     expect(stripeSecretKey(live)).toBeNull();
