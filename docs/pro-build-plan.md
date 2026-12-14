@@ -1,6 +1,6 @@
 # MyIrishTax Pro build plan: hosted database, sign-in and Stripe
 
-Status: draft plan, 13 Dec 2026. Written from the code on main `b4e3822`, a read-only look at the Vercel project's environment variable **names**, and the official pricing and terms pages cited in section 4 (read 13 Dec 2026; all prices are in USD unless a page says EUR, and can change). No account was created, nothing was spent, no DNS or Vercel setting was changed, and no secret value was read.
+Status: draft plan, 13 Dec 2026, with the build status in section 1a added 14 Dec 2026. Written from the code on main `b4e3822`, a read-only look at the Vercel project's environment variable **names**, and the official pricing and terms pages cited in section 4 (read 13 Dec 2026; all prices are in USD unless a page says EUR, and can change). No account was created, nothing was spent, no DNS or Vercel setting was changed, and no secret value was read.
 
 ## 1. Summary
 
@@ -11,6 +11,29 @@ The Pro code (sign-in, saved calculations, CSV import, portfolio summary, Stripe
 3. **Stripe has no keys or prices.** The routes exist and fail closed (503) until real keys and price ids are set.
 
 Recommended path (details in section 5): **Neon Postgres (Free plan, an EU region, created through the Vercel Marketplace) + next-auth sign-in by Google OAuth first, email magic link second, and no passwords + Stripe test mode first, live mode only after Al's go-ahead.** Moving to Vercel Pro (or off Vercel) is a separate decision that must be made before charging anyone, because the Hobby plan is for non-commercial use only.
+
+## 1a. Build status (14 Dec 2026): what is now built as draft code
+
+Built on draft PR #128 (stacked on #124, flag off by default, no account needed to build or test). Remaining items from section 6A are listed after it.
+
+| Step | Status | Where |
+|---|---|---|
+| 6A.2 Postgres schema and baseline migration | Built. Provider is postgresql with DATABASE_URL (pooled) and DIRECT_URL (migrations). Baseline migration applied and drift-checked against a local Postgres. *Not done:* SavedCalculation.data is still a String (JSON text), the Transaction table and extra indexes. | prisma/ |
+| 6A.3 Shared Prisma client | Built. lib/db.ts used by all routes and by next-auth. The build runs prisma generate first and needs no database. | lib/db.ts, vercel.json |
+| 6A.4 Google provider | Built, flag-gated by env: appears only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are both set. /auth/error added. *Not done:* email magic link, removing Credentials and the signup route, /auth/logout. | lib/auth/ |
+| 6A.5 Save calculation | Built for the capital gains tax calculator (supported results only) into /dashboard/calculations with open, hide and delete. *Not done:* contractor, redundancy and PAYE pages. | components/auth/SaveCalculationButton.tsx |
+| Plan limits | Enforced as they already existed: FREE or inactive 403, Premium 10, Professional 999 (400). Plan is read from the database on every save. Imported trades do not count. | lib/billing/limits.ts |
+| 6A.7 Stripe test-mode config | Built. Price IDs from STRIPE_PRICE_ID_PREMIUM and STRIPE_PRICE_ID_PROFESSIONAL; missing or ambiguous config fails closed; a live key is ignored unless STRIPE_LIVE_MODE_APPROVED=true (Al's switch). Webhook signature tests use Stripe's own generateTestHeaderString and constructEvent. *Not done:* processed-event-id idempotency, checkout.session.completed replay against Stripe fixtures. | lib/billing/plans.ts |
+
+Verified locally on the box (Postgres 19 beta from the embedded-postgres npm package; a normal Postgres 16 or 17 container or Neon is the target):
+
+- 74 suites, 767 tests pass; tsc clean; lint 0 errors; build passes flag on and off (Next.js 16.4.3 stops the first build on its security-upgrade notice, the retry builds).
+- A real-Postgres integration suite (TEST_DATABASE_URL, skipped in CI) passes 5/5: FREE blocked, Premium stops at 10, imports excluded, users kept apart, delete frees a slot, a signed Stripe test webhook upgrades the account and a cancellation webhook downgrades it.
+- HTTP end to end against next start with the flag on: sign up, sign in, FREE save refused (403), signed-out refused (401), bad webhook signature refused (400), signed test webhook upgrades to Premium, save succeeds (200), list, open, delete. With the flag off the home page, the CGT calculator and /auth/login contain no account, save or Google UI.
+
+Still open from 6A: Transaction table and CSV import rewrite (6A.6), GDPR delete-my-data endpoints, webhook idempotency, save buttons on the other calculators, legal copy drafts (6A.8), plan-page rewrite (6A.9). Section 6B is unchanged and is the list of what only Al can do; the short version is below.
+
+**Remaining Al-only steps to switch Pro on:** (1) create the Postgres database and put DATABASE_URL and DIRECT_URL in Vercel, then run prisma migrate deploy once; (2) create the Google OAuth client and set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET; (3) Stripe account, two prices, webhook endpoint, then STRIPE_SECRET_KEY (test first), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID_PREMIUM, STRIPE_PRICE_ID_PROFESSIONAL; (4) decide the Vercel Hobby non-commercial question before charging; (5) approve prices, plan wording and legal copy; (6) set NEXT_PUBLIC_ACCOUNTS_ENABLED and NEXT_PUBLIC_STRIPE_ENABLED; live Stripe (STRIPE_LIVE_MODE_APPROVED) last and only by Al.
 
 ## 2. Current state (from code, main `b4e3822`)
 
