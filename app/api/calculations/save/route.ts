@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/authOptions";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from '@/lib/db';
 import { z } from "zod";
+import { IMPORT_TYPE, SAVE_TYPES, saveDecision } from "@/lib/billing/limits";
 
-const prisma = new PrismaClient();
 
 const saveCalculationSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  type: z.enum(["PAYE", "REDUNDANCY", "RENTAL", "CONTRACTOR", "FULL_RETURN"]),
+  name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
+  type: z.enum(SAVE_TYPES),
   data: z.object({}).passthrough(), // Allow any object structure
 });
 
@@ -19,35 +19,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Check if user has premium access
-    if (
-      session.user.subscriptionTier === "FREE" ||
-      session.user.subscriptionStatus !== "active"
-    ) {
-      return NextResponse.json(
-        { error: "Premium subscription required" },
-        { status: 403 }
-      );
-    }
-
     const body = await request.json();
     const { name, type, data } = saveCalculationSchema.parse(body);
+    const json = JSON.stringify(data);
 
-    // Check saved calculation limit
-    const count = await prisma.savedCalculation.count({
-      where: { userId: session.user.id },
+    // Plan rules live in lib/billing/limits.ts (FREE or inactive cannot save; Premium 10, Professional 999).
+    const existingCount = await prisma.savedCalculation.count({
+      where: { userId: session.user.id, type: { not: IMPORT_TYPE } },
     });
-
-    const maxCalculations =
-      session.user.subscriptionTier === "PROFESSIONAL" ? 999 : 10;
-
-    if (count >= maxCalculations) {
-      return NextResponse.json(
-        {
-          error: `Maximum of ${maxCalculations} saved calculations reached`,
-        },
-        { status: 400 }
-      );
+    // The plan is read from the database, not the sign-in token, so an upgrade or cancellation applies at once.
+    const account = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { subscriptionTier: true, subscriptionStatus: true },
+    });
+    if (!account) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const decision = saveDecision({
+      tier: account.subscriptionTier,
+      status: account.subscriptionStatus,
+      existingCount,
+      dataChars: json.length,
+    });
+    if (!decision.ok) {
+      return NextResponse.json({ error: decision.error }, { status: decision.status });
     }
 
     // Save calculation
@@ -56,7 +49,7 @@ export async function POST(request: Request) {
         userId: session.user.id,
         name,
         type,
-        data: JSON.stringify(data),
+        data: json,
       },
     });
 
@@ -90,7 +83,7 @@ export async function GET(request: Request) {
     }
 
     const calculations = await prisma.savedCalculation.findMany({
-      where: { userId: session.user.id },
+      where: { userId: session.user.id, type: { not: IMPORT_TYPE } },
       orderBy: { createdAt: "desc" },
       select: {
         id: true,

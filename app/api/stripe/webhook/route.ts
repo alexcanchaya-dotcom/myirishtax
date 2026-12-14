@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/db';
 import { siteStatusFor, stripeSecretKey, tierForPriceId, webhookSecret } from '@/lib/billing/plans';
 
 export const dynamic = 'force-dynamic';
 
-const prisma = new PrismaClient();
 
 const toDate = (seconds: unknown) => (typeof seconds === 'number' ? new Date(seconds * 1000) : undefined);
 const id = (v: unknown): string | null =>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { useEffect, useState } from "react";
+import { getProviders, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -11,6 +11,18 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [hasGoogle, setHasGoogle] = useState(false);
+
+  // Google appears only when the server has it configured (flag on and client id/secret set).
+  useEffect(() => {
+    let live = true;
+    getProviders()
+      .then((p) => live && setHasGoogle(Boolean(p && p.google)))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,6 +66,18 @@ export default function LoginPage() {
             </Link>
           </p>
         </div>
+        {hasGoogle && (
+          <div className="mt-8">
+            <button
+              type="button"
+              onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+              className="w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-50"
+            >
+              Continue with Google
+            </button>
+            <p className="mt-4 text-center text-xs text-gray-500">or use your email and password</p>
+          </div>
+        )}
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="rounded-md shadow-sm -space-y-px">
             <div>

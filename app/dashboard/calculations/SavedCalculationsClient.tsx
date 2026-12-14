@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { summariseSaved, type SavedFigure } from '@/lib/savedCalculations';
 
 type Row = { id: string; name: string; type: string; createdAt: string };
 
@@ -15,6 +16,7 @@ export function SavedCalculationsClient() {
   const router = useRouter();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState<Record<string, SavedFigure[]>>({});
 
   const load = useCallback(async () => {
     try {
@@ -36,6 +38,24 @@ export function SavedCalculationsClient() {
     if (status === 'unauthenticated') router.push('/auth/login');
     if (status === 'authenticated') void load();
   }, [status, router, load]);
+
+  async function toggle(row: Row) {
+    if (open[row.id]) {
+      setOpen((prev) => {
+        const next = { ...prev };
+        delete next[row.id];
+        return next;
+      });
+      return;
+    }
+    const res = await fetch(`/api/calculations/${row.id}`);
+    if (!res.ok) {
+      setError('Could not open that calculation. Please try again.');
+      return;
+    }
+    const body = (await res.json()) as { data?: unknown };
+    setOpen((prev) => ({ ...prev, [row.id]: summariseSaved(row.type, body.data) }));
+  }
 
   async function remove(id: string) {
     const res = await fetch(`/api/calculations/${id}`, { method: 'DELETE' });
@@ -63,16 +83,32 @@ export function SavedCalculationsClient() {
       {rows !== null && rows.length > 0 && (
         <ul className="mt-6 divide-y divide-line rounded border border-line bg-white">
           {rows.map((r) => (
-            <li key={r.id} className="flex items-center justify-between gap-4 p-4 text-sm">
+            <li key={r.id} className="flex flex-wrap items-center justify-between gap-4 p-4 text-sm">
               <div>
                 <p className="font-medium text-ink">{r.name}</p>
                 <p className="text-xs text-ink-muted">
                   {r.type} · {new Date(r.createdAt).toLocaleDateString('en-IE')}
                 </p>
               </div>
-              <button type="button" className="btn-quiet min-h-[44px]" onClick={() => remove(r.id)}>
-                Delete
-              </button>
+              <div className="flex gap-2">
+                <button type="button" className="btn-quiet min-h-[44px]" onClick={() => toggle(r)}>
+                  {open[r.id] ? 'Hide' : 'View'}
+                </button>
+                <button type="button" className="btn-quiet min-h-[44px]" onClick={() => remove(r.id)}>
+                  Delete
+                </button>
+              </div>
+              {open[r.id] && (
+                <dl className="mt-3 w-full basis-full grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  {open[r.id].map((f) => (
+                    <div key={f.label} className="contents">
+                      <dt className="text-ink-muted">{f.label}</dt>
+                      <dd className="text-ink">{f.value}</dd>
+                    </div>
+                  ))}
+                  {open[r.id].length === 0 && <dd className="col-span-2 text-ink-muted">No figures to show.</dd>}
+                </dl>
+              )}
             </li>
           ))}
         </ul>

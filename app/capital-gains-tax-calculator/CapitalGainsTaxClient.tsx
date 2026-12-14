@@ -9,6 +9,7 @@ import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { Faq, WebAppJsonLd, type FaqItem } from '@/components/Faq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import { SaveCalculationButton } from '@/components/auth/SaveCalculationButton';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
 const WHEN = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx';
@@ -255,6 +256,30 @@ export default function CapitalGainsTaxClient() {
           </>
         )}
       </section>
+
+      {/* Flag-gated: renders nothing unless NEXT_PUBLIC_ACCOUNTS_ENABLED=true. Only for a supported result. */}
+      {r.supported ? (
+        <div className="mt-4">
+          <SaveCalculationButton
+            type="CGT"
+            defaultName={`CGT disposal ${disposalDate}`}
+            data={{
+              inputs: {
+                disposalDate,
+                proceeds,
+                acquisitionCost,
+                enhancementExpenditure: enhancement,
+                acquisitionCosts,
+                disposalCosts,
+                otherGains,
+                otherLosses,
+                lossesBroughtForward: lossesBf,
+              },
+              result: r,
+            }}
+          />
+        </div>
+      ) : null}
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-ink-muted">
         <h2 className="text-xl font-semibold text-ink">How the tax is worked out</h2>

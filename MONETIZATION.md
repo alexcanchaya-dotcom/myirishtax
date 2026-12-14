@@ -13,7 +13,7 @@ Complete monetization system for myirishtax.com with authentication, subscriptio
 - **Session management** across the app
 
 ### ✅ Database & Schema
-- **Prisma ORM** with SQLite (easily migrate to PostgreSQL)
+- **Prisma ORM** on PostgreSQL (baseline migration in `prisma/migrations/`)
 - **User model** with subscription tracking
 - **SavedCalculation model** for premium users
 - **Session & account models** for NextAuth
