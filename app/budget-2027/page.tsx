@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { BUDGET_2027 } from '@/lib/config/taxYear2027';
+import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 import { buildBudgetTable, type BudgetTableRow } from '@/lib/budget/budgetTable';
 import { headlineWeekly } from '@/lib/budget/compareYears';
 import { Budget2027Compare } from '@/components/budget/Budget2027Compare';
@@ -236,8 +237,8 @@ export default function Budget2027Page() {
             {b.sources.speech || b.sources.prsi ? '.' : ''}
           </p>
           <p>
-            The Finance (No. 2) Bill 2026 passed the Dáil on 25 Nov 2026. It is awaiting the Seanad and enactment. It
-            is not law yet, so the figures could still change before it becomes law.
+            {CGT_BILL_STATUS.summary} Checked on {CGT_BILL_STATUS.checkedOn}.
+            {CGT_BILL_STATUS.enacted ? null : ' It is not law yet, so the figures could still change before it becomes law.'}
           </p>
           {headline ? (
             <p className="text-ink">

@@ -17,7 +17,8 @@ export type CalculatorKey =
   | 'small-benefit'
   | 'leaving-ireland'
   | 'paye-refund-check'
-  | 'capital-gains-tax';
+  | 'capital-gains-tax'
+  | 'cgt-deadlines';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -102,6 +103,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/capital-gains-tax-calculator',
     label: 'Capital gains tax calculator',
     blurb: 'CGT on a sale or gift, the €1,270 exemption and when to pay.',
+  },
+  {
+    key: 'cgt-deadlines',
+    href: '/cgt-payment-deadlines-ireland',
+    label: 'CGT deadlines: 15 December and 31 January',
+    blurb: 'Which payment date applies to your sale.',
   },
 ];
 
