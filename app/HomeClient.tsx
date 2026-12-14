@@ -18,6 +18,7 @@ import { PageHeader } from '../components/PageHeader';
 import { FireHandoff } from '../components/FireHandoff';
 import { RelatedCalculators } from '../components/RelatedCalculators';
 import { Budget2027Link } from '@/components/Budget2027Link';
+import { CgtHomeLinkText } from '@/components/cgt/CgtHomeLinkText';
 import { TaxDisclaimer } from '../components/TaxDisclaimer';
 import { PENSION_AGE_HINT, PENSION_AGE_OPTIONS } from '../lib/pensionAgeOptions';
 import { TrustStrip } from '@/components/TrustStrip';
@@ -488,7 +489,7 @@ export default function HomePage() {
         </Link>
         ,{' '}
         <Link href="/capital-gains-tax-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
-          capital gains tax (due 15 December or 31 January)
+          <CgtHomeLinkText />
         </Link>
         .
       </p>
