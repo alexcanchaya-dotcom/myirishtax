@@ -8,6 +8,7 @@ const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8');
 const PAGES = [
   'app/HomeClient.tsx',
   'app/contractor-calculator/ContractorCalculatorClient.tsx',
+  'app/contractor-vs-employee/ContractorVsEmployeeClient.tsx',
   'app/redundancy-calculator/RedundancyCalculatorClient.tsx',
   'app/auto-enrolment-calculator/AutoEnrolmentCalculatorClient.tsx',
   'app/rent-tax-credit/RentTaxCreditClient.tsx',
