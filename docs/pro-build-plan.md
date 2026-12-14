@@ -10,7 +10,7 @@ The Pro code (sign-in, saved calculations, CSV import, portfolio summary, Stripe
 2. **There is no way in.** #90 removed every public Sign in, Create account and pay link, and a test enforces that.
 3. **Stripe has no keys or prices.** The routes exist and fail closed (503) until real keys and price ids are set.
 
-Recommended path (details in section 5): **Neon Postgres (Free plan, an EU region, created through the Vercel Marketplace) + next-auth sign-in by Google OAuth first, email magic link second, and no passwords + Stripe test mode first, live mode only after Al's go-ahead.** Moving to Vercel Pro (or off Vercel) is a separate decision that must be made before charging anyone, because the Hobby plan is for non-commercial use only.
+Recommended path (details in section 5): **Neon Postgres (Free plan, an EU region, created through the Vercel Marketplace) + next-auth sign-in by Google OAuth first, email magic link second, and no passwords + Stripe test mode first, live mode only after the site owner's go-ahead.** Moving to Vercel Pro (or off Vercel) is a separate decision that must be made before charging anyone, because the Hobby plan is for non-commercial use only.
 
 ## 1a. Build status (14 Dec 2026): what is now built as draft code
 
@@ -23,7 +23,7 @@ Built on draft PR #128 (stacked on #124, flag off by default, no account needed 
 | 6A.4 Google provider | Built, flag-gated by env: appears only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are both set. /auth/error added. *Not done:* email magic link, removing Credentials and the signup route, /auth/logout. | lib/auth/ |
 | 6A.5 Save calculation | Built for the capital gains tax calculator (supported results only) into /dashboard/calculations with open, hide and delete. *Not done:* contractor, redundancy and PAYE pages. | components/auth/SaveCalculationButton.tsx |
 | Plan limits | Enforced as they already existed: FREE or inactive 403, Premium 10, Professional 999 (400). Plan is read from the database on every save. Imported trades do not count. | lib/billing/limits.ts |
-| 6A.7 Stripe test-mode config | Built. Price IDs from STRIPE_PRICE_ID_PREMIUM and STRIPE_PRICE_ID_PROFESSIONAL; missing or ambiguous config fails closed; a live key is ignored unless STRIPE_LIVE_MODE_APPROVED=true (Al's switch). Webhook signature tests use Stripe's own generateTestHeaderString and constructEvent. *Not done:* processed-event-id idempotency, checkout.session.completed replay against Stripe fixtures. | lib/billing/plans.ts |
+| 6A.7 Stripe test-mode config | Built. Price IDs from STRIPE_PRICE_ID_PREMIUM and STRIPE_PRICE_ID_PROFESSIONAL; missing or ambiguous config fails closed; a live key is ignored unless STRIPE_LIVE_MODE_APPROVED=true (the site owner's switch). Webhook signature tests use Stripe's own generateTestHeaderString and constructEvent. *Not done:* processed-event-id idempotency, checkout.session.completed replay against Stripe fixtures. | lib/billing/plans.ts |
 
 Verified locally on the box (Postgres 19 beta from the embedded-postgres npm package; a normal Postgres 16 or 17 container or Neon is the target):
 
@@ -31,9 +31,9 @@ Verified locally on the box (Postgres 19 beta from the embedded-postgres npm pac
 - A real-Postgres integration suite (TEST_DATABASE_URL, skipped in CI) passes 5/5: FREE blocked, Premium stops at 10, imports excluded, users kept apart, delete frees a slot, a signed Stripe test webhook upgrades the account and a cancellation webhook downgrades it.
 - HTTP end to end against next start with the flag on: sign up, sign in, FREE save refused (403), signed-out refused (401), bad webhook signature refused (400), signed test webhook upgrades to Premium, save succeeds (200), list, open, delete. With the flag off the home page, the CGT calculator and /auth/login contain no account, save or Google UI.
 
-Still open from 6A: Transaction table and CSV import rewrite (6A.6), GDPR delete-my-data endpoints, webhook idempotency, save buttons on the other calculators, legal copy drafts (6A.8), plan-page rewrite (6A.9). Section 6B is unchanged and is the list of what only Al can do; the short version is below.
+Still open from 6A: Transaction table and CSV import rewrite (6A.6), GDPR delete-my-data endpoints, webhook idempotency, save buttons on the other calculators, legal copy drafts (6A.8), plan-page rewrite (6A.9). Section 6B is unchanged and is the list of what only the site owner can do; the short version is below.
 
-**Remaining Al-only steps to switch Pro on:** (1) create the Postgres database and put DATABASE_URL and DIRECT_URL in Vercel, then run prisma migrate deploy once; (2) create the Google OAuth client and set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET; (3) Stripe account, two prices, webhook endpoint, then STRIPE_SECRET_KEY (test first), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID_PREMIUM, STRIPE_PRICE_ID_PROFESSIONAL; (4) decide the Vercel Hobby non-commercial question before charging; (5) approve prices, plan wording and legal copy; (6) set NEXT_PUBLIC_ACCOUNTS_ENABLED and NEXT_PUBLIC_STRIPE_ENABLED; live Stripe (STRIPE_LIVE_MODE_APPROVED) last and only by Al.
+**Remaining owner-only steps to switch Pro on:** (1) create the Postgres database and put DATABASE_URL and DIRECT_URL in Vercel, then run prisma migrate deploy once; (2) create the Google OAuth client and set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET; (3) Stripe account, two prices, webhook endpoint, then STRIPE_SECRET_KEY (test first), STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_ID_PREMIUM, STRIPE_PRICE_ID_PROFESSIONAL; (4) decide the Vercel Hobby non-commercial question before charging; (5) approve prices, plan wording and legal copy; (6) set NEXT_PUBLIC_ACCOUNTS_ENABLED and NEXT_PUBLIC_STRIPE_ENABLED; live Stripe (STRIPE_LIVE_MODE_APPROVED) last and only by the site owner.
 
 ## 2. Current state (from code, main `b4e3822`)
 
@@ -54,7 +54,7 @@ Still open from 6A: Transaction table and CSV import rewrite (6A.6), GDPR delete
 ### What #90 removed, and the test that enforces it
 - PR #90 (merged 11 Oct 2026, `41e8791`): removed `<UserNav>` from `components/NavBar.tsx` (desktop and mobile), `<FooterAccountLinks>` from `app/layout.tsx`, the "Sign in to save calculations and export PDFs" line and the Save Calculation / Export PDF buttons from `app/contractor-calculator/ContractorCalculatorClient.tsx` (those two buttons had **no click handlers**), and the `/portfolio` link from `app/exit-tax-ireland/page.tsx`. Routes and components were kept, just unlinked.
 - `tests/unit/headerFooter.test.ts` asserted: NavBar has no `UserNav`, layout has no `FooterAccountLinks`, contractor page has no `/auth/login`, "Save Calculation" or "Export PDF", exit-tax page has no `href="/portfolio"`; and no `.tsx` file outside `app/auth|dashboard|portfolio|api` and `components/auth|paywall|FloatingAIChat` links to `/auth`, `/dashboard`, `/portfolio`, `/pricing` or `/api/stripe`.
-- Reversing this rule is Al's decision. Draft PR #124 mounts the entry points again only through components that render nothing unless `NEXT_PUBLIC_ACCOUNTS_ENABLED=true` (off by default), and updates the first test accordingly; the second test is untouched.
+- Reversing this rule is the site owner's decision. Draft PR #124 mounts the entry points again only through components that render nothing unless `NEXT_PUBLIC_ACCOUNTS_ENABLED=true` (off by default), and updates the first test accordingly; the second test is untouched.
 
 ### Saved calculations
 - Model `SavedCalculation { id, userId, name, type, data String, createdAt, updatedAt }`, `@@index([userId])`, cascade delete with the user. `data` is a JSON **string**.
@@ -82,15 +82,15 @@ Still open from 6A: Transaction table and CSV import rewrite (6A.6), GDPR delete
 
 ## 3. Gaps (what stops Pro working end to end)
 
-| # | Gap | Where | Needs Al? |
+| # | Gap | Where | Needs the site owner? |
 |---|-----|-------|-----------|
 | G1 | No hosted database; schema is SQLite; no migrations | `prisma/schema.prisma`, Vercel env | Yes: create the database account |
 | G2 | No way to sign in (entry points hidden, Credentials only, no reset or verification) | #90, `authOptions.ts` | Yes for the provider accounts and the go-live decision |
 | G3 | No Stripe account keys, products, prices, webhook endpoint or portal config | `lib/billing/plans.ts` | Yes (accounts, secrets, live mode) |
 | G4 | No real Save button; `/dashboard/calculations` 404 | contractor page, dashboard | No (buildable as draft; #124 covers the page) |
 | G5 | CSV import blob in `SavedCalculation.data` (size, privacy, no delete-my-data tool) | import route | No (design and build as draft) |
-| G6 | Unverified plan claims and prices on the plan page | subscription page | Prices are Al's call |
-| G7 | Privacy, cookie and terms text silent about accounts, payments, retention | `app/privacy`, `app/terms` | Wording review by Al |
+| G6 | Unverified plan claims and prices on the plan page | subscription page | Prices are the site owner's call |
+| G7 | Privacy, cookie and terms text silent about accounts, payments, retention | `app/privacy`, `app/terms` | Wording review by the site owner |
 | G8 | Hobby plan is non-commercial | Vercel terms | Yes: plan or host decision |
 | G9 | Signup has no email verification, rate limit or bot check | signup route | No (goes away if passwords are dropped) |
 | G10 | One `PrismaClient` per module; Prisma version mismatch in `vercel.json` | many files | No |
@@ -126,18 +126,18 @@ Other Neon items seen on its pricing page: Free includes "Managed Better Auth" (
 Keep the existing Credentials provider? Not recommended: it makes the site hold password hashes and needs verification, reset and rate-limit work (G9). With no production users yet, nothing needs migrating.
 
 ### 4.3 Stripe (no monthly fee is quoted for Payments)
-https://stripe.com/ie/pricing lists, for Ireland: **1.5% + €0.25** for standard EEA cards and 2.5% + €0.25 for UK cards; Billing "Subscriptions" **0.7% of subscription volume** (payments pricing applies separately; whether Checkout subscriptions incur it should be confirmed in the Stripe dashboard); and "Managed Payments" (merchant of record that handles indirect tax compliance) at 3.5% per successful transaction plus payments pricing. There is no cost until a customer pays. VAT treatment of the plans is a decision for Al to take with a qualified adviser; this plan makes no tax claim about it.
+https://stripe.com/ie/pricing lists, for Ireland: **1.5% + €0.25** for standard EEA cards and 2.5% + €0.25 for UK cards; Billing "Subscriptions" **0.7% of subscription volume** (payments pricing applies separately; whether Checkout subscriptions incur it should be confirmed in the Stripe dashboard); and "Managed Payments" (merchant of record that handles indirect tax compliance) at 3.5% per successful transaction plus payments pricing. There is no cost until a customer pays. VAT treatment of the plans is a decision for the site owner to take with a qualified adviser; this plan makes no tax claim about it.
 
 ### 4.4 Hosting: the Vercel Hobby question
-Vercel's Terms of Service, section 4 (https://vercel.com/legal/terms): "You shall only use the Services under a Hobby plan for your personal or non-commercial use." A paid subscription product and ads are commercial use. The Hobby plan page (https://vercel.com/docs/plans/hobby) says Pro seats are $20 per user per month. Vercel's fair-use page (https://vercel.com/docs/limits/fair-use-guidelines) lists ecommerce sites and functions that query databases as fair use, but that is separate from the Terms' non-commercial clause. Options: (a) upgrade the team to Pro before charging anyone, (b) move hosting (the Cloudflare drafts exist and would need Prisma/next-auth checking), (c) keep the site free and ad-free until one of these is chosen. This is Al's call; the free site as it is today is not affected by this plan.
+Vercel's Terms of Service, section 4 (https://vercel.com/legal/terms): "You shall only use the Services under a Hobby plan for your personal or non-commercial use." A paid subscription product and ads are commercial use. The Hobby plan page (https://vercel.com/docs/plans/hobby) says Pro seats are $20 per user per month. Vercel's fair-use page (https://vercel.com/docs/limits/fair-use-guidelines) lists ecommerce sites and functions that query databases as fair use, but that is separate from the Terms' non-commercial clause. Options: (a) upgrade the team to Pro before charging anyone, (b) move hosting (the Cloudflare drafts exist and would need Prisma/next-auth checking), (c) keep the site free and ad-free until one of these is chosen. This is the site owner's call; the free site as it is today is not affected by this plan.
 
 ## 5. Recommended path
 
 1. **Database:** Neon Free, EU region (Frankfurt), created through the Vercel Marketplace integration so the connection strings land in Vercel as environment variables (pooled `DATABASE_URL`, direct URL for migrations). Upgrade to Launch before taking real payments, because Free has only a 6-hour restore window and lists no scheduled backups, and the service will hold paid customers' data.
-2. **Sign-in:** Google OAuth first (no DNS, no email quota, no passwords). Add email magic link (Resend or SMTP) as a second provider once Al approves the DNS records. Remove Credentials and the signup route when the new providers work.
-3. **Stripe:** build and test everything in **test mode** (test keys, a test webhook endpoint on a preview deployment). Live mode only after Al: business and tax details, live products and prices, the portal configuration and the plan wording.
+2. **Sign-in:** Google OAuth first (no DNS, no email quota, no passwords). Add email magic link (Resend or SMTP) as a second provider once the site owner approves the DNS records. Remove Credentials and the signup route when the new providers work.
+3. **Stripe:** build and test everything in **test mode** (test keys, a test webhook endpoint on a preview deployment). Live mode only after the site owner: business and tax details, live products and prices, the portal configuration and the plan wording.
 4. **Hosting plan:** decide Pro vs move vs stay free **before** switching Stripe to live mode and before turning ads on.
-5. **Go-live switch:** the flag from draft PR #124 (`NEXT_PUBLIC_ACCOUNTS_ENABLED`, off) plus `NEXT_PUBLIC_STRIPE_ENABLED`, flipped in Vercel by Al.
+5. **Go-live switch:** the flag from draft PR #124 (`NEXT_PUBLIC_ACCOUNTS_ENABLED`, off) plus `NEXT_PUBLIC_STRIPE_ENABLED`, flipped in Vercel by the site owner.
 
 ## 6. Ordered build steps
 
@@ -149,14 +149,14 @@ Vercel's Terms of Service, section 4 (https://vercel.com/legal/terms): "You shal
 5. Real **Save calculation** button on the contractor, redundancy and PAYE pages calling `POST /api/calculations/save`, shown only when accounts are enabled and the tier allows it; a working `/dashboard/calculations` with open/delete (list and delete exist in #124).
 6. CSV import: write to the new `Transaction` table, size and row limits, de-duplication on re-import, "delete all my imports" and "delete my account and data" endpoints (needed for GDPR, see section 8).
 7. Stripe test-mode harness: scripted checkout, webhook replay and portal tests against Stripe's test fixtures (mocked), idempotent webhook handling (store processed event ids), and the cancel and past-due paths.
-8. Legal copy drafts: `/privacy`, `/cookies`, `/terms` sections for accounts, payments, retention and processors (Neon, Google, Stripe, Resend), written under the MyIrishTax brand and held as drafts for Al's review.
-9. Plan-page rewrite using the real prices once Al sets them (builds on #119).
+8. Legal copy drafts: `/privacy`, `/cookies`, `/terms` sections for accounts, payments, retention and processors (Neon, Google, Stripe, Resend), written under the MyIrishTax brand and held as drafts for the site owner's review.
+9. Plan-page rewrite using the real prices once the site owner sets them (builds on #119).
 
-### B. Needs Al (park as one-liners; do not chase)
+### B. Needs the site owner (park as one-liners; do not chase)
 1. Create the database: Vercel Marketplace Neon integration or a Neon account; choose region (Frankfurt); decide Free now vs Launch at first paid customer.
-2. Create the Google Cloud OAuth client and consent screen (Al's Google account); supply client id and secret as Vercel env vars (never in chat).
+2. Create the Google Cloud OAuth client and consent screen (the site owner's Google account); supply client id and secret as Vercel env vars (never in chat).
 3. If magic link: choose Resend or other SMTP, and approve the SPF/DKIM DNS records on `myirishtax.com` (DNS change via the Hostinger escalation path).
-4. Stripe: create or confirm the Stripe account (Irish business details, bank account), create products and prices, decide prices and billing intervals, create the webhook endpoint and portal configuration, and supply `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_*` as Vercel env vars. Live mode switch is Al's alone.
+4. Stripe: create or confirm the Stripe account (Irish business details, bank account), create products and prices, decide prices and billing intervals, create the webhook endpoint and portal configuration, and supply `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_*` as Vercel env vars. Live mode switch is the site owner's alone.
 5. The Vercel Hobby commercial-use decision (4.4): upgrade to Pro, move hosting, or stay free.
 6. Reverse the "no sign-in or pay links" rule from #90 (flip `NEXT_PUBLIC_ACCOUNTS_ENABLED`), and approve the privacy, cookie and terms wording.
 7. Approve prices and what each plan includes; the current €9.99/€24.99 and €79/€199 figures and the guarantee/priority-support claims are unverified.
@@ -184,7 +184,7 @@ Vercel's Terms of Service, section 4 (https://vercel.com/legal/terms): "You shal
 - **Cold starts:** Neon Free scales to zero after 5 minutes idle; the first sign-in after a quiet period will be slower.
 - **Merge friction:** #118, #121 and #124 edit `app/layout.tsx` and `.env.example`; merge in a fixed order and re-run tests.
 
-## 9. Rough effort estimate (agent build time, excluding waiting for Al)
+## 9. Rough effort estimate (agent build time, excluding waiting for the site owner)
 
 | Item | Estimate |
 |---|---|
@@ -195,7 +195,7 @@ Vercel's Terms of Service, section 4 (https://vercel.com/legal/terms): "You shal
 | A6 CSV import to Transaction table, delete my data endpoints | 1.5 days |
 | A7 Stripe test-mode harness and webhook idempotency | 1 day |
 | A8 legal copy drafts | 0.5 day |
-| Preview end-to-end run and fixes after Al supplies accounts | 1 to 1.5 days |
-| **Total** | **about 7 to 8 working days of build time**, plus Al's account set-up and approvals (section 6B) |
+| Preview end-to-end run and fixes after the site owner supplies accounts | 1 to 1.5 days |
+| **Total** | **about 7 to 8 working days of build time**, plus the site owner's account set-up and approvals (section 6B) |
 
-These are estimates, not commitments; the largest uncertainty is the Google/Stripe account set-up time on Al's side.
+These are estimates, not commitments; the largest uncertainty is the Google/Stripe account set-up time on the site owner's side.
