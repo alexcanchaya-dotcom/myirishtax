@@ -7,7 +7,6 @@ import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
-import { CgtDatesBox } from '@/components/cgt/CgtDatesBox';
 import { Faq, WebAppJsonLd, type FaqItem } from '@/components/Faq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 
@@ -103,7 +102,31 @@ export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: Re
         <TaxDisclaimer />
       </PageHeader>
 
-      <CgtDatesBox />
+      <section aria-labelledby="cgt-dates-heading" className="card mb-6 text-sm text-ink">
+        <h2 id="cgt-dates-heading" className="text-lg font-semibold">
+          When is CGT due for 2026 sales?
+        </h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            Sold, gifted or transferred between 1 January and 30 November 2026: pay by{' '}
+            <strong>15 December 2026</strong>. Revenue says late payment incurs interest.
+          </li>
+          <li>
+            Sold, gifted or transferred in December 2026: pay by <strong>31 January 2027</strong>.
+          </li>
+        </ul>
+        <p className="mt-3 text-ink-muted">
+          The CGT return for 2026 is due by 31 October 2027, even if no tax is due. Source:{' '}
+          <a href={WHEN} className={link} target="_blank" rel="noopener noreferrer">
+            Revenue: when and how to pay and file
+          </a>
+          . Read the{' '}
+          <Link href="/cgt-payment-deadlines-ireland" className={link}>
+            deadlines explained
+          </Link>
+          .
+        </p>
+      </section>
 
       <div className="card grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-1.5 text-sm font-medium text-ink">

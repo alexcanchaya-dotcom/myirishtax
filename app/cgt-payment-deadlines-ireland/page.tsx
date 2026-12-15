@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
-import { CgtDeadlineStatus } from '@/components/cgt/CgtDeadlineStatus';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { pageMeta } from '@/lib/pageMeta';
 import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
@@ -200,7 +199,6 @@ export default function CgtPaymentDeadlinesPage() {
         />
         <TaxDisclaimer />
       </PageHeader>
-      <CgtDeadlineStatus />
       <div className="mt-8 space-y-4 text-base leading-relaxed text-ink-muted">
         {BLOCKS.map((b, n) => {
           if (b.k === 'h2')

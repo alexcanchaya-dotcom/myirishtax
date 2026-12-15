@@ -12,14 +12,11 @@ describe('CGT deadline push (calculator page dates box + FAQ, deadlines article)
   const article = read('app/cgt-payment-deadlines-ireland/page.tsx');
 
   it('calculator page shows both 2026 payment dates and a 7-question FAQ', () => {
-    // The dates box moved into components/cgt/CgtDatesBox.tsx (date-aware from 16 Dec).
-    const box = read('components/cgt/CgtDatesBox.tsx');
-    expect(client).toContain('<CgtDatesBox />');
-    expect(box).toContain('15 December 2026');
-    expect(box).toContain('31 January 2027');
+    expect(client).toContain('15 December 2026');
+    expect(client).toContain('31 January 2027');
     expect(client).toContain('<Faq items={CGT_FAQ} />');
     expect((client.match(/^\s+q: '/gm) ?? []).length).toBe(7);
-    expect(box).toContain('href="/cgt-payment-deadlines-ireland"');
+    expect(client).toContain('href="/cgt-payment-deadlines-ireland"');
   });
 
   it('both pages keep the provisional 31% caveat and the Bill status line from the shared constant', () => {
