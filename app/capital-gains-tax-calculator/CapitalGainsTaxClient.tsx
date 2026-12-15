@@ -8,8 +8,6 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { CgtDatesBox } from '@/components/cgt/CgtDatesBox';
-import { useIrishNow } from '@/components/cgt/useIrishNow';
-import { CGT_FAQ_WHEN_ANSWER, cgtFaqWhenAnswer } from '@/lib/billing/cgtPublicCopy';
 import { Faq, WebAppJsonLd, type FaqItem } from '@/components/Faq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 
@@ -25,7 +23,7 @@ const FIN_RES =
 const CGT_FAQ: FaqItem[] = [
   {
     q: 'When do I have to pay capital gains tax in Ireland?',
-    a: CGT_FAQ_WHEN_ANSWER,
+    a: 'It depends on when you sold. For disposals between 1 January and 30 November, pay by 15 December of the same year. For disposals in December, pay by 31 January of the next year. For 2026 that means 15 December 2026 and 31 January 2027 (Revenue).',
   },
   {
     q: 'What is the CGT rate in Ireland in 2026?',
@@ -61,12 +59,6 @@ const longDate = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.sli
 
 export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: ReactNode }) {
   const dateId = useId();
-  // FAQ wording follows today's Irish day (browser clock); the server render shows the wording as built.
-  const faqNow = useIrishNow();
-  const faqItems =
-    faqNow === null
-      ? CGT_FAQ
-      : CGT_FAQ.map((item, i) => (i === 0 ? { ...item, a: cgtFaqWhenAnswer(faqNow) } : item));
   // Starts on Revenue's "How to calculate CGT" Example 1 (Mary), moved to a 2026 date to show the current rate.
   const [disposalDate, setDisposalDate] = useState('2026-11-20');
   const [proceeds, setProceeds] = useState(380_000);
@@ -318,7 +310,7 @@ export default function CapitalGainsTaxClient({ proNote = null }: { proNote?: Re
         </p>
       </section>
 
-      <Faq items={faqItems} />
+      <Faq items={CGT_FAQ} />
       <WebAppJsonLd
         name="Irish capital gains tax calculator"
         path="/capital-gains-tax-calculator"

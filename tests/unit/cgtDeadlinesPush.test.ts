@@ -17,7 +17,7 @@ describe('CGT deadline push (calculator page dates box + FAQ, deadlines article)
     expect(client).toContain('<CgtDatesBox />');
     expect(box).toContain('15 December 2026');
     expect(box).toContain('31 January 2027');
-    expect(client).toContain('<Faq items={faqItems} />');
+    expect(client).toContain('<Faq items={CGT_FAQ} />');
     expect((client.match(/^\s+q: '/gm) ?? []).length).toBe(7);
     expect(box).toContain('href="/cgt-payment-deadlines-ireland"');
   });

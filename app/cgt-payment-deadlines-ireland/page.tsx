@@ -7,20 +7,13 @@ import { CgtDeadlineStatus } from '@/components/cgt/CgtDeadlineStatus';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { pageMeta } from '@/lib/pageMeta';
 import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
-import { cgtArticleTitle } from '@/lib/billing/cgtPublicCopy';
-import { CgtDocumentTitle } from '@/components/cgt/CgtDocumentTitle';
 
-// Rebuilt at most once an hour, so the title follows the Irish day without a redeploy.
-export const revalidate = 3600;
-
-export function generateMetadata() {
-  return pageMeta({
-  title: cgtArticleTitle(new Date()),
+export const metadata = pageMeta({
+  title: "CGT Payment Deadlines in Ireland: 15 Dec and 31 Jan",
   description:
     "When to pay Irish CGT: 15 December for Jan–Nov sales, 31 January for December sales. Worked example and the provisional 31% rate. Not tax advice.",
   path: '/cgt-payment-deadlines-ireland',
 });
-}
 
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 
@@ -207,7 +200,6 @@ export default function CgtPaymentDeadlinesPage() {
         />
         <TaxDisclaimer />
       </PageHeader>
-      <CgtDocumentTitle page="article" />
       <CgtDeadlineStatus />
       <div className="mt-8 space-y-4 text-base leading-relaxed text-ink-muted">
         {BLOCKS.map((b, n) => {

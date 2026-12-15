@@ -41,7 +41,7 @@ describe('share preview per page', () => {
 
   it.each(PAGES)('%s uses pageMeta with path %s', (file, p) => {
     const s = read(file);
-    expect(s).toMatch(/export (const metadata = pageMeta|function generateMetadata)\(/);
+    expect(s).toContain('export const metadata = pageMeta({');
     expect(s).toContain(`path: '${p}',`);
   });
 });
