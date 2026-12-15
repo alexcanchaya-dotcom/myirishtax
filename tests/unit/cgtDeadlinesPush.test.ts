@@ -14,7 +14,10 @@ describe('CGT deadline push (calculator page dates box + FAQ, deadlines article)
   const client = read(
     'app/capital-gains-tax-calculator/CapitalGainsTaxClient.tsx'
   );
-  const article = read('app/cgt-payment-deadlines-ireland/page.tsx');
+  const article =
+    read('app/cgt-payment-deadlines-ireland/page.tsx') +
+    read('lib/cgtDeadlinesArticle.ts') +
+    read('components/CgtDeadlinesArticle.tsx');
 
   it('calculator page (before 16 Dec) shows both 2026 payment dates and a 7-question FAQ', () => {
     const html = renderToStaticMarkup(

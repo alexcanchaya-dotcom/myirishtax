@@ -90,14 +90,16 @@ describe('calculator page by day', () => {
     const html = page('2026-12-16');
     expect(html).toContain('December 2026 sales: by 31 January 2027');
     expect(html).toContain(
-      'the payment date was <strong>15 December 2026</strong>'
+      'the payment date, <strong>15 December 2026</strong>, has passed'
     );
     expect(html).toContain('31 January 2027 is a Sunday');
     expect(html).toContain('href="/cgt-december-disposals-31-january"');
     expect(
       html.indexOf('pay by <strong>31 January 2027</strong>')
     ).toBeLessThan(
-      html.indexOf('the payment date was <strong>15 December 2026</strong>')
+      html.indexOf(
+        'the payment date, <strong>15 December 2026</strong>, has passed'
+      )
     );
   });
 

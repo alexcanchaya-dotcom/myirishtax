@@ -1,6 +1,7 @@
 import type { FaqItem } from '@/components/Faq';
 import type { CgtSchedule } from '@/lib/cgtDeadlinePhase';
 import { weekendNote } from '@/lib/cgtDeadlinePhase';
+import { REVENUE_WHEN_URL } from '@/lib/cgtDeadlinePhase';
 import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 
 /**
@@ -14,7 +15,7 @@ export function cgtCalculatorFaq(s: CgtSchedule): FaqItem[] {
       ? `It depends on when you sold. For disposals between 1 January and 30 November, pay by 15 December of the same year. For disposals in December, pay by 31 January of the next year. For ${s.janNovYear} that means ${s.janNovDueLabel} and ${s.decemberDueLabel} (Revenue).${weekend ? ' ' + weekend : ''}`
       : `For disposals in December ${s.decemberYear}, pay by ${s.decemberDueLabel} (Revenue).${weekend ? ' ' + weekend : ''}${
           s.phase === 'after-dec-15'
-            ? ` The payment date for disposals from 1 January to 30 November ${s.janNovYear} was ${s.janNovDueLabel}. Revenue says a late payment incurs an interest charge, so if you have not paid yet, pay as soon as you can.`
+            ? ` The payment date for disposals from 1 January to 30 November ${s.janNovYear}, ${s.janNovDueLabel}, has passed. Revenue says: \"A late payment will incur an interest charge\" (${REVENUE_WHEN_URL}).`
             : ''
         }`;
 

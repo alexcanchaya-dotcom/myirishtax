@@ -36,9 +36,17 @@ export function CgtDatesBox({ schedule: s }: { schedule: CgtSchedule }) {
         </>
       ) : (
         <>
-          the payment date was <strong>{s.janNovDueLabel}</strong>. Revenue says
-          a late payment incurs an interest charge, so if you have not paid yet,
-          pay as soon as you can.
+          the payment date, <strong>{s.janNovDueLabel}</strong>, has passed.{' '}
+          Revenue says:{' '}
+          <a
+            href={WHEN}
+            className={link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            &ldquo;A late payment will incur an interest charge&rdquo;
+          </a>
+          .
         </>
       )}
     </li>

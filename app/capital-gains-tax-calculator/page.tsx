@@ -14,7 +14,7 @@ export function generateMetadata() {
   return pageMeta({
     title,
     description,
-    path: '/capital-gains-tax-calculator'
+    path: '/capital-gains-tax-calculator',
   });
 }
 

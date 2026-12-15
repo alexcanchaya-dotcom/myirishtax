@@ -135,3 +135,30 @@ export function calculatorMeta(s: CgtSchedule): {
     description: `Estimate Irish capital gains tax: 31% rate (provisional), €1,270 exemption. December ${s.decemberYear} disposals: pay by ${s.decemberDueLabel}. Free. Not tax advice.`
   };
 }
+
+/** Revenue, "When and how do you pay and file CGT?": "A late payment will incur an interest charge." */
+export const REVENUE_WHEN_URL =
+  'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx';
+
+/** True from 16 December until 31 January: the 15 December payment date has passed and 31 January is next. */
+export function leadsWithDecemberDeadline(s: CgtSchedule): boolean {
+  return s.phase !== 'before-dec-15';
+}
+
+/**
+ * How to word the 15 December payment date on a given day: plain before it, "(today)" on the day itself,
+ * "(passed)" from 16 December.
+ */
+export function janNovDateStatus(
+  s: CgtSchedule
+): 'upcoming' | 'today' | 'passed' {
+  if (s.phase !== 'before-dec-15') return 'passed';
+  return s.janNovDue !== null && s.day === s.janNovDue ? 'today' : 'upcoming';
+}
+
+/** Home page link text for the CGT calculator, by phase. */
+export function homeCgtLinkText(s: CgtSchedule): string {
+  return leadsWithDecemberDeadline(s)
+    ? `capital gains tax (December sales due ${s.decemberDueLabel})`
+    : 'capital gains tax (due 15 December or 31 January)';
+}
