@@ -89,11 +89,11 @@ describe('mounting on /capital-gains-tax-calculator', () => {
     else process.env.NEXT_PUBLIC_STRIPE_ENABLED = saved;
   });
 
-  it('the page passes <CgtProCta /> to the calculator', () => {
-    const page = read('app/capital-gains-tax-calculator/page.tsx');
-    expect(page).toContain("import { CgtProCta } from '@/components/paywall/CgtProCta'");
-    expect(page).toContain('proNote={<CgtProCta />}');
-    expect(read('app/capital-gains-tax-calculator/CapitalGainsTaxClient.tsx')).toContain('{proNote}');
+  it('the calculator mounts <CgtProCta /> itself, and the page file is left as on main', () => {
+    const client = read('app/capital-gains-tax-calculator/CapitalGainsTaxClient.tsx');
+    expect(client).toContain("import { CgtProCta } from '@/components/paywall/CgtProCta'");
+    expect(client).toContain('<CgtProCta />');
+    expect(read('app/capital-gains-tax-calculator/page.tsx')).not.toContain('CgtProCta');
   });
 
   it('with the flag off the page has no upgrade note and no link to the plans', () => {
@@ -113,10 +113,13 @@ describe('mounting on /capital-gains-tax-calculator', () => {
     expect(html.indexOf('cgt-pro-cta')).toBeLessThan(html.indexOf('How the tax is worked out'));
   });
 
-  it('the calculator shows a note it is given, and nothing extra when it is given none', () => {
-    const slot = React.createElement('div', { id: 'slot-test' }, 'NOTE');
-    expect(renderToStaticMarkup(React.createElement(CapitalGainsTaxClient, { proNote: slot }))).toContain('id="slot-test"');
-    expect(renderToStaticMarkup(React.createElement(CapitalGainsTaxClient))).not.toContain('slot-test');
+  it('the calculator renders the note itself when the flag is on, and nothing when it is off', () => {
+    const saved = process.env.NEXT_PUBLIC_STRIPE_ENABLED;
+    process.env.NEXT_PUBLIC_STRIPE_ENABLED = 'true';
+    expect(renderToStaticMarkup(React.createElement(CapitalGainsTaxClient))).toContain('cgt-pro-cta');
+    delete process.env.NEXT_PUBLIC_STRIPE_ENABLED;
+    expect(renderToStaticMarkup(React.createElement(CapitalGainsTaxClient))).not.toContain('cgt-pro-cta');
+    if (saved !== undefined) process.env.NEXT_PUBLIC_STRIPE_ENABLED = saved;
   });
 
   it("the calculator's own pay-by date still follows the disposal date the visitor enters, not today's date", () => {
