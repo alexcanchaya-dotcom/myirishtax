@@ -99,7 +99,7 @@ describe('mounting on /capital-gains-tax-calculator', () => {
   it('with the flag off the page has no upgrade note and no link to the plans', () => {
     delete process.env.NEXT_PUBLIC_STRIPE_ENABLED;
     const html = renderToStaticMarkup(React.createElement(React.Fragment, null, CgtPage()));
-    expect(html).toContain('Capital gains tax calculator');
+    expect(html).toContain('Irish capital gains tax (CGT) calculator, 2026');
     expect(html).not.toContain('cgt-pro-cta');
     expect(html).not.toContain('/dashboard/subscription');
     expect(html).not.toContain('Selling shares or crypto');
