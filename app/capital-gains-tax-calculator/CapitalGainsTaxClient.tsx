@@ -9,7 +9,7 @@ import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
 import { CgtDatesBox } from '@/components/CgtDatesBox';
-import { cgtSchedule, irishToday } from '@/lib/cgtDeadlinePhase';
+import { cgtSchedule, irishToday, janNovPaymentPassed } from '@/lib/cgtDeadlinePhase';
 import { cgtCalculatorFaq } from '@/lib/cgtCalculatorFaq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 import { CgtProCta } from '@/components/paywall/CgtProCta';
@@ -192,7 +192,17 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
               <p className="text-ink-muted">Losses to carry forward to later years: {euro(r.lossesCarriedForward)}</p>
             ) : null}
             <p>
-              Pay by <strong>{longDate(r.paymentDeadline)}</strong>. File your CGT return by{' '}
+              {janNovPaymentPassed(disposalDate, today) ? (
+                <>
+                  The payment date, <strong>{longDate(r.paymentDeadline)}</strong>, has passed. Pay as soon as
+                  possible. Revenue says: &ldquo;A late payment will incur an interest charge&rdquo;.{' '}
+                </>
+              ) : (
+                <>
+                  Pay by <strong>{longDate(r.paymentDeadline)}</strong>.{' '}
+                </>
+              )}
+              File your CGT return by{' '}
               <strong>{longDate(r.returnDeadline)}</strong>, even if no tax is due.
             </p>
             {r.provisional ? (

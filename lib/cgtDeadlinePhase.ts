@@ -162,3 +162,19 @@ export function homeCgtLinkText(s: CgtSchedule): string {
     ? `capital gains tax (December sales due ${s.decemberDueLabel})`
     : 'capital gains tax (due 15 December or 31 January)';
 }
+
+/**
+ * True when a disposal from 1 January to 30 November has a 15 December payment date (of its own year)
+ * that is already past on the Irish day `today` (both YYYY-MM-DD). December disposals are never
+ * flagged here: their date is 31 January of the next year.
+ */
+export function janNovPaymentPassed(
+  disposalDay: string,
+  today: string
+): boolean {
+  const d = irishDisposalDay(disposalDay);
+  const t = irishDisposalDay(today);
+  if (d === null || t === null) return false;
+  if (d.slice(5, 7) === '12') return false;
+  return t > `${d.slice(0, 4)}-12-15`;
+}
