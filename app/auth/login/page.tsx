@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { getProviders, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { signInErrorMessage } from "@/lib/auth/signInError";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,6 +13,16 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [hasGoogle, setHasGoogle] = useState(false);
+
+  // A sign-in that failed elsewhere (for example Google with an email that already has a password account) lands
+  // here with ?error=...; show a friendly message for the codes we know. Read from the URL without an effect;
+  // the server render sees no query string.
+  const urlError = useSyncExternalStore(
+    () => () => undefined,
+    () => signInErrorMessage(new URLSearchParams(window.location.search).get("error")),
+    () => null,
+  );
+  const shownError = error || urlError;
 
   // Google appears only when the server has it configured (flag on and client id/secret set).
   useEffect(() => {
@@ -114,9 +125,9 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {error && (
-            <div className="rounded-md bg-red-50 p-4">
-              <div className="text-sm text-red-800">{error}</div>
+          {shownError && (
+            <div role="alert" className="rounded-md bg-red-50 p-4">
+              <div className="text-sm text-red-800">{shownError}</div>
             </div>
           )}
 
