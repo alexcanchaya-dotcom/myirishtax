@@ -1,14 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, useSyncExternalStore } from 'react';
 import { CalculatorInput } from '@/components/CalculatorInput';
 import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
-import { Faq, WebAppJsonLd, type FaqItem } from '@/components/Faq';
+import { Faq, WebAppJsonLd } from '@/components/Faq';
+import { CgtDatesBox } from '@/components/CgtDatesBox';
+import { cgtSchedule, irishToday, janNovPaymentPassed } from '@/lib/cgtDeadlinePhase';
+import { cgtCalculatorFaq } from '@/lib/cgtCalculatorFaq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import { CgtProCta } from '@/components/paywall/CgtProCta';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
 const WHEN = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx';
@@ -19,44 +23,26 @@ const TDM_LOSSES =
 const FIN_RES =
   'https://www.oireachtas.ie/en/debates/debate/dail/2026-10-06/16/member-speech/Gerald-Nash.D.2011-03-09/';
 
-const CGT_FAQ: FaqItem[] = [
-  {
-    q: 'When do I have to pay capital gains tax in Ireland?',
-    a: 'It depends on when you sold. For disposals between 1 January and 30 November, pay by 15 December of the same year. For disposals in December, pay by 31 January of the next year. For 2026 that means 15 December 2026 and 31 January 2027 (Revenue).',
-  },
-  {
-    q: 'What is the CGT rate in Ireland in 2026?',
-    a: '33% for disposals up to 6 October 2026, and 31% for most disposals from 7 October 2026. The 31% is provisional: it was set by a Financial Resolution on 6 October 2026 and applies until the Finance (No. 2) Bill 2026 is enacted. If the Bill is not enacted, the rate would go back to 33% around 7 February 2027. The Bill was not law when we last checked the Oireachtas bill tracker on 13 December 2026.',
-  },
-  {
-    q: 'How much of my gain is tax-free?',
-    a: 'An individual has a personal exemption of €1,270 each year. If your chargeable gain for the year is less than that, you do not pay CGT.',
-  },
-  {
-    q: 'Do I need to file a return if I owe no CGT?',
-    a: 'Yes. If you disposed of an asset, you file a CGT return by 31 October of the year after the disposal, even if no tax is due because of reliefs or allowable losses (Revenue).',
-  },
-  {
-    q: 'What is the date of sale if I sign a contract?',
-    a: 'For a disposal under a written contract, the time of disposal is usually the date of the contract (Revenue). That date decides whether you pay by 15 December or 31 January.',
-  },
-  {
-    q: 'Can a loss reduce my CGT?',
-    a: 'An allowable loss can be deducted from chargeable gains in the same tax year. Unused losses can be carried forward to later years. Revenue also has rules for spouses and civil partners. See the Revenue page on losses linked above.',
-  },
-  {
-    q: 'Is tax on ETFs and funds the same as CGT?',
-    a: 'Usually not. Many funds and ETFs are taxed under exit tax instead: 38% from 1 January 2026, with a deemed disposal every 8 years. See the exit tax guide on this site.',
-  },
-];
-
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 const euro = (n: number) =>
   `€${n.toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 
-export default function CapitalGainsTaxClient() {
+const noSubscription = () => () => {};
+
+/**
+ * Today in Ireland. The server render uses the day the page was last (re)built, so search engines get the
+ * right phase from the hourly revalidate; the browser then switches to the visitor's real Irish day.
+ */
+function useIrishToday(serverDay: string) {
+  return useSyncExternalStore(noSubscription, () => irishToday(), () => serverDay);
+}
+
+export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: string }) {
+  const today = useIrishToday(serverDay ?? irishToday());
+  const schedule = useMemo(() => cgtSchedule(today) ?? cgtSchedule(irishToday())!, [today]);
+  const faqItems = useMemo(() => cgtCalculatorFaq(schedule), [schedule]);
   const dateId = useId();
   // Starts on Revenue's "How to calculate CGT" Example 1 (Mary), moved to a 2026 date to show the current rate.
   const [disposalDate, setDisposalDate] = useState('2026-11-20');
@@ -102,31 +88,7 @@ export default function CapitalGainsTaxClient() {
         <TaxDisclaimer />
       </PageHeader>
 
-      <section aria-labelledby="cgt-dates-heading" className="card mb-6 text-sm text-ink">
-        <h2 id="cgt-dates-heading" className="text-lg font-semibold">
-          When is CGT due for 2026 sales?
-        </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            Sold, gifted or transferred between 1 January and 30 November 2026: pay by{' '}
-            <strong>15 December 2026</strong>. Revenue says late payment incurs interest.
-          </li>
-          <li>
-            Sold, gifted or transferred in December 2026: pay by <strong>31 January 2027</strong>.
-          </li>
-        </ul>
-        <p className="mt-3 text-ink-muted">
-          The CGT return for 2026 is due by 31 October 2027, even if no tax is due. Source:{' '}
-          <a href={WHEN} className={link} target="_blank" rel="noopener noreferrer">
-            Revenue: when and how to pay and file
-          </a>
-          . Read the{' '}
-          <Link href="/cgt-payment-deadlines-ireland" className={link}>
-            deadlines explained
-          </Link>
-          .
-        </p>
-      </section>
+      <CgtDatesBox schedule={schedule} />
 
       <div className="card grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-1.5 text-sm font-medium text-ink">
@@ -230,7 +192,17 @@ export default function CapitalGainsTaxClient() {
               <p className="text-ink-muted">Losses to carry forward to later years: {euro(r.lossesCarriedForward)}</p>
             ) : null}
             <p>
-              Pay by <strong>{longDate(r.paymentDeadline)}</strong>. File your CGT return by{' '}
+              {janNovPaymentPassed(disposalDate, today) ? (
+                <>
+                  The payment date, <strong>{longDate(r.paymentDeadline)}</strong>, has passed. Pay as soon as
+                  possible. Revenue says: &ldquo;A late payment will incur an interest charge&rdquo;.{' '}
+                </>
+              ) : (
+                <>
+                  Pay by <strong>{longDate(r.paymentDeadline)}</strong>.{' '}
+                </>
+              )}
+              File your CGT return by{' '}
               <strong>{longDate(r.returnDeadline)}</strong>, even if no tax is due.
             </p>
             {r.provisional ? (
@@ -255,6 +227,9 @@ export default function CapitalGainsTaxClient() {
           </>
         )}
       </section>
+
+      {/* Hidden unless NEXT_PUBLIC_STRIPE_ENABLED=true. */}
+      <CgtProCta />
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-ink-muted">
         <h2 className="text-xl font-semibold text-ink">How the tax is worked out</h2>
@@ -331,7 +306,7 @@ export default function CapitalGainsTaxClient() {
         </p>
       </section>
 
-      <Faq items={CGT_FAQ} />
+      <Faq items={faqItems} />
       <WebAppJsonLd
         name="Irish capital gains tax calculator"
         path="/capital-gains-tax-calculator"

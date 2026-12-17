@@ -41,7 +41,8 @@ describe('share preview per page', () => {
 
   it.each(PAGES)('%s uses pageMeta with path %s', (file, p) => {
     const s = read(file);
-    expect(s).toContain('export const metadata = pageMeta({');
+    // The CGT calculator builds its metadata per day (generateMetadata), the rest use a static export.
+    expect(s).toMatch(/export const metadata = pageMeta\(\{|export function generateMetadata\(\)/);
     expect(s).toContain(`path: '${p}',`);
   });
 });
