@@ -88,7 +88,12 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
         'Sale price €20,000, less the €12,000 you paid and €200 of costs: chargeable gain **€7,800**.',
         'Less the €1,270 personal exemption: taxable gain **€6,530**.',
         'At 31%: **€2,024.30**. If the rate went back to 33% it would be **€2,154.90**.',
-        'The disposal was between 1 January and 30 November, so the payment date is **15 December 2026**.'
+        // The example is a 20 November 2026 disposal, so its 15 December 2026 date is past from 16 December 2026 on.
+        s.day > '2026-12-15'
+          ? 'The disposal was between 1 January and 30 November, so the payment date was **15 December 2026**, which has passed.'
+          : status === 'today'
+            ? 'The disposal was between 1 January and 30 November, so the payment date is **today, 15 December 2026**.'
+            : 'The disposal was between 1 January and 30 November, so the payment date is **15 December 2026**.'
       ]
     },
     {
