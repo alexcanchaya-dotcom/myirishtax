@@ -18,7 +18,8 @@ export type CalculatorKey =
   | 'leaving-ireland'
   | 'paye-refund-check'
   | 'capital-gains-tax'
-  | 'cgt-deadlines';
+  | 'cgt-deadlines'
+  | 'cgt-december';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -109,6 +110,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/cgt-payment-deadlines-ireland',
     label: 'CGT deadlines: 15 December and 31 January',
     blurb: 'Which payment date applies to your sale.',
+  },
+  {
+    key: 'cgt-december',
+    href: '/cgt-december-disposals-31-january',
+    label: 'CGT on December sales: pay by 31 January',
+    blurb: 'Dates, the Sunday deadline and how to pay.',
   },
 ];
 
