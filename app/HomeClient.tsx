@@ -14,6 +14,8 @@ import { TaxBreakdown, calculateNetIncome, compareScenarios } from '../lib/taxEn
 import { formatTaxYearLabel, getDefaultTaxYear, isSingleOnlyYear, isTaxYearAvailable, listSupportedYears } from '../lib/config/taxYearConfig';
 import { BUDGET_2027, SINGLE_ONLY_LINE } from '../lib/config/taxYear2027';
 import Link from 'next/link';
+import { cgtSchedule, homeCgtLinkText, irishToday } from '@/lib/cgtDeadlinePhase';
+import { useIrishToday } from '@/lib/hooks/useIrishToday';
 import { PageHeader } from '../components/PageHeader';
 import { FireHandoff } from '../components/FireHandoff';
 import { RelatedCalculators } from '../components/RelatedCalculators';
@@ -59,7 +61,8 @@ const REDUCED_USC_HINT =
 const CREDITS_HINT =
   'Only credits not already counted, e.g. rent tax credit (up to €1,000 in 2026, €2,000 for a couple; €1,150 and €2,300 in 2027) or dependent relative credit (€305). Your personal and Employee (PAYE) credits are already included.';
 
-export default function HomePage() {
+export default function HomePage({ serverDay }: { serverDay?: string } = {}) {
+  const today = useIrishToday(serverDay ?? irishToday());
   const { data: session } = useSession();
   const [income, setIncome] = useState(60000);
   const [period, setPeriod] = useState<'annual' | 'monthly' | 'weekly'>('annual');
@@ -488,7 +491,7 @@ export default function HomePage() {
         </Link>
         ,{' '}
         <Link href="/capital-gains-tax-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
-          capital gains tax (due 15 December or 31 January)
+          {homeCgtLinkText(cgtSchedule(today) ?? cgtSchedule(irishToday())!)}
         </Link>
         .
       </p>
