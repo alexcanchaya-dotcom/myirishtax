@@ -12,6 +12,7 @@ import { CgtDatesBox } from '@/components/CgtDatesBox';
 import { cgtSchedule, irishToday, janNovPaymentPassed } from '@/lib/cgtDeadlinePhase';
 import { cgtCalculatorFaq } from '@/lib/cgtCalculatorFaq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import { SaveCalculationButton } from '@/components/auth/SaveCalculationButton';
 import { CgtProCta } from '@/components/paywall/CgtProCta';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
@@ -227,6 +228,30 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
           </>
         )}
       </section>
+
+      {/* Flag-gated: renders nothing unless NEXT_PUBLIC_ACCOUNTS_ENABLED=true. Only for a supported result. */}
+      {r.supported ? (
+        <div className="mt-4">
+          <SaveCalculationButton
+            type="CGT"
+            defaultName={`CGT disposal ${disposalDate}`}
+            data={{
+              inputs: {
+                disposalDate,
+                proceeds,
+                acquisitionCost,
+                enhancementExpenditure: enhancement,
+                acquisitionCosts,
+                disposalCosts,
+                otherGains,
+                otherLosses,
+                lossesBroughtForward: lossesBf,
+              },
+              result: r,
+            }}
+          />
+        </div>
+      ) : null}
 
       {/* Hidden unless NEXT_PUBLIC_STRIPE_ENABLED=true. */}
       <CgtProCta />

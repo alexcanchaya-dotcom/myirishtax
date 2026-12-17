@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from '@/lib/db';
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 
-const prisma = new PrismaClient();
 
 const signupSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),

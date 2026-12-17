@@ -1,10 +1,12 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
+import type { Provider } from "next-auth/providers/index";
+import { googleCredentials } from "@/lib/auth/providers";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from '@/lib/db';
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
 
 /** Copies the user's plan from the database onto the session token. */
 async function refreshSubscription(
@@ -26,9 +28,13 @@ async function refreshSubscription(
   }
 }
 
-export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma),
-  providers: [
+/**
+ * Sign-in methods. Credentials (email + password) is the existing method. Google is added only when the accounts flag
+ * is on and GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are set (see lib/auth/providers.ts); otherwise it does not exist.
+ * Google does not link into an existing password account with the same email (no dangerous account linking).
+ */
+export function buildProviders(env: Record<string, string | undefined>): Provider[] {
+  const providers: Provider[] = [
     CredentialsProvider({
       name: "credentials",
       credentials: {
@@ -64,7 +70,15 @@ export const authOptions: NextAuthOptions = {
         };
       },
     }),
-  ],
+  ];
+  const google = googleCredentials(env);
+  if (google) providers.push(GoogleProvider({ clientId: google.clientId, clientSecret: google.clientSecret }));
+  return providers;
+}
+
+export const authOptions: NextAuthOptions = {
+  adapter: PrismaAdapter(prisma),
+  providers: buildProviders(process.env),
   session: {
     strategy: "jwt",
   },

@@ -1,13 +1,16 @@
 // Prisma schema for myIrishtax.com
-// Database: SQLite (easy migration to PostgreSQL later)
+// Database: PostgreSQL. DATABASE_URL is the pooled connection used by the app; DIRECT_URL is the direct connection
+// the Prisma CLI uses for migrations (on Neon these are the pooled and unpooled strings). Local development and
+// tests use any local Postgres, see docs/pro-build-plan.md.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // NextAuth.js models

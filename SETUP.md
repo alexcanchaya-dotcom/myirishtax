@@ -27,14 +27,14 @@ Initialize Prisma and create the database:
 # Generate Prisma client
 npx prisma generate
 
-# Create database tables
-npx prisma db push
+# Create database tables (needs a PostgreSQL database; see DATABASE_URL below)
+npx prisma migrate deploy
 
 # (Optional) Open Prisma Studio to view data
 npx prisma studio
 ```
 
-This will create a SQLite database file at `prisma/dev.db`.
+The schema is PostgreSQL. Locally use any Postgres (a Docker container, or a free Neon branch). The baseline migration is in `prisma/migrations/`.
 
 ### 3. Configure Environment Variables
 
@@ -48,7 +48,8 @@ Edit `.env` with your configuration:
 
 ```env
 # Database
-DATABASE_URL="file:./dev.db"
+DATABASE_URL="postgresql://postgres@localhost:5432/myirishtax"
+DIRECT_URL="postgresql://postgres@localhost:5432/myirishtax"   # same as DATABASE_URL locally; on Neon use the unpooled string
 
 # NextAuth - IMPORTANT: Generate a secure secret!
 NEXTAUTH_URL="http://localhost:3000"
@@ -257,24 +258,11 @@ Set all environment variables in your hosting platform:
 
 ### Database
 
-For production, migrate from SQLite to PostgreSQL:
+The schema is already PostgreSQL. Set both `DATABASE_URL` (pooled connection for the app) and `DIRECT_URL`
+(direct connection, used only by migrations), then apply the migrations once:
 
-1. Update `prisma/schema.prisma`:
-```prisma
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-```
-
-2. Update `DATABASE_URL` in `.env`:
-```
-DATABASE_URL="postgresql://user:password@host:5432/dbname"
-```
-
-3. Run migrations:
 ```bash
-npx prisma db push
+npx prisma migrate deploy
 ```
 
 ### Stripe

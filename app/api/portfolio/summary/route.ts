@@ -7,14 +7,13 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth/authOptions';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/db';
 import {
   PORTFOLIO_IMPORT_TYPE,
   buildPortfolioSummary,
   parseStoredImport,
 } from '@/lib/portfolio/summary';
 
-const prisma = new PrismaClient();
 
 export const dynamic = 'force-dynamic';
 
