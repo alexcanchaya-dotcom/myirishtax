@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
+import { UserNav } from '@/components/auth/UserNav';
 
 const navLinks = [
   { href: '/', label: 'PAYE' },
@@ -63,8 +64,11 @@ export function NavBar() {
               {link.label}
             </Link>
           ))}
+          {/* Account menu: flag-gated, renders nothing while NEXT_PUBLIC_ACCOUNTS_ENABLED is off. */}
+          <UserNav signedOutLinks={false} />
         </div>
         <div className="flex items-center gap-3 md:hidden">
+          <UserNav signedOutLinks={false} />
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
             className="rounded-md p-3 text-ink-muted hover:bg-white hover:text-ink"
