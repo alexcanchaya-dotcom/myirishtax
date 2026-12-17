@@ -12,6 +12,7 @@ import { CgtDatesBox } from '@/components/CgtDatesBox';
 import { cgtSchedule, irishToday } from '@/lib/cgtDeadlinePhase';
 import { cgtCalculatorFaq } from '@/lib/cgtCalculatorFaq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import { CgtProCta } from '@/components/paywall/CgtProCta';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
 const WHEN = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx';
@@ -216,6 +217,9 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
           </>
         )}
       </section>
+
+      {/* Hidden unless NEXT_PUBLIC_STRIPE_ENABLED=true. */}
+      <CgtProCta />
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-ink-muted">
         <h2 className="text-xl font-semibold text-ink">How the tax is worked out</h2>
