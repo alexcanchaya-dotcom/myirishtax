@@ -134,9 +134,8 @@ Google sign-in does not link itself to an existing email-and-password account wi
   `?error=OAuthAccountNotLinked` (`lib/auth/signInError.ts`). Other `?error=` values on the login page still show
   no message.
 - **Next.js security upgrade.** The first `npm run build` stops on Next.js's security-upgrade notice (the retry
-  builds). The upgrade is kept separate from this PR: it is prepared on a separate local draft branch,
-  `chore/nextjs-security-upgrade` (Next.js 16.4.3 to 16.5.2), which is not pushed and has no PR yet. When to publish
-  and merge it is the owner's decision.
+  builds). The upgrade is kept separate from this PR in draft PR #130 (`chore/nextjs-security-upgrade`, Next.js
+  16.4.3 to 16.5.2). When to merge it is the owner's decision.
 - **Not testable without real accounts and keys:** a real Stripe test checkout and portal, Stripe delivering
   webhooks to a deployment, Google's consent screen and real token exchange, and the Pro flow on the Vercel preview
   (which has no database and sits behind Vercel sign-in). Mocked tests cover these paths locally:
