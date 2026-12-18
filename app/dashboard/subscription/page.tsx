@@ -119,19 +119,15 @@ export default function SubscriptionPage() {
             <ul className="space-y-3 mb-8">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Basic PAYE calculator
-                </span>
+                <span className="text-sm text-gray-700">PAYE take-home calculator, all supported tax years</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">Current year only</span>
+                <span className="text-sm text-gray-700">Contractor, redundancy, rent credit and other calculators</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  View results on screen
-                </span>
+                <span className="text-sm text-gray-700">View results on screen, no account needed</span>
               </li>
             </ul>
 
@@ -166,43 +162,12 @@ export default function SubscriptionPage() {
             <div className="mb-6">
               <span className="text-4xl font-bold text-gray-900">€9.99</span>
               <span className="text-gray-600">/month</span>
-              <p className="text-sm text-gray-600 mt-1">or €79/year (save 34%)</p>
             </div>
 
             <ul className="space-y-3 mb-8">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  All tax years (2023-2026)
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">PDF exports</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Redundancy calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Rental income calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Contractor calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Save up to 10 calculations
-                </span>
+                <span className="text-sm text-gray-700">Save up to 10 calculations</span>
               </li>
             </ul>
 
@@ -242,45 +207,20 @@ export default function SubscriptionPage() {
             <div className="mb-6">
               <span className="text-4xl font-bold text-gray-900">€24.99</span>
               <span className="text-gray-600">/month</span>
-              <p className="text-sm text-gray-600 mt-1">
-                or €199/year (save 33%)
-              </p>
             </div>
 
             <ul className="space-y-3 mb-8">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm font-medium text-gray-700">
-                  Everything in Premium, plus:
-                </span>
+                <span className="text-sm font-medium text-gray-700">Everything in Premium, plus:</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  AI tax assistant
-                </span>
+                <span className="text-sm text-gray-700">CSV transaction imports</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  CSV transaction imports
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Full tax return computation
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Unlimited saved calculations
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">Priority support</span>
+                <span className="text-sm text-gray-700">Portfolio view with CGT by disposal date</span>
               </li>
             </ul>
 
@@ -314,7 +254,8 @@ export default function SubscriptionPage() {
 
         <div className="mt-12 text-center">
           <p className="text-gray-600 mb-4">
-            All plans include a 7-day money-back guarantee. Cancel anytime.
+            Paid plans are billed monthly. You can cancel at any time from Manage Subscription,
+            which opens the billing portal.
           </p>
           <p className="text-sm text-gray-500">
             Need help choosing? Contact us at support@myirishtax.com

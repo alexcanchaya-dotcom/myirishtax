@@ -71,53 +71,12 @@ export function PaywallModal({
                 <span className="text-4xl font-bold text-gray-900">€9.99</span>
                 <span className="text-gray-600">/month</span>
               </div>
-              <p className="text-sm text-gray-600 mt-1">or €79/year (save 34%)</p>
             </div>
 
             <ul className="space-y-3 mb-6">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  All tax years (2023-2026)
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Redundancy calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Rental income calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Contractor/self-employed calculator
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">PDF exports</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Save up to 10 calculations
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Scenario comparisons
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">Email support</span>
+                <span className="text-sm text-gray-700">Save up to 10 calculations</span>
               </li>
             </ul>
 
@@ -148,63 +107,20 @@ export function PaywallModal({
                 <span className="text-4xl font-bold text-gray-900">€24.99</span>
                 <span className="text-gray-600">/month</span>
               </div>
-              <p className="text-sm text-gray-600 mt-1">
-                or €199/year (save 33%)
-              </p>
             </div>
 
             <ul className="space-y-3 mb-6">
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700 font-medium">
-                  Everything in Premium, plus:
-                </span>
+                <span className="text-sm font-medium text-gray-700">Everything in Premium, plus:</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  AI tax assistant (ChatGPT-powered)
-                </span>
+                <span className="text-sm text-gray-700">CSV transaction imports</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  CSV transaction imports
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Full tax return computation
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  CGT, dividends, foreign income
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Unlimited saved calculations
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Multi-year tax planning
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">
-                  Downloadable exports
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Check className="h-5 w-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <span className="text-sm text-gray-700">Priority support</span>
+                <span className="text-sm text-gray-700">Portfolio view with CGT by disposal date</span>
               </li>
             </ul>
 
@@ -230,7 +146,7 @@ export function PaywallModal({
 
         <div className="p-6 bg-gray-50 border-t border-gray-200">
           <p className="text-sm text-gray-600 text-center">
-            All plans include a 7-day money-back guarantee. Cancel anytime.
+            Paid plans are billed monthly. You can cancel at any time from the billing portal.
           </p>
         </div>
       </div>
