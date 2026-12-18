@@ -142,7 +142,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
     },
     {
       k: 'p',
-      t: "31 January 2027 falls on a Sunday. We could not confirm from Revenue's page whether a payment on the next working day counts as on time, so do not assume it does. If your payment is for a December disposal, plan to pay before the weekend."
+      t: "31 January 2027 falls on a Sunday. We could not confirm from Revenue's page whether a payment on the next working day counts as on time, so do not assume it does. If your payment is for a December disposal, plan to pay before the weekend. Read our full guide to [CGT on December 2026 disposals](/cgt-december-disposals-31-january)."
     },
     {
       k: 'h2',
@@ -150,7 +150,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
     },
     {
       k: 'p',
-      t: 'Our free [capital gains tax calculator](/capital-gains-tax-calculator) estimates the tax and shows the payment date for the disposal date you enter. It is an estimate for common cases and does not cover every relief.'
+      t: 'Our free [capital gains tax calculator](/capital-gains-tax-calculator) estimates the tax and shows the payment date for the disposal date you enter. It is an estimate for common cases and does not cover every relief. If you sold in December 2026, you can also [open the calculator pre-set for a December 2026 disposal](/capital-gains-tax-calculator?period=december-2026).'
     },
     {
       k: 'p',
