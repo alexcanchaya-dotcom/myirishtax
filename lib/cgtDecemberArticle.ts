@@ -59,6 +59,10 @@ export function decemberBlocks(s: CgtSchedule): Block[] {
       k: 'p',
       t: 'Illustration only, not a real case: a taxable gain after the exemption of €8,730 (a €10,000 chargeable gain less the €1,270 exemption) is €2,706.30 of CGT at 31%, or €2,880.90 at 33%. To try your own figures, use the [CGT calculator](/capital-gains-tax-calculator).'
     },
+    {
+      k: 'p',
+      t: 'Note: gains on most ETFs and investment funds fall under exit tax rather than CGT — see our [exit tax guide](/exit-tax-ireland).'
+    },
     { k: 'h2', t: 'The 31% rate is provisional' },
     {
       k: 'p',
@@ -78,8 +82,8 @@ export function decemberBlocks(s: CgtSchedule): Block[] {
     {
       k: 'p',
       t: passed
-        ? `The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](${WHEN})", and a late return will incur a penalty. See [Revenue's page](${WHEN}) for how to pay.`
-        : `If you sold between 1 January and 30 November 2026, the payment date is ${status === 'today' ? 'today, ' : ''}15 December 2026. Revenue says: "[A late payment will incur an interest charge](${WHEN})", and a late return will incur a penalty.`
+        ? `The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](${WHEN})", and a late return will incur a penalty. See [Revenue's page](${WHEN}) for how to pay. For the full two-period schedule and a worked example, see [Irish CGT payment deadlines explained](/cgt-payment-deadlines-ireland).`
+        : `If you sold between 1 January and 30 November 2026, the payment date is ${status === 'today' ? 'today, ' : ''}15 December 2026. Revenue says: "[A late payment will incur an interest charge](${WHEN})", and a late return will incur a penalty. For the full two-period schedule and a worked example, see [Irish CGT payment deadlines explained](/cgt-payment-deadlines-ireland).`
     },
     {
       k: 'p',

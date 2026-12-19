@@ -115,7 +115,7 @@ export function cgtSchedule(dayInput: string): CgtSchedule | null {
  */
 export function weekendNote(s: CgtSchedule): string | null {
   if (!s.decemberDueOnWeekend || !s.fridayBeforeLabel) return null;
-  return `${s.decemberDueLabel} is a ${s.decemberDueWeekday}. Revenue's page lists that date and does not say it moves, so do not count on it: aim to pay by ${s.fridayBeforeLabel}.`;
+  return `${s.decemberDueLabel} is a ${s.decemberDueWeekday}. Revenue's page lists that date and does not say it moves, so do not count on it: aim to pay by ${s.fridayBeforeLabel} (our suggestion, not a Revenue rule).`;
 }
 
 /** Page title and meta description for the calculator page, by phase (title <= 60, description <= 155 characters). */

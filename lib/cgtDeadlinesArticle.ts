@@ -1,4 +1,5 @@
 import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import type { FaqItem } from '@/components/Faq';
 import type { Block } from '@/components/ArticleBlocks';
 import {
   janNovDateStatus,
@@ -24,7 +25,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
       ? [
           {
             k: 'p' as const,
-            t: `**Next payment date: 31 January 2027**, for disposals in December 2026. The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)".`
+            t: `**Next payment date: 31 January 2027**, for disposals in December 2026. The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)". See our full guide to [CGT on December 2026 disposals (31 January 2027)](/cgt-december-disposals-31-january).`
           }
         ]
       : []),
@@ -142,7 +143,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
     },
     {
       k: 'p',
-      t: "31 January 2027 falls on a Sunday. We could not confirm from Revenue's page whether a payment on the next working day counts as on time, so do not assume it does. If your payment is for a December disposal, plan to pay before the weekend."
+      t: "31 January 2027 falls on a Sunday. We could not confirm from Revenue's page whether a payment on the next working day counts as on time, so do not assume it does. If your payment is for a December disposal, aim to pay by **Friday 29 January 2027** (our suggestion, not a Revenue rule). See [CGT on December 2026 disposals](/cgt-december-disposals-31-january) for payment steps."
     },
     {
       k: 'h2',
@@ -158,4 +159,35 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
     }
   ];
   return blocks;
+}
+
+export function deadlinesFaq(s: CgtSchedule): FaqItem[] {
+  const later = leadsWithDecemberDeadline(s);
+  return [
+    {
+      q: 'When is CGT due for December 2026 disposals?',
+      a: '31 January 2027 (Revenue). Because 31 January 2027 is a Sunday and Revenue does not state a weekend rollover rule, aim to pay by Friday 29 January 2027 (our suggestion, not a Revenue rule).'
+    },
+    later
+      ? {
+          q: 'What if I missed the 15 December 2026 CGT payment date?',
+          a: 'The 15 December 2026 payment date for 1 January to 30 November 2026 disposals has passed. Revenue says: "A late payment will incur an interest charge." Pay through ROS or myAccount and check Revenue for current figures.'
+        }
+      : {
+          q: 'When is CGT due for January to November 2026 disposals?',
+          a: '15 December 2026 (Revenue). Revenue says: "A late payment will incur an interest charge."'
+        },
+    {
+      q: 'When is the 2026 CGT return due?',
+      a: '31 October 2027, even if no tax is due because of the €1,270 personal exemption, reliefs, or allowable losses (Revenue).'
+    },
+    {
+      q: 'What is the Irish CGT rate for 2026 disposals?',
+      a: `33% for disposals up to 6 October 2026, and 31% (provisional) for most disposals from 7 October 2026 until the Finance (No. 2) Bill 2026 is enacted. If not enacted, the rate would revert to 33% around 7 February 2027. The Bill was not law when we last checked on ${CGT_BILL_STATUS.checkedOn}.`
+    },
+    {
+      q: 'Can I transfer my €1,270 CGT exemption to my spouse or civil partner?',
+      a: 'No. Each individual has a €1,270 annual personal exemption, and Revenue states it cannot be transferred to a spouse or civil partner.'
+    }
+  ];
 }

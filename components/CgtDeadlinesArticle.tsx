@@ -5,13 +5,15 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { ArticleBlocks } from '@/components/ArticleBlocks';
+import { Faq } from '@/components/Faq';
+import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 import {
   cgtSchedule,
   irishToday,
   leadsWithDecemberDeadline
 } from '@/lib/cgtDeadlinePhase';
 import { useIrishToday } from '@/lib/hooks/useIrishToday';
-import { deadlinesBlocks } from '@/lib/cgtDeadlinesArticle';
+import { deadlinesBlocks, deadlinesFaq } from '@/lib/cgtDeadlinesArticle';
 
 /** Date-aware body of /cgt-payment-deadlines-ireland: from 16 December it leads with 31 January 2027. */
 export default function CgtDeadlinesArticle({
@@ -32,6 +34,7 @@ export default function CgtDeadlinesArticle({
         }
       >
         <TrustStrip
+          checkedDate={CGT_BILL_STATUS.checkedOn}
           sources={[
             {
               label: 'Revenue: when and how to pay and file CGT',
@@ -46,6 +49,7 @@ export default function CgtDeadlinesArticle({
         <TaxDisclaimer />
       </PageHeader>
       <ArticleBlocks blocks={deadlinesBlocks(schedule)} />
+      <Faq items={deadlinesFaq(schedule)} />
       <RelatedCalculators current="cgt-deadlines" />
     </main>
   );

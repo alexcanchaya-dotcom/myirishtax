@@ -80,6 +80,7 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
           The rate is 31% for disposals from 7 October 2026. That rate is provisional for now.
         </p>
         <TrustStrip
+          checkedDate={CGT_BILL_STATUS.checkedOn}
           sources={[
             { label: 'Revenue: how to calculate CGT', href: HOW },
             { label: 'Revenue: when to pay', href: WHEN },

@@ -228,8 +228,8 @@ describe('/budget-2027 confirmed', () => {
     // Same source as the CGT page, so the two cannot drift apart.
     expect(html).toContain('passed the Dáil on 25 November 2026');
     expect(html).toContain('completed Seanad Second, Third and Fourth Stages on 8 December 2026');
-    expect(html).toContain('The Seanad Final Stage and signing into law by the President are listed as future stages.');
-    expect(html).toContain('Checked on 14 Dec 2026.');
+    expect(html).toContain('Seanad Final Stage and Enacted (signing into law by the President) are still listed as future stages.');
+    expect(html).toContain('Checked on 18 Dec 2026.');
     expect(html).toContain(CGT_BILL_STATUS.summary);
     expect(html).not.toContain('awaiting the Seanad and enactment');
     expect(html).toContain('It is not law yet, so the figures could still change before it becomes law.');
