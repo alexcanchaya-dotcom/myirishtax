@@ -1,4 +1,5 @@
 import CapitalGainsTaxClient from './CapitalGainsTaxClient';
+import MarriedCoupleCgtHelper from './MarriedCoupleCgtHelper';
 import { pageMeta } from '@/lib/pageMeta';
 import {
   calculatorMeta,
@@ -14,10 +15,15 @@ export function generateMetadata() {
   return pageMeta({
     title,
     description,
-    path: '/capital-gains-tax-calculator',
+    path: '/capital-gains-tax-calculator'
   });
 }
 
 export default function Page() {
-  return <CapitalGainsTaxClient serverDay={irishToday()} />;
+  return (
+    <>
+      <CapitalGainsTaxClient serverDay={irishToday()} />
+      <MarriedCoupleCgtHelper />
+    </>
+  );
 }
