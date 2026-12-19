@@ -86,7 +86,7 @@ export default function MarriedCoupleCgtHelper() {
         exemption cannot be transferred to the other spouse, so €2,540 is only
         available when both of you have gains, for example on a jointly owned
         asset. If you live together, losses one of you cannot use can reduce the
-        other's gains in the same year, unless you elect for separate treatment.
+        other’s gains in the same year, unless you elect for separate treatment.
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Num
