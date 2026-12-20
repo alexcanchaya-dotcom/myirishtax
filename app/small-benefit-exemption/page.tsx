@@ -4,6 +4,7 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { pageMeta } from '@/lib/pageMeta';
+import { SMALL_BENEFIT_FAQ, smallBenefitFaqJsonLd } from '@/lib/smallBenefitFaq';
 
 export const metadata = pageMeta({
   title: 'Small benefit exemption (2025–2029): €1,500 and 5 vouchers explained | MyIrishTax',
@@ -199,26 +200,17 @@ export default function SmallBenefitExemptionPage() {
         <section>
           <h2 className={h2}>FAQs</h2>
           <div className="mt-3 space-y-4">
-            <div>
-              <p className="font-semibold text-ink">Is the small benefit exemption €1,500 in 2026?</p>
-              <p>Yes. Up to 5 benefits, worth up to €1,500 in total.</p>
-            </div>
-            <div>
-              <p className="font-semibold text-ink">Can my employer give me €1,500 in cash tax-free?</p>
-              <p>No. Cash, or a voucher that can be turned into cash, does not qualify.</p>
-            </div>
-            <div>
-              <p className="font-semibold text-ink">I got 3 vouchers worth €600 each. Are they all tax-free?</p>
-              <p>
-                No. The first two total €1,200, which is under €1,500. The third takes the total to €1,800, so the
-                third is taxed in full.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold text-ink">Does a Christmas party or team meal count?</p>
-              <p>It can. In Revenue&apos;s example, a €150 team meal was counted as one of Joe&apos;s 5 benefits.</p>
-            </div>
+            {SMALL_BENEFIT_FAQ.map((f) => (
+              <div key={f.q}>
+                <p className="font-semibold text-ink">{f.q}</p>
+                <p>{f.a}</p>
+              </div>
+            ))}
           </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(smallBenefitFaqJsonLd()).replace(/</g, '\\u003c') }}
+          />
         </section>
 
         <section>
@@ -251,7 +243,7 @@ export default function SmallBenefitExemptionPage() {
         <TaxDisclaimer />
 
         <section>
-          <h2 className={h2}>Sources (checked Sun 4 Oct 2026)</h2>
+          <h2 className={h2}>Sources (Revenue small benefit page re-checked Sat 19 Dec 2026; other sources checked Sun 4 Oct 2026)</h2>
           <ul className={`${list} text-sm`}>
             {SOURCES.map((s) => (
               <li key={s.href}>
