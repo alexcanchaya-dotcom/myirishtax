@@ -1,4 +1,5 @@
 import CgtDeadlinesArticle from '@/components/CgtDeadlinesArticle';
+import CgtLossCarryForwardHelper from './CgtLossCarryForwardHelper';
 import { pageMeta } from '@/lib/pageMeta';
 import {
   cgtSchedule,
@@ -23,5 +24,10 @@ export function generateMetadata() {
 }
 
 export default function Page() {
-  return <CgtDeadlinesArticle serverDay={irishToday()} />;
+  return (
+    <>
+      <CgtDeadlinesArticle serverDay={irishToday()} />
+      <CgtLossCarryForwardHelper />
+    </>
+  );
 }
