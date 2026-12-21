@@ -22,6 +22,9 @@ import {
   AutoEnrolmentBreakdown,
 } from "@/lib/taxEngine/autoEnrolmentCalculator";
 import { TrustStrip } from '@/components/TrustStrip';
+import { Faq, WebAppJsonLd } from '@/components/Faq';
+import Link from 'next/link';
+import { AUTO_ENROLMENT_FAQ } from '@/lib/aeEmergencyFaq';
 import { REVENUE_RATES } from '@/lib/config/siteRates';
 
 // Retirement age options: 60–70
@@ -50,6 +53,7 @@ function fmt(n: number, decimals = 0): string {
 function fmtEuro(n: number, decimals = 0): string {
   return `€${fmt(n, decimals)}`;
 }
+
 
 export default function AutoEnrolmentCalculatorPage() {
   const [annualSalary, setAnnualSalary] = useState(50000);
@@ -604,6 +608,26 @@ export default function AutoEnrolmentCalculatorPage() {
           </p>
         </div>
       </section>
+
+      <p className="mt-6 text-sm text-ink-muted">
+        Want to see your pay after the employee contribution?{' '}
+        <Link href="/" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+          Work out your take-home pay
+        </Link>
+        . Self-employed or contracting?{' '}
+        <Link href="/contractor-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+          Contractor calculator
+        </Link>
+        .
+      </p>
+
+      <Faq items={AUTO_ENROLMENT_FAQ} />
+
+      <WebAppJsonLd
+        name="Auto-enrolment calculator Ireland (MyFutureFund)"
+        path="/auto-enrolment-calculator"
+        description="See what you, your employer and the State pay into MyFutureFund, when you can opt out, and what to weigh before you decide. Not advice."
+      />
 
       <RelatedCalculators current="auto-enrolment" />
     </main>
