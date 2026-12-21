@@ -12,6 +12,7 @@ const PAGES: Array<[string, string]> = [
   ['app/about/page.tsx', '/about'],
   ['app/auto-enrolment-calculator/page.tsx', '/auto-enrolment-calculator'],
   ['app/contractor-calculator/page.tsx', '/contractor-calculator'],
+  ['app/contractor-vs-employee/page.tsx', '/contractor-vs-employee'],
   ['app/cookies/page.tsx', '/cookies'],
   ['app/disclaimer/page.tsx', '/disclaimer'],
   ['app/exit-tax-ireland/page.tsx', '/exit-tax-ireland'],
