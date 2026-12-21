@@ -17,12 +17,17 @@ export function ConsentBanner({ env }: { env?: Record<string, string | undefined
       className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white p-4 text-sm text-ink shadow-lg">
       <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          We&apos;d like to show ads from Google, which use cookies. The calculators work the same either way.{' '}
-          <Link href="/cookies" className="underline underline-offset-2">Cookies</Link>
+          We&apos;d like to show ads from Google, which use cookies. We only do this if you accept. The calculators
+          work the same either way, and you can change your choice any time from Cookie settings in the footer.{' '}
+          <Link href="/cookies" className="underline underline-offset-2">Cookie Policy</Link>
         </p>
         <div className="flex gap-2">
-          <button type="button" className="btn-quiet min-h-[44px]" onClick={() => choose('denied')}>No thanks</button>
-          <button type="button" className="btn-primary min-h-[44px]" onClick={() => choose('granted')}>Accept ads cookies</button>
+          <button type="button" className="btn-primary min-h-[44px] flex-1 sm:flex-none" onClick={() => choose('denied')}>
+            Reject non-essential
+          </button>
+          <button type="button" className="btn-primary min-h-[44px] flex-1 sm:flex-none" onClick={() => choose('granted')}>
+            Accept
+          </button>
         </div>
       </div>
     </div>
