@@ -1,4 +1,5 @@
 import CgtDecemberDisposalsArticle from '@/components/CgtDecemberDisposalsArticle';
+import DecemberCgtSplitHelper from './DecemberCgtSplitHelper';
 import { pageMeta } from '@/lib/pageMeta';
 import { irishToday } from '@/lib/cgtDeadlinePhase';
 
@@ -13,5 +14,10 @@ export const metadata = pageMeta({
 });
 
 export default function CgtDecemberDisposalsPage() {
-  return <CgtDecemberDisposalsArticle serverDay={irishToday()} />;
+  return (
+    <>
+      <CgtDecemberDisposalsArticle serverDay={irishToday()} />
+      <DecemberCgtSplitHelper />
+    </>
+  );
 }
