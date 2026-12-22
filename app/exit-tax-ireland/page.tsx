@@ -202,6 +202,7 @@ export default function ExitTaxIrelandPage() {
 
       <Faq items={EXIT_TAX_FAQ} id="exit-tax-faq" />
       <CgtProCta />
+      <p className="mt-8 text-sm text-ink-soft">Comparing funds with the new 2027 account? See the <Link href="/savings-and-investment-account-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">Investment Account (Irish ISA) guide</Link>.</p>
       <RelatedCalculators current="exit-tax" />
     </main>
   );

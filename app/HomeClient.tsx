@@ -497,6 +497,10 @@ export default function HomePage({ serverDay }: { serverDay?: string } = {}) {
         <Link href="/savings-and-investment-account-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
           Irish ISA / Investment Account (2027)
         </Link>
+        ,{' '}
+        <Link href="/effective-tax-rate-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+          effective tax rate
+        </Link>
         .
       </p>
     </main>
