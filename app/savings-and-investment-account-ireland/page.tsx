@@ -4,6 +4,7 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
+import { SponsoredPartnerSlot } from '@/components/SponsoredPartnerSlot';
 import { IRISH_SIA_RULES } from '@/lib/irishIsa';
 import { IRISH_ISA_FAQ } from '@/lib/irishIsaFaq';
 import { pageMeta } from '@/lib/pageMeta';
@@ -266,6 +267,8 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
           </ul>
         </section>
       </div>
+
+      <SponsoredPartnerSlot slot="sia-broker" className="mt-8" />
 
       <Faq items={IRISH_ISA_FAQ} />
       <WebAppJsonLd

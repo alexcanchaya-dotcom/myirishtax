@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { TrustStrip } from '@/components/TrustStrip';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
+import { SponsoredPartnerSlot } from '@/components/SponsoredPartnerSlot';
 import { pageMeta } from '@/lib/pageMeta';
 import { BUDGET_2027 } from '@/lib/config/taxYear2027';
 import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
@@ -170,6 +171,8 @@ export default function EffectiveTaxRateIrelandPage() {
           </ul>
         </section>
       </div>
+
+      <SponsoredPartnerSlot slot="pension-avc" className="mt-8" />
 
       <Faq items={faqItems} />
 

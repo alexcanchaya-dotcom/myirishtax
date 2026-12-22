@@ -1,5 +1,6 @@
 import CgtDecemberDisposalsArticle from '@/components/CgtDecemberDisposalsArticle';
 import DecemberCgtSplitHelper from './DecemberCgtSplitHelper';
+import { SponsoredPartnerSlot } from '@/components/SponsoredPartnerSlot';
 import { pageMeta } from '@/lib/pageMeta';
 import { irishToday } from '@/lib/cgtDeadlinePhase';
 
@@ -18,6 +19,10 @@ export default function CgtDecemberDisposalsPage() {
     <>
       <CgtDecemberDisposalsArticle serverDay={irishToday()} />
       <DecemberCgtSplitHelper />
+      <SponsoredPartnerSlot
+        slot="cgt-filing"
+        className="mx-auto max-w-2xl px-4 pb-12 sm:px-6"
+      />
     </>
   );
 }
