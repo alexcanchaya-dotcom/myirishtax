@@ -25,7 +25,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
       ? [
           {
             k: 'p' as const,
-            t: `**Next payment date: 31 January 2027**, for disposals in December 2026. The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)". See our full guide to [CGT on December 2026 disposals (31 January 2027)](/cgt-december-disposals-31-january).`
+            t: `**Next payment date: 31 January 2027**, for disposals in December 2026. The payment date for disposals from 1 January to 30 November 2026, 15 December 2026, has passed. Revenue says: "[A late payment will incur an interest charge](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx)". See our full guide to [CGT on December 2026 disposals (31 January 2027)](/cgt-december-disposals-31-january), or open the [CGT calculator pre-set for December 2026 disposals](/capital-gains-tax-calculator?period=december-2026).`
           }
         ]
       : []),
