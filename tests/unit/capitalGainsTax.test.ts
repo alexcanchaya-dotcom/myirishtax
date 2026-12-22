@@ -226,7 +226,7 @@ describe('CGT page wiring and wording', () => {
     expect(client).toContain('around 7 February');
     expect(CGT_BILL_STATUS.enacted).toBe(false);
     expect(CGT_BILL_STATUS.source).toBe('https://www.oireachtas.ie/en/bills/bill/2026/98/');
-    expect(CGT_BILL_STATUS.checkedOn).toBe('14 Dec 2026');
+    expect(CGT_BILL_STATUS.checkedOn).toBe('18 Dec 2026');
     expect(CGT_BILL_STATUS.summary).toContain('completed Seanad Second, Third and Fourth Stages on 8 December 2026');
     expect(`${client}${page}`).not.toMatch(/Bill (has been|was) (enacted|signed)/i);
   });

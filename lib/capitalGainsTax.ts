@@ -43,10 +43,10 @@ export const CGT_33_PERCENT_FROM = '2012-12-06';
  * Update this whenever the tracker changes. The page never says "enacted" unless `enacted` is true.
  */
 export const CGT_BILL_STATUS = {
-  checkedOn: '14 Dec 2026',
+  checkedOn: '18 Dec 2026',
   enacted: false,
   summary:
-    'The Oireachtas bill tracker shows the Bill passed the Dáil on 25 November 2026 and completed Seanad Second, Third and Fourth Stages on 8 December 2026. The Seanad Final Stage and signing into law by the President are listed as future stages.',
+    'The Oireachtas bill tracker (last updated 16 December 2026) shows the Bill passed the Dáil on 25 November 2026, completed Seanad Second, Third and Fourth Stages on 8 December 2026 and lists the Bill text as deemed to have been passed by both houses of the Oireachtas on 16 December 2026. Seanad Final Stage and Enacted (signing into law by the President) are still listed as future stages.',
   source: 'https://www.oireachtas.ie/en/bills/bill/2026/98/',
 } as const;
 

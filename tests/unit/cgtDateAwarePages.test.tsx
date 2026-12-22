@@ -199,3 +199,48 @@ describe('calculator page: "has passed" wording and FAQ JSON-LD equals the visib
     );
   });
 });
+
+describe('P1-P4 SEO, FAQ JSON-LD, cross-links, weekend guardrail and TrustStrip date', () => {
+  it('P1: /cgt-payment-deadlines-ireland renders 5-question visible FAQ matching FAQPage JSON-LD', () => {
+    for (const day of ['2026-12-15', '2026-12-18']) {
+      const html = deadlines(day);
+      const ld = jsonLdFaq(html);
+      expect(ld).not.toBeNull();
+      expect(ld.mainEntity).toHaveLength(5);
+      const vis = visibleAnswers(html);
+      expect(vis).toHaveLength(5);
+      ld.mainEntity.forEach((entry: { acceptedAnswer: { text: string } }, i: number) => {
+        expect(entry.acceptedAnswer.text).toBe(vis[i]);
+      });
+      expect(html).not.toContain('pay as soon as you can');
+    }
+    expect(deadlines('2026-12-18')).toContain('What if I missed the 15 December 2026 CGT payment date?');
+    expect(deadlines('2026-12-15')).toContain('When is CGT due for January to November 2026 disposals?');
+  });
+
+  it('P2: bidirectional in-body cross-links and /exit-tax-ireland note on December article', () => {
+    const dlHtml = deadlines('2026-12-18');
+    const dlBody = dlHtml.slice(0, dlHtml.indexOf('Related calculators'));
+    expect(dlBody).toContain('href="/cgt-december-disposals-31-january"');
+
+    const decHtml = dec('2026-12-18');
+    const decBody = decHtml.slice(0, decHtml.indexOf('Related calculators'));
+    expect(decBody).toContain('href="/cgt-payment-deadlines-ireland"');
+    expect(decBody).toContain('href="/exit-tax-ireland"');
+  });
+
+  it('P3: Sunday section on /cgt-payment-deadlines-ireland names Friday 29 January 2027 as our suggestion', () => {
+    const html = deadlines('2026-12-18');
+    expect(html).toContain('Friday 29 January 2027');
+    expect(html).toContain('our suggestion, not a Revenue rule');
+  });
+
+  it('P4: all 3 CGT pages show checked 18 Dec 2026 in TrustStrip and keep provisional 31% flag', () => {
+    for (const html of [calc('2026-12-18'), dec('2026-12-18'), deadlines('2026-12-18')]) {
+      expect(html).toContain('checked 18 Dec 2026');
+      expect(html).not.toContain('checked 30 Nov 2026');
+      expect(html).toMatch(/provisional/i);
+      expect(html).not.toMatch(/Aleksander|Canchaya|McAllen|ACCA|accountant/i);
+    }
+  });
+});

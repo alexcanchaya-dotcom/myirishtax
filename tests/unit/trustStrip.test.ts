@@ -22,7 +22,8 @@ describe('trust strip', () => {
     expect(RATES_CHECKED).toMatch(/^\d{1,2} [A-Z][a-z]{2} 20\d\d$/);
     const strip = read('components/TrustStrip.tsx');
     expect(strip).toContain('{RATES_LABEL}');
-    expect(strip).toContain('checked {RATES_CHECKED}');
+    expect(strip).toContain('checkedDate = RATES_CHECKED');
+    expect(strip).toContain('checked {checkedDate}');
     expect(strip).toContain('Sources:');
     expect(strip).toContain('Estimate only, not financial or tax advice');
     expect(strip).not.toMatch(/2026 rates/);

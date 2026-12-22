@@ -66,6 +66,7 @@ describe('cgtSchedule phases (Irish calendar day)', () => {
     expect(note).toContain('31 January 2027 is a Sunday');
     expect(note).toContain('Friday 29 January 2027');
     expect(note).toContain('does not say it moves');
+    expect(note).toContain('(our suggestion, not a Revenue rule)');
     // 31 January 2028 is a Monday: no note.
     expect(weekendNote(cgtSchedule('2027-12-16')!)).toBeNull();
   });
@@ -125,7 +126,7 @@ describe('calculator page by day', () => {
       expect(html).toContain('The 31% rate is provisional');
       expect(html).toContain('around 7 February');
       expect(html).toMatch(/general information, not tax advice/i);
-      expect(html).toContain('Bill status, checked 14 Dec 2026');
+      expect(html).toContain('Bill status, checked 18 Dec 2026');
     }
   });
 

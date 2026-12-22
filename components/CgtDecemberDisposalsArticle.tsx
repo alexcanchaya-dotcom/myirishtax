@@ -6,6 +6,7 @@ import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { Faq } from '@/components/Faq';
 import { ArticleBlocks } from '@/components/ArticleBlocks';
+import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
 import { cgtSchedule, irishToday } from '@/lib/cgtDeadlinePhase';
 import { useIrishToday } from '@/lib/hooks/useIrishToday';
 import {
@@ -27,6 +28,7 @@ export default function CgtDecemberDisposalsArticle({
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
       <PageHeader title="CGT on December 2026 disposals: pay by 31 January 2027">
         <TrustStrip
+          checkedDate={CGT_BILL_STATUS.checkedOn}
           sources={[
             { label: 'Revenue: when and how to pay and file CGT', href: WHEN },
             { label: 'Revenue: what is exempt from CGT', href: EXEMPT },
