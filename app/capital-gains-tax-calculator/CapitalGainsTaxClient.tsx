@@ -12,6 +12,12 @@ import { CgtDatesBox } from '@/components/CgtDatesBox';
 import { cgtSchedule, irishToday, janNovPaymentPassed } from '@/lib/cgtDeadlinePhase';
 import { cgtCalculatorFaq } from '@/lib/cgtCalculatorFaq';
 import { calculateCgt, CGT_ANNUAL_EXEMPTION, CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import {
+  defaultDecember2026Date,
+  formatCgtPaymentSummary,
+  isDecember2026Date,
+  resolveInitialDisposalDate,
+} from '@/lib/cgtUrlState';
 import { CgtProCta } from '@/components/paywall/CgtProCta';
 
 const HOW = 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx';
@@ -39,13 +45,29 @@ function useIrishToday(serverDay: string) {
   return useSyncExternalStore(noSubscription, () => irishToday(), () => serverDay);
 }
 
-export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: string }) {
+export default function CapitalGainsTaxClient({
+  serverDay,
+  initialSearch,
+}: {
+  serverDay?: string;
+  initialSearch?: string;
+}) {
   const today = useIrishToday(serverDay ?? irishToday());
   const schedule = useMemo(() => cgtSchedule(today) ?? cgtSchedule(irishToday())!, [today]);
   const faqItems = useMemo(() => cgtCalculatorFaq(schedule), [schedule]);
   const dateId = useId();
-  // Starts on Revenue's "How to calculate CGT" Example 1 (Mary), moved to a 2026 date to show the current rate.
-  const [disposalDate, setDisposalDate] = useState('2026-11-20');
+  const browserSearch = useSyncExternalStore(
+    noSubscription,
+    () => (typeof window === 'undefined' ? '' : window.location.search),
+    () => initialSearch ?? '',
+  );
+  const effectiveSearch = initialSearch ?? browserSearch;
+  // Starts on Revenue's "How to calculate CGT" Example 1 (Mary), moved to a 2026 date, or on a URL preset (e.g. ?period=december-2026).
+  const [editedDisposalDate, setEditedDisposalDate] = useState<string | null>(null);
+  const disposalDate =
+    editedDisposalDate ?? resolveInitialDisposalDate(effectiveSearch, today).disposalDate;
+  const setDisposalDate = (next: string) => setEditedDisposalDate(next);
+  const [summaryStatus, setSummaryStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [proceeds, setProceeds] = useState(380_000);
   const [acquisitionCost, setAcquisitionCost] = useState(130_000);
   const [enhancement, setEnhancement] = useState(0);
@@ -106,6 +128,19 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
           <p id={`${dateId}-hint`} className="text-xs font-normal leading-snug text-ink-muted">
             For a sale under a written contract, this is usually the date of the contract, not completion.
           </p>
+          {isDecember2026Date(disposalDate) ? (
+            <p className="text-xs font-normal text-brand-700">
+              December 2026 disposal window selected: pay by 31 January 2027 (a Sunday — aim for Friday 29 January 2027).
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setDisposalDate(defaultDecember2026Date(today))}
+              className="mt-1 self-start rounded-md border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-brand-50 print:hidden"
+            >
+              Sold in December 2026? Set date (due 31 Jan 2027)
+            </button>
+          )}
         </div>
         <CalculatorInput
           label="Sale price (or market value)"
@@ -203,9 +238,47 @@ export default function CapitalGainsTaxClient({ serverDay }: { serverDay?: strin
                   Pay by <strong>{longDate(r.paymentDeadline)}</strong>.{' '}
                 </>
               )}
+              {r.paymentDeadline === '2027-01-31' ? (
+                <>
+                  (31 January 2027 is a Sunday — aim to pay by <strong>Friday 29 January 2027</strong> via ROS or
+                  myAccount.){' '}
+                </>
+              ) : null}
               File your CGT return by{' '}
               <strong>{longDate(r.returnDeadline)}</strong>, even if no tax is due.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1 print:hidden">
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={async () => {
+                  const text = formatCgtPaymentSummary({ disposalDate, today, result: r });
+                  try {
+                    await navigator.clipboard.writeText(text);
+                    setSummaryStatus('copied');
+                  } catch {
+                    setSummaryStatus('failed');
+                  }
+                  window.setTimeout(() => setSummaryStatus('idle'), 2500);
+                }}
+              >
+                Copy payment summary
+              </button>
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={() => window.print()}
+              >
+                Print summary
+              </button>
+              <span className="text-xs text-ink-muted" aria-live="polite">
+                {summaryStatus === 'copied'
+                  ? 'Payment summary copied'
+                  : summaryStatus === 'failed'
+                    ? 'Could not copy automatically — use Print summary instead'
+                    : ''}
+              </span>
+            </div>
             {r.provisional ? (
               <div className="rounded-md border border-line p-3">
                 <p className="font-medium">The 31% rate is provisional</p>

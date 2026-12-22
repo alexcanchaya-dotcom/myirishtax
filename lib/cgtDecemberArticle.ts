@@ -57,7 +57,7 @@ export function decemberBlocks(s: CgtSchedule): Block[] {
     },
     {
       k: 'p',
-      t: 'Illustration only, not a real case: a taxable gain after the exemption of €8,730 (a €10,000 chargeable gain less the €1,270 exemption) is €2,706.30 of CGT at 31%, or €2,880.90 at 33%. To try your own figures, use the [CGT calculator](/capital-gains-tax-calculator).'
+      t: 'Illustration only, not a real case: a taxable gain after the exemption of €8,730 (a €10,000 chargeable gain less the €1,270 exemption) is €2,706.30 of CGT at 31%, or €2,880.90 at 33%. To try your own figures, open the [CGT calculator pre-set for a December 2026 disposal](/capital-gains-tax-calculator?period=december-2026).'
     },
     {
       k: 'p',
