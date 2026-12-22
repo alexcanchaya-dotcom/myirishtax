@@ -348,6 +348,7 @@ export default function Budget2027Page() {
 
       <Faq items={BUDGET_2027_FAQ} />
       <WebAppJsonLd name="Budget 2027 calculator" path="/budget-2027" description={DESCRIPTION} />
+      <p className="mt-8 text-sm text-ink-soft">Next: see your <Link href="/effective-tax-rate-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">effective tax rate</Link> or the <Link href="/savings-and-investment-account-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">Investment Account (Irish ISA)</Link>.</p>
     </main>
   );
 }

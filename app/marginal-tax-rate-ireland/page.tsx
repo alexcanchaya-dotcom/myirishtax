@@ -198,6 +198,7 @@ export default function MarginalTaxRatePage() {
           </ul>
         </section>
       </div>
+      <p className="mt-8 text-sm text-ink-soft">Your marginal rate is not what you pay on average. See your <Link href="/effective-tax-rate-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">effective tax rate</Link>.</p>
       <RelatedCalculators current="marginal-rate" />
     </main>
   );

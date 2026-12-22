@@ -20,7 +20,8 @@ export type CalculatorKey =
   | 'capital-gains-tax'
   | 'cgt-deadlines'
   | 'cgt-december'
-  | 'irish-isa';
+  | 'irish-isa'
+  | 'effective-rate';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -87,6 +88,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/savings-and-investment-account-ireland',
     label: 'Investment Account (Irish ISA)',
     blurb: '€12,000/yr cap, €50,000 tax-free threshold, launching 1 July 2027.',
+  },
+  {
+    key: 'effective-rate',
+    href: '/effective-tax-rate-ireland',
+    label: 'Effective tax rate',
+    blurb: 'Your real combined rate vs your marginal rate.',
   },
   {
     key: 'exit-tax',
