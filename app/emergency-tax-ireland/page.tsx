@@ -5,6 +5,8 @@ import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { AffiliateRefundCTA } from '@/components/AffiliateRefundCTA';
 import { pageMeta } from '@/lib/pageMeta';
+import { Faq } from '@/components/Faq';
+import { EMERGENCY_TAX_FAQ } from '@/lib/aeEmergencyFaq';
 
 export const metadata = pageMeta({
   title: 'Emergency tax in Ireland: why it happens and how to fix it | MyIrishTax',
@@ -18,6 +20,7 @@ const R_RULES = 'https://www.revenue.ie/en/jobs-and-pensions/emergency-tax/emerg
 const R_STOP = 'https://www.revenue.ie/en/jobs-and-pensions/emergency-tax/getting-off-emergency-tax.aspx';
 const R_REFUND = 'https://www.revenue.ie/en/jobs-and-pensions/emergency-tax/get-refund-emergency-tax.aspx';
 const R_CHARTS = 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx';
+
 
 const h2 = 'text-xl font-semibold text-ink';
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
@@ -150,6 +153,26 @@ export default function EmergencyTaxPage() {
             </Link>
           </p>
         </section>
+
+        <section>
+          <h2 className={h2}>Related checks</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              Paid too much tax this year or in earlier years?{' '}
+              <Link href="/paye-refund-check" className={link}>
+                PAYE refund check
+              </Link>
+            </li>
+            <li>
+              Leaving Ireland after a short job?{' '}
+              <Link href="/tax-back-leaving-ireland" className={link}>
+                Tax back when leaving Ireland
+              </Link>
+            </li>
+          </ul>
+        </section>
+
+        <Faq items={EMERGENCY_TAX_FAQ} />
 
         <AffiliateRefundCTA page="emergency-tax" />
 
