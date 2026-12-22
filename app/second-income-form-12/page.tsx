@@ -3,6 +3,8 @@ import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { TrustStrip } from '@/components/TrustStrip';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
+import { Faq } from '@/components/Faq';
+import { SECOND_INCOME_FAQ } from '@/lib/budgetSecondIncomeFaq';
 import { AffiliateRefundCTA } from '@/components/AffiliateRefundCTA';
 import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { pageMeta } from '@/lib/pageMeta';
@@ -243,29 +245,7 @@ export default function SecondIncomeForm12Page() {
           </ul>
         </section>
 
-        <section>
-          <h2 className={h2}>FAQs</h2>
-          <div className="mt-3 space-y-4">
-            <div>
-              <p className="font-semibold text-ink">My rental profit is €6,000. Can I use Form 12?</p>
-              <p>No. Over €5,000 net, you must register for self-assessment and file a Form 11 through ROS.</p>
-            </div>
-            <div>
-              <p className="font-semibold text-ink">I sold some old clothes online. Is that income?</p>
-              <p>
-                Selling personal items you no longer need is unlikely to be a trade. Revenue&apos;s example: a €500 bag
-                sold for €400 made no profit, so there was nothing to declare.
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold text-ink">I sold shares at a profit. Is Form 12 enough?</p>
-              <p>
-                You can report the gain on the paper Form 12 or Form CG1, not the online Form 12. Pay the CGT by the
-                payment dates above.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Faq items={SECOND_INCOME_FAQ} />
 
         <section>
           <h2 className={h2}>Related pages</h2>
@@ -281,6 +261,30 @@ export default function SecondIncomeForm12Page() {
                 Contractor calculator
               </Link>{' '}
               – estimate tax on self-employed income
+            </li>
+            <li>
+              <Link href="/capital-gains-tax-calculator" className={link}>
+                Capital Gains Tax calculator
+              </Link>{' '}
+              – estimate CGT on share or crypto disposals
+            </li>
+            <li>
+              <Link href="/cgt-payment-deadlines-ireland" className={link}>
+                CGT payment deadlines
+              </Link>{' '}
+              – 15 December and 31 January payment dates
+            </li>
+            <li>
+              <Link href="/paye-refund-check" className={link}>
+                PAYE refund check
+              </Link>{' '}
+              – claim back overpaid tax under the 4-year rule
+            </li>
+            <li>
+              <Link href="/budget-2027" className={link}>
+                Budget 2027 calculator
+              </Link>{' '}
+              – 2027 income tax bands and credits
             </li>
             <li>
               <Link href="/rent-tax-credit" className={link}>

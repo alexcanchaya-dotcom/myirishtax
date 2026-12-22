@@ -8,6 +8,8 @@ import { buildBudgetTable, type BudgetTableRow } from '@/lib/budget/budgetTable'
 import { headlineWeekly } from '@/lib/budget/compareYears';
 import { Budget2027Compare } from '@/components/budget/Budget2027Compare';
 import { TrustStrip } from '@/components/TrustStrip';
+import { Faq, WebAppJsonLd } from '@/components/Faq';
+import { BUDGET_2027_FAQ } from '@/lib/budgetSecondIncomeFaq';
 
 // Live once BUDGET_2027.status is 'confirmed' (Al, 10 Oct 2026). While pending, PendingPage reads no figures,
 // so partial figures can never reach the page.
@@ -336,10 +338,16 @@ export default function Budget2027Page() {
             </Link>
             ,{' '}
             <Link href="/auto-enrolment-calculator" className={link}>auto-enrolment</Link>,{' '}
-            <Link href="/redundancy-calculator" className={link}>redundancy</Link>.
+            <Link href="/redundancy-calculator" className={link}>redundancy</Link>,{' '}
+            <Link href="/capital-gains-tax-calculator" className={link}>CGT calculator</Link>,{' '}
+            <Link href="/exit-tax-ireland" className={link}>ETF exit tax</Link>,{' '}
+            <Link href="/second-income-form-12" className={link}>second income &amp; Form 12</Link>.
           </p>
         </section>
       </div>
+
+      <Faq items={BUDGET_2027_FAQ} />
+      <WebAppJsonLd name="Budget 2027 calculator" path="/budget-2027" description={DESCRIPTION} />
     </main>
   );
 }
