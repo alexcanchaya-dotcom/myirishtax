@@ -493,6 +493,10 @@ export default function HomePage({ serverDay }: { serverDay?: string } = {}) {
         <Link href="/capital-gains-tax-calculator" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
           {homeCgtLinkText(cgtSchedule(today) ?? cgtSchedule(irishToday())!)}
         </Link>
+        ,{' '}
+        <Link href="/savings-and-investment-account-ireland" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+          Irish ISA / Investment Account (2027)
+        </Link>
         .
       </p>
     </main>

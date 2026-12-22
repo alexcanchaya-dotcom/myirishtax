@@ -27,6 +27,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/capital-gains-tax-calculator': '2026-12-14',
   '/cgt-payment-deadlines-ireland': '2026-12-13',
   '/cgt-december-disposals-31-january': '2026-12-14',
+  '/savings-and-investment-account-ireland': '2026-12-22',
 };
 export const SITEMAP_PATHS = Object.keys(SITEMAP_LASTMOD);
 
