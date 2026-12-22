@@ -32,6 +32,7 @@ const mobileGroups: { heading: string; links: { href: string; label: string }[] 
       { href: '/small-benefit-exemption', label: 'Small benefit exemption' },
       { href: '/second-income-form-12', label: 'Second income / Form 12' },
       { href: '/payslip-october-prsi', label: 'Why October pay dropped' },
+      { href: '/savings-and-investment-account-ireland', label: 'Investment Account (Irish ISA)' },
       { href: '/exit-tax-ireland', label: 'Exit tax (funds and ETFs)' },
       { href: '/emergency-tax-ireland', label: 'Emergency tax' },
       { href: '/paye-refund-check', label: 'PAYE refund check (4 years)' },

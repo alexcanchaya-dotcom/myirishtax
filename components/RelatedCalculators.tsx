@@ -19,7 +19,8 @@ export type CalculatorKey =
   | 'paye-refund-check'
   | 'capital-gains-tax'
   | 'cgt-deadlines'
-  | 'cgt-december';
+  | 'cgt-december'
+  | 'irish-isa';
 
 const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: string }[] = [
   { key: 'take-home', href: '/', label: 'Take-home pay', blurb: 'PAYE, USC and PRSI on your salary.' },
@@ -80,6 +81,12 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     href: '/small-benefit-exemption',
     label: 'Small benefit exemption',
     blurb: 'Tax-free vouchers from your employer.',
+  },
+  {
+    key: 'irish-isa',
+    href: '/savings-and-investment-account-ireland',
+    label: 'Investment Account (Irish ISA)',
+    blurb: '€12,000/yr cap, €50,000 tax-free threshold, launching 1 July 2027.',
   },
   {
     key: 'exit-tax',
