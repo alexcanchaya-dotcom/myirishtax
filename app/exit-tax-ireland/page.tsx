@@ -6,6 +6,7 @@ import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { EXIT_TAX, deemedDisposalExample, exitTaxExampleRows } from '@/lib/exitTax';
 import { pageMeta } from '@/lib/pageMeta';
+import EtfVsCgtComparisonHelper from './EtfVsCgtComparisonHelper';
 
 export const metadata = pageMeta({
   title: 'Exit tax in Ireland: 38% now, 35% from 1 January 2027 (Finance Bill) | MyIrishTax',
@@ -131,6 +132,8 @@ export default function ExitTaxIrelandPage() {
             Shares and other assets taxed under capital gains tax are separate.
           </p>
         </section>
+
+        <EtfVsCgtComparisonHelper />
 
         <section>
           <h2 className={h2}>Sources</h2>
