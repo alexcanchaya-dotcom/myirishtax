@@ -9,6 +9,9 @@ import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { HowToClaimSection } from '@/components/rent/HowToClaimSection';
 import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { TrustStrip } from '@/components/TrustStrip';
+import Link from 'next/link';
+import { Faq, WebAppJsonLd } from '@/components/Faq';
+import { RENT_CREDIT_FAQ, RENT_CREDIT_APP } from '@/lib/exitRentSeo';
 
 // ─── Rent Tax Credit rates ────────────────────────────────────────────────
 type FilingStatus = 'single' | 'jointly';
@@ -347,6 +350,17 @@ export default function RentTaxCreditPage() {
           </div>
         </div>
 
+        {/* Related checks */}
+        <div className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-700" data-testid="rent-credit-related">
+          <h2 className="font-semibold text-gray-900 mb-2">Related checks</h2>
+          <p>
+            Paid too much tax in past years? Run the{' '}
+            <Link href="/paye-refund-check" className="underline underline-offset-2">PAYE refund check</Link>. To see your
+            take-home pay after credits, use the{' '}
+            <Link href="/" className="underline underline-offset-2">take-home pay calculator</Link>.
+          </p>
+        </div>
+
         {/* Disclaimer */}
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-xs text-gray-500">
           Based on published Irish tax bands; not advice. The Rent Tax Credit is non-refundable and
@@ -354,6 +368,8 @@ export default function RentTaxCreditPage() {
         </div>
       </section>
 
+      <Faq items={RENT_CREDIT_FAQ} id="rent-credit-faq" />
+      <WebAppJsonLd {...RENT_CREDIT_APP} />
       <RelatedCalculators current="rent-credit" />
     </main>
   );

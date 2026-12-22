@@ -7,6 +7,8 @@ import { CgtProCta } from '@/components/paywall/CgtProCta';
 import { EXIT_TAX, deemedDisposalExample, exitTaxExampleRows } from '@/lib/exitTax';
 import { pageMeta } from '@/lib/pageMeta';
 import EtfVsCgtComparisonHelper from './EtfVsCgtComparisonHelper';
+import { Faq } from '@/components/Faq';
+import { EXIT_TAX_FAQ } from '@/lib/exitRentSeo';
 
 export const metadata = pageMeta({
   title: 'Exit tax in Ireland: 38% now, 35% from 1 January 2027 (Finance Bill) | MyIrishTax',
@@ -134,6 +136,25 @@ export default function ExitTaxIrelandPage() {
         </section>
 
         <EtfVsCgtComparisonHelper />
+        <section data-testid="exit-tax-related">
+          <h2 className={h2}>Related checks</h2>
+          <ul className={list}>
+            <li>
+              Selling shares rather than funds? Use the{' '}
+              <Link href="/capital-gains-tax-calculator" className={link}>
+                capital gains tax calculator
+              </Link>
+              .
+            </li>
+            <li>
+              See every Budget 2027 change in one place:{' '}
+              <Link href="/budget-2027" className={link}>
+                Budget 2027 summary
+              </Link>
+              .
+            </li>
+          </ul>
+        </section>
 
         <section>
           <h2 className={h2}>Sources</h2>
@@ -179,6 +200,7 @@ export default function ExitTaxIrelandPage() {
         </section>
       </div>
 
+      <Faq items={EXIT_TAX_FAQ} id="exit-tax-faq" />
       <CgtProCta />
       <RelatedCalculators current="exit-tax" />
     </main>
