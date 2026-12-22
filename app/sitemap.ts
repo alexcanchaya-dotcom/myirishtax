@@ -21,6 +21,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/payslip-october-prsi': '2026-10-07',
   '/exit-tax-ireland': '2026-10-21',
   '/marginal-tax-rate-ireland': '2026-10-10',
+  '/effective-tax-rate-ireland': '2026-12-22',
   '/emergency-tax-ireland': '2026-10-15',
   '/paye-refund-check': '2026-10-23',
   '/tax-back-leaving-ireland': '2026-10-23',
