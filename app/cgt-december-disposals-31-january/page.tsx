@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export const metadata = pageMeta({
   title: 'CGT on December Sales: Pay by 31 January 2027 (Ireland)',
   description:
-    'Sold or gifted an asset in December 2026? Irish CGT is due 31 January 2027, a Sunday. Dates, the 31% provisional rate and how to pay. Not tax advice.',
+    'Sold or gifted an asset in December 2026? Irish CGT is due 31 January 2027, a Sunday. Dates, the 31% rate (now law) and how to pay. Not tax advice.',
   path: '/cgt-december-disposals-31-january'
 });
 

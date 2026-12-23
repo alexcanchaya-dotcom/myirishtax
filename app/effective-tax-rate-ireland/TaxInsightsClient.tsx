@@ -404,7 +404,7 @@ export function TaxInsightsClient() {
         </h2>
         <p className="mt-1 text-sm text-ink-muted">
           Year-on-year 2026 vs 2027 take-home pay and effective tax rate computed directly from the verified
-          Budget 2027 / Finance (No. 2) Bill 2026 bands, credits, USC thresholds and scheduled Class A PRSI rates.
+          Budget 2027 / Finance (No. 2) Act 2026 bands, credits, USC thresholds and scheduled Class A PRSI rates.
           {profile === 'married-two'
             ? ' Married 2-earner rows model an equal 50/50 split of household gross salary.'
             : ''}

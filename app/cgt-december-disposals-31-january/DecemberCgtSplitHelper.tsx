@@ -56,7 +56,7 @@ export default function DecemberCgtSplitHelper() {
       <p className="mt-1 text-sm">
         Check how much of your single {eurWholeOrCents(CGT_ANNUAL_EXEMPTION)}{' '}
         annual exemption remains for December 2026 disposals, compare the 31%
-        provisional rate against the 33% fallback rate, and run through the 31
+        rate (now law) with the 33% rate that applied up to 6 October 2026, and run through the 31
         January 2027 payment checklist.
       </p>
 
@@ -124,14 +124,13 @@ export default function DecemberCgtSplitHelper() {
           </tr>
           <tr className="border-t font-semibold">
             <td className="py-1.5">
-              Provisional 31% CGT due by 31 January 2027
+              31% CGT due by 31 January 2027
             </td>
             <td className="text-right">{eur(result.cgtDueAt31)}</td>
           </tr>
           <tr>
             <td className="py-1">
-              Fallback 33% comparison (if Finance (No. 2) Bill 2026 is not
-              enacted)
+              For comparison: at the 33% rate (disposals up to 6 October 2026)
             </td>
             <td className="text-right">{eur(result.cgtDueAt33)}</td>
           </tr>
@@ -197,8 +196,8 @@ export default function DecemberCgtSplitHelper() {
       </div>
 
       <p className="mt-4 text-xs opacity-75">
-        Estimate only, not tax advice. Standard rates shown (31% provisional
-        from 7 October 2026; 33% up to 6 October 2026); development land and
+        Estimate only, not tax advice. Standard rates shown (31% from 7 October 2026, enacted by
+        the Finance (No. 2) Act 2026; 33% up to 6 October 2026); development land and
         special rates are not modelled.
       </p>
     </section>

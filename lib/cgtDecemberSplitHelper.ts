@@ -4,8 +4,8 @@
  * Uses existing repository constants and Revenue rules:
  * - Single €1,270 annual personal exemption per individual across the full 2026 tax year
  *   (cannot be transferred between spouses or civil partners).
- * - Standard CGT rate is 33% for disposals up to 6 October 2026 and 31% (provisional under
- *   Financial Resolution No. 3 until Finance (No. 2) Bill 2026 is enacted) from 7 October 2026.
+ * - Standard CGT rate is 33% for disposals up to 6 October 2026 and 31% (set by Financial Resolution No. 3 and
+ *   enacted by the Finance (No. 2) Act 2026, signed 22 Dec 2026) from 7 October 2026.
  * - Disposals 1 Jan – 30 Nov 2026 were due by 15 December 2026 (passed; pay as soon as possible).
  * - Disposals 1 Dec – 31 Dec 2026 are due by 31 January 2027 (a Sunday; aim for Friday 29 January 2027 —
  *   our suggestion, not a Revenue rule).
@@ -70,7 +70,7 @@ export const DECEMBER_PAYMENT_CHECKLIST: readonly ChecklistItem[] = [
   {
     id: 'calculate',
     label:
-      'Calculate your December 2026 net gain at the 31% provisional rate (and note the 33% fallback difference).'
+      'Calculate your December 2026 net gain at the 31% rate (and compare with the 33% rate that applied up to 6 October 2026).'
   },
   {
     id: 'pay',

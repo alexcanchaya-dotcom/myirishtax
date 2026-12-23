@@ -29,12 +29,12 @@ export const LOSS_PERIODS: {
   },
   {
     id: 'oct7-nov',
-    label: '7 Oct – 30 Nov 2026 (31%, provisional)',
+    label: '7 Oct – 30 Nov 2026 (31%)',
     sampleDay: '2026-11-01'
   },
   {
     id: 'december',
-    label: 'December 2026 (31%, provisional) – due 31 Jan 2027',
+    label: 'December 2026 (31%) – due 31 Jan 2027',
     sampleDay: '2026-12-15'
   }
 ];

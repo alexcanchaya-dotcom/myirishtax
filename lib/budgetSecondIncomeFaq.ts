@@ -16,7 +16,7 @@ export const BUDGET_2027_FAQ: FaqItem[] = [
   },
   {
     q: 'Are the Budget 2027 figures final law yet?',
-    a: 'The 2027 figures on this page are checked against the Finance (No. 2) Bill 2026 (Bill No. 98 of 2026). Rates and bands only become final law once the Bill is enacted.',
+    a: 'The 2027 figures on this page are checked against the Finance (No. 2) Bill 2026 (Bill No. 98 of 2026). The Bill was signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026).',
   },
 ];
 

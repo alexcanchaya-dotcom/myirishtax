@@ -11,7 +11,7 @@ describe('/exit-tax-ireland', () => {
     expect(EXIT_TAX.current.from).toBe('1 January 2026');
     expect(EXIT_TAX.announced.rate).toBe(0.35);
     expect(EXIT_TAX.announced.startDate).toBe('1 January 2027');
-    expect(EXIT_TAX.announced.enacted).toBe(false);
+    expect(EXIT_TAX.announced.enacted).toBe(true);
     expect(EXIT_TAX.deemedDisposalYears).toBe(8);
   });
 
@@ -28,8 +28,9 @@ describe('/exit-tax-ireland', () => {
   });
 
   it('states the Bill start date with section 29, says it is not law yet, deemed disposal unchanged', () => {
-    expect(page).toContain('The Finance (No. 2) Bill 2026 cuts it to {next} from {EXIT_TAX.announced.startDate} (section 29).');
-    expect(page).toContain('It becomes law only when the Finance Act is passed');
+    expect(page).toContain('The Finance (No. 2) Act 2026 cuts it to {next} from {EXIT_TAX.announced.startDate}.');
+    expect(page).toContain('This was section 29 of the Finance (No. 2) Bill 2026');
+    expect(page).not.toContain('It becomes law only when the Finance Act is passed');
     expect(page).toContain('https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/initiated/b9826d.pdf');
     expect(page).toContain('&quot;on or after 1 January');
     expect(page).not.toContain('will be set in the Finance Bill');

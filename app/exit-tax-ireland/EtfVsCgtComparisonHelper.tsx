@@ -135,8 +135,8 @@ export default function EtfVsCgtComparisonHelper() {
         <li>{r.paymentNote}</li>
         {r.cgt.provisional && (
           <li>
-            31% applies from 7 October 2026 and is provisional until the Finance
-            (No. 2) Bill 2026 is enacted.
+            31% applies from 7 October 2026 under the Finance
+            (No. 2) Act 2026.
           </li>
         )}
       </ul>

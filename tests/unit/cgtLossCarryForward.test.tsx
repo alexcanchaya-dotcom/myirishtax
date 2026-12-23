@@ -57,7 +57,7 @@ describe('calculateLossCarryForward', () => {
     expect(a.paymentDeadline).toBe('2026-12-15');
     const b = calc(11270, 0, 0, 'oct7-nov');
     expect(b.rate).toBe(0.31);
-    expect(b.provisional).toBe(true);
+    expect(b.provisional).toBe(false);
     expect(b.cgtDue).toBe(3100);
     const c = calc(11270, 0, 0, 'december');
     expect(c.paymentDeadline).toBe('2027-01-31');

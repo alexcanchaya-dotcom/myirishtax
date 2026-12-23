@@ -26,7 +26,7 @@ export function cgtCalculatorFaq(s: CgtSchedule): FaqItem[] {
     },
     {
       q: 'What is the CGT rate in Ireland in 2026?',
-      a: `33% for disposals up to 6 October 2026, and 31% for most disposals from 7 October 2026. The 31% is provisional: it was set by a Financial Resolution on 6 October 2026 and applies until the Finance (No. 2) Bill 2026 is enacted. If the Bill is not enacted, the rate would go back to 33% around 7 February 2027. The Bill was not law when we last checked the Oireachtas bill tracker on ${CGT_BILL_STATUS.checkedOn}.`
+      a: `33% for disposals up to 6 October 2026, and 31% for most disposals from 7 October 2026. The 31% was set by a Financial Resolution on 6 October 2026 and is now law: the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026.`
     },
     {
       q: 'How much of my gain is tax-free?',

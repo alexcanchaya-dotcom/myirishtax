@@ -13,7 +13,7 @@
  *   left out (its cost is unknown) and reported as incomplete history.
  * - No market prices are available, so current value and unrealised gain are not reported.
  * - CGT comes from calculateCGT in lib/taxEngine/investmentCGT.ts: rate by disposal date (33% before 7 Oct 2026,
- *   31% from then, provisional), €1,270 annual exemption, and losses set against gains of the same year.
+ *   31% from then, enacted by the Finance (No. 2) Act 2026), €1,270 annual exemption, and losses set against gains of the same year.
  */
 import type { RawTransaction } from '../normalisers/types';
 import { irishDisposalDay } from '../taxEngine/cgtRate';

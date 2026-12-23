@@ -19,8 +19,8 @@
  *   https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-19/19-02-05.pdf
  * - Rate: 33% for disposals from 6 Dec 2012 to 6 Oct 2026 and 31% from 7 Oct 2026. The 31% comes from Financial
  *   Resolution No. 3 (Dáil, 6 Oct 2026), which amends TCA s.28(3) for disposals on or after 7 Oct 2026 and has
- *   effect under the Provisional Collection of Taxes Act 1927 until the Finance (No. 2) Bill 2026 is enacted.
- *   Revenue's pages already quote 31%. If the Bill is not enacted the rate would revert to 33% (around 7 Feb 2027).
+ *   effect under the Provisional Collection of Taxes Act 1927; confirmed by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026.
+ *   Revenue's pages quote 31%.
  *
  * Not covered: indexation relief (assets owned before 2003), assets bought before 6 April 1974, development land
  * (33%), foreign life policies and foreign investment products (40%), venture capital funds, Revised Entrepreneur
@@ -39,15 +39,16 @@ export const CGT_ANNUAL_EXEMPTION = 1_270;
 export const CGT_33_PERCENT_FROM = '2012-12-06';
 
 /**
- * Where the Finance (No. 2) Bill 2026 stood on the Oireachtas bill tracker when this page was last checked.
+ * Legislative status of the Finance (No. 2) Bill 2026, now the Finance (No. 2) Act 2026 (No. 46 of 2026).
  * Update this whenever the tracker changes. The page never says "enacted" unless `enacted` is true.
  */
 export const CGT_BILL_STATUS = {
-  checkedOn: '18 Dec 2026',
-  enacted: false,
+  checkedOn: '23 Dec 2026',
+  enacted: true,
   summary:
-    'The Oireachtas bill tracker (last updated 16 December 2026) shows the Bill passed the Dáil on 25 November 2026, completed Seanad Second, Third and Fourth Stages on 8 December 2026 and lists the Bill text as deemed to have been passed by both houses of the Oireachtas on 16 December 2026. Seanad Final Stage and Enacted (signing into law by the President) are still listed as future stages.',
-  source: 'https://www.oireachtas.ie/en/bills/bill/2026/98/',
+    'The Finance (No. 2) Bill 2026 (Bill 98 of 2026) was signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026).',
+  source: 'https://president.ie/en/the-president/2026-legislation',
+  billSource: 'https://www.oireachtas.ie/en/bills/bill/2026/98/',
 } as const;
 
 export type CgtInput = {
@@ -76,7 +77,7 @@ export type CgtResult =
   | {
       supported: true;
       rate: number;
-      /** True when the 31% rate applies and is provisional until the Finance (No. 2) Bill is enacted. */
+      /** True only while the 31% rate is not yet enacted. False now: the Finance (No. 2) Act 2026 was signed 22 Dec 2026. */
       provisional: boolean;
       /** Gain or loss on this disposal (negative = allowable loss). */
       thisGain: number;
@@ -144,7 +145,7 @@ export function calculateCgt(input: CgtInput): CgtResult {
   return {
     supported: true,
     rate,
-    provisional: rate === CGT_RATE_FROM_7_OCT_2026,
+    provisional: rate === CGT_RATE_FROM_7_OCT_2026 && !CGT_BILL_STATUS.enacted,
     thisGain,
     aggregateGains,
     currentYearLosses,

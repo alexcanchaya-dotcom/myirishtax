@@ -53,7 +53,7 @@ export default function EffectiveTaxRateIrelandPage() {
               ? [{ label: 'Budget 2027 (gov.ie)', href: BUDGET_2027.sources.taxPolicyChanges }]
               : []),
             ...(BUDGET_2027.sources.financeBill
-              ? [{ label: 'Finance (No. 2) Bill 2026', href: BUDGET_2027.sources.financeBill }]
+              ? [{ label: 'Finance (No. 2) Act 2026 (Bill 98 of 2026)', href: BUDGET_2027.sources.financeBill }]
               : []),
           ]}
         />
@@ -110,7 +110,7 @@ export default function EffectiveTaxRateIrelandPage() {
 
         <section className="rounded-xl border border-line bg-paper p-5">
           <h2 className="text-base font-semibold text-ink">
-            Legislative status: Finance (No. 2) Bill 2026
+            Legislative status: Finance (No. 2) Act 2026
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
             Budget 2027 figures on this page match the Department of Finance Budget 2027 Tax Policy Changes and
@@ -126,8 +126,8 @@ export default function EffectiveTaxRateIrelandPage() {
             ) : (
               'Finance (No. 2) Bill 2026'
             )}
-            . Status last checked {CGT_BILL_STATUS.checkedOn}: {CGT_BILL_STATUS.summary} Until signed into law by the
-            President, 2027 Income Tax and USC changes remain provisional.
+            . Status last checked {CGT_BILL_STATUS.checkedOn}: {CGT_BILL_STATUS.summary} The 2027 Income Tax and USC
+            changes are now law.
           </p>
         </section>
 

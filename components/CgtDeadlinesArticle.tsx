@@ -41,7 +41,7 @@ export default function CgtDeadlinesArticle({
               href: 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx'
             },
             {
-              label: 'Oireachtas: Finance (No. 2) Bill 2026',
+              label: 'Oireachtas: Finance (No. 2) Bill 2026 (now Act No. 46 of 2026)',
               href: 'https://www.oireachtas.ie/en/bills/bill/2026/98/'
             }
           ]}

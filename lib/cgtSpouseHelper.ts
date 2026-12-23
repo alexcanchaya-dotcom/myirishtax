@@ -23,15 +23,15 @@ export const PERIODS: Record<
     due: 'The payment date for 1 January to 30 November 2026 disposals, 15 December 2026, has passed. Pay as soon as possible: late payment incurs interest.'
   },
   'oct7-nov30': {
-    label: '7 Oct to 30 Nov 2026 (31%, provisional)',
+    label: '7 Oct to 30 Nov 2026 (31%)',
     rate: 0.31,
-    provisional: true,
+    provisional: false,
     due: 'The payment date for 1 January to 30 November 2026 disposals, 15 December 2026, has passed. Pay as soon as possible: late payment incurs interest.'
   },
   december: {
-    label: '1 to 31 Dec 2026 (31%, provisional)',
+    label: '1 to 31 Dec 2026 (31%)',
     rate: 0.31,
-    provisional: true,
+    provisional: false,
     due: 'December 2026 disposals: pay by 31 January 2027. That is a Sunday, so aim to pay by Friday 29 January 2027.'
   }
 };

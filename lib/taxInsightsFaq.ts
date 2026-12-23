@@ -11,7 +11,7 @@ const pct = (n: number) => `${n.toFixed(1)}%`;
 
 /**
  * Visible FAQ items for /effective-tax-rate-ireland, computed directly from the tax engine
- * and verified Budget 2027 / Finance (No. 2) Bill 2026 sources.
+ * and verified Budget 2027 / Finance (No. 2) Act 2026 sources.
  */
 export function buildTaxInsightsFaq(): FaqItem[] {
   const single60 = compareBudget2027Insight({ income: 60000, profile: 'single' });
@@ -36,7 +36,7 @@ export function buildTaxInsightsFaq(): FaqItem[] {
     },
     {
       q: 'Are the Budget 2027 figures final law yet?',
-      a: `The 2027 Income Tax and USC figures match Budget 2027 Tax Policy Changes and sections 3–4 of the Finance (No. 2) Bill 2026. When last checked on ${CGT_BILL_STATUS.checkedOn}, the Oireachtas bill tracker still listed Enacted (signing into law by the President) as a future stage, so 2027 figures are provisional until the Finance (No. 2) Bill 2026 is signed into law. Class A PRSI rates are already enacted under the Social Welfare (Miscellaneous Provisions) Act 2024.`,
+      a: `The 2027 Income Tax and USC figures match Budget 2027 Tax Policy Changes and sections 3–4 of the Finance (No. 2) Bill 2026, which was signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026). Class A PRSI rates are already enacted under the Social Welfare (Miscellaneous Provisions) Act 2024.`,
     },
     {
       q: 'Why does PRSI increase slightly in 2027 even though Income Tax falls?',

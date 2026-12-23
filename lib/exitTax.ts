@@ -6,12 +6,12 @@
  * - Budget 2027 (6 Oct 2026) announced 35% "for introduction in 2027" (Tax Policy Changes §2.2, p.5).
  * - Finance (No. 2) Bill 2026 (Bill 98 of 2026, as initiated) s.29(1) substitutes "35 per cent" for "38 per cent" in
  *   TCA ss.730F, 730J, 730K, 739D(5A), 739E, 747D, 747E; s.29(2) applies it to events/payments/disposals
- *   "on or after 1 January 2027". Still a Bill: `enacted` false until the Finance Act is signed.
+ *   "on or after 1 January 2027". Enacted: the Bill was signed into law as the Finance (No. 2) Act 2026 (No. 46 of 2026) on 22 Dec 2026.
  * - Deemed disposal (every 8 years) is unchanged.
  */
 export const EXIT_TAX = {
   current: { rate: 0.38, from: '1 January 2026' },
-  announced: { rate: 0.35, startDate: '1 January 2027' as string | null, enacted: false },
+  announced: { rate: 0.35, startDate: '1 January 2027' as string | null, enacted: true },
   deemedDisposalYears: 8,
 } as const;
 

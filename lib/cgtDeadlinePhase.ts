@@ -127,12 +127,12 @@ export function calculatorMeta(s: CgtSchedule): {
     return {
       title: `CGT Calculator Ireland ${s.janNovYear}: 31% Rate, Pay by 15 Dec/31 Jan`,
       description:
-        'Estimate Irish capital gains tax: 31% rate from 7 Oct 2026 (provisional), €1,270 exemption, pay by 15 Dec or 31 Jan. Free. Estimate only, not tax advice.'
+        'Estimate Irish capital gains tax: 31% rate from 7 Oct 2026, €1,270 exemption, pay by 15 Dec or 31 Jan. Free. Estimate only, not tax advice.'
     };
   }
   return {
     title: `CGT Calculator Ireland: 31% Rate, Pay by 31 Jan ${s.decemberDue.slice(0, 4)}`,
-    description: `Estimate Irish capital gains tax: 31% rate (provisional), €1,270 exemption. December ${s.decemberYear} disposals: pay by ${s.decemberDueLabel}. Free. Not tax advice.`
+    description: `Estimate Irish capital gains tax: 31% rate, €1,270 exemption. December ${s.decemberYear} disposals: pay by ${s.decemberDueLabel}. Free. Not tax advice.`
   };
 }
 

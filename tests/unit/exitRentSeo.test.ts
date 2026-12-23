@@ -19,7 +19,7 @@ describe('exit tax + rent credit SEO (new version)', () => {
   it('exit tax FAQ keeps the Bill caveat and page figures', () => {
     expect(EXIT_TAX_FAQ).toHaveLength(4);
     const t = JSON.stringify(EXIT_TAX_FAQ);
-    for (const s of ['38%', '35%', '1 January 2027', 'section 29', 'only becomes law', 'Every 8 years', 'Form 11']) expect(t).toContain(s);
+    for (const s of ['38%', '35%', '1 January 2027', 'Finance (No. 2) Act 2026', 'signed into law on 22 December 2026', 'Every 8 years', 'Form 11']) expect(t).toContain(s);
   });
 
   it('rent credit FAQ matches page figures and deadlines', () => {

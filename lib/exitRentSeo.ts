@@ -4,7 +4,7 @@ import type { FaqItem } from '@/components/Faq';
 export const EXIT_TAX_FAQ: FaqItem[] = [
   {
     q: 'What is the exit tax rate in Ireland?',
-    a: 'For individuals the rate is 38% since 1 January 2026. The Finance (No. 2) Bill 2026 cuts it to 35% from 1 January 2027 (section 29), but that only becomes law when the Finance Act is passed and signed.',
+    a: 'For individuals the rate is 38% since 1 January 2026. The Finance (No. 2) Act 2026, signed into law on 22 December 2026, cuts it to 35% from 1 January 2027.',
   },
   {
     q: 'Do ETFs pay exit tax or capital gains tax?',

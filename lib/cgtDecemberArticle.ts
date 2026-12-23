@@ -63,10 +63,10 @@ export function decemberBlocks(s: CgtSchedule): Block[] {
       k: 'p',
       t: 'Note: gains on most ETFs and investment funds fall under exit tax rather than CGT — see our [exit tax guide](/exit-tax-ireland).'
     },
-    { k: 'h2', t: 'The 31% rate is provisional' },
+    { k: 'h2', t: 'The 31% rate is now law' },
     {
       k: 'p',
-      t: `The 31% was introduced by a Financial Resolution on 6 October 2026 and applies until the Finance (No. 2) Bill 2026 is enacted. If the Bill is not enacted, the rate would go back to 33% around 7 February 2027, which is after the 31 January payment date. Where the Bill stood when we last checked (${CGT_BILL_STATUS.checkedOn}): ${CGT_BILL_STATUS.summary} It is not law yet. Source: [Oireachtas bill tracker](${CGT_BILL_STATUS.source}).`
+      t: `The 31% was introduced by a Financial Resolution on 6 October 2026 and is now law: the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026. Disposals from 1 January to 6 October 2026 stay at 33%. Checked ${CGT_BILL_STATUS.checkedOn}. Source: [President of Ireland, 2026 legislation](${CGT_BILL_STATUS.source}).`
     },
     { k: 'h2', t: 'How to pay' },
     {
@@ -111,7 +111,7 @@ export const DECEMBER_FAQ: FaqItem[] = [
   },
   {
     q: 'What is the CGT rate on December 2026 disposals?',
-    a: `31% for most gains. It is provisional until the Finance (No. 2) Bill 2026 is enacted; if the Bill is not enacted, the rate would go back to 33% around 7 February 2027. The Bill was not law when we last checked on ${CGT_BILL_STATUS.checkedOn}.`
+    a: `31% for most gains. The rate is enacted by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026.`
   },
   {
     q: 'What if I signed the contract in November but was paid in December?',
