@@ -227,7 +227,7 @@ export default function Budget2027Page() {
             {b.sources.financeBill ? (
               <a href={b.sources.financeBill} className={link} rel="noopener noreferrer">Finance (No. 2) Bill 2026</a>
             ) : null}
-            {b.sources.financeBill ? ', sections 3 and 4 (published 19 October 2026).' : ''}
+            {b.sources.financeBill ? ', sections 3 and 4 (published 19 October 2026), now the Finance (No. 2) Act 2026.' : ''}
             {b.sources.speech || b.sources.prsi ? ' Also: ' : ''}
             {b.sources.speech ? (
               <a href={b.sources.speech} className={link} rel="noopener noreferrer">Budget speech</a>
@@ -240,7 +240,7 @@ export default function Budget2027Page() {
           </p>
           <p>
             {CGT_BILL_STATUS.summary} Checked on {CGT_BILL_STATUS.checkedOn}.
-            {CGT_BILL_STATUS.enacted ? null : ' It is not law yet, so the figures could still change before it becomes law.'}
+            {CGT_BILL_STATUS.enacted ? ' These figures are now law.' : ' It is not law yet, so the figures could still change before it becomes law.'}
           </p>
           {headline ? (
             <p className="text-ink">

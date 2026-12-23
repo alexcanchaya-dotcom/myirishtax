@@ -226,13 +226,13 @@ describe('/budget-2027 confirmed', () => {
     expect(html).toContain('href="https://www.oireachtas.ie/en/bills/bill/2026/98/"');
     expect(html).toContain('Finance (No. 2) Bill 2026</a>');
     // Same source as the CGT page, so the two cannot drift apart.
-    expect(html).toContain('passed the Dáil on 25 November 2026');
-    expect(html).toContain('completed Seanad Second, Third and Fourth Stages on 8 December 2026');
-    expect(html).toContain('Seanad Final Stage and Enacted (signing into law by the President) are still listed as future stages.');
-    expect(html).toContain('Checked on 18 Dec 2026.');
+    expect(html).toContain('signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026)');
+    expect(html).toContain('Checked on 23 Dec 2026.');
+    expect(html).toContain('These figures are now law.');
+    expect(html).not.toContain('It is not law yet');
     expect(html).toContain(CGT_BILL_STATUS.summary);
     expect(html).not.toContain('awaiting the Seanad and enactment');
-    expect(html).toContain('It is not law yet, so the figures could still change before it becomes law.');
+    expect(html).not.toContain('It is not law yet, so the figures could still change before it becomes law.');
     expect(html).not.toContain('The Dáil and Seanad can still change it.');
   });
 

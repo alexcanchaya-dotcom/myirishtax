@@ -32,11 +32,11 @@ describe('CGT deadline push (calculator page dates box + FAQ, deadlines article)
   });
 
   it('both pages keep the provisional 31% caveat and the Bill status line from the shared constant', () => {
-    expect(client).toContain('The 31% rate is provisional');
     expect(client).toContain('CGT_BILL_STATUS.checkedOn');
-    expect(article).toContain('**Provisional:**');
+    expect(article).toContain('**Now law:**');
+    expect(article).not.toContain('**Provisional:**');
     expect(article).toContain('${CGT_BILL_STATUS.checkedOn}');
-    expect(CGT_BILL_STATUS.enacted).toBe(false);
+    expect(CGT_BILL_STATUS.enacted).toBe(true);
   });
 
   it('article carries the not-tax-advice line, is in the sitemap and related links', () => {

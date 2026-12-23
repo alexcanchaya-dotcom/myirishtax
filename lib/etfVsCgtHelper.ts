@@ -3,7 +3,7 @@
  *
  * Uses only rules already on this site:
  * - Exit tax 38% from 1 January 2026, no personal exemption, deemed disposal every 8 years (lib/exitTax.ts).
- * - CGT 33% for disposals to 6 Oct 2026, 31% from 7 Oct 2026 (provisional until the Finance (No. 2) Bill 2026 is
+ * - CGT 33% for disposals to 6 Oct 2026, 31% from 7 Oct 2026 (enacted by the Finance (No. 2) Act 2026; was provisional until the Bill was
  *   enacted), €1,270 personal exemption, allowable losses set against gains before the exemption
  *   (lib/taxEngine/cgtRate.ts, lib/capitalGainsTax.ts).
  * - Payment: Jan to Nov disposals by 15 Dec 2026; December disposals by 31 Jan 2027, a Sunday, so aim for
@@ -21,10 +21,10 @@ export type EtfCgtPeriod = 'jan-oct6' | 'oct7-nov' | 'december';
 
 export const ETF_CGT_PERIODS: { value: EtfCgtPeriod; label: string }[] = [
   { value: 'jan-oct6', label: '1 Jan – 6 Oct 2026 (33% CGT)' },
-  { value: 'oct7-nov', label: '7 Oct – 30 Nov 2026 (31% provisional CGT)' },
+  { value: 'oct7-nov', label: '7 Oct – 30 Nov 2026 (31% CGT)' },
   {
     value: 'december',
-    label: 'December 2026 (31% provisional CGT — due 31 Jan 2027)'
+    label: 'December 2026 (31% CGT — due 31 Jan 2027)'
   }
 ];
 
@@ -76,7 +76,7 @@ export function compareEtfVsCgt(input: EtfCgtInput) {
     },
     cgt: {
       rate: cgtRate,
-      provisional: input.period !== 'jan-oct6',
+      provisional: false, // 31% enacted by the Finance (No. 2) Act 2026
       lossesUsed,
       lossesLeft: round2(losses - lossesUsed),
       exemption: exemptionUsed,

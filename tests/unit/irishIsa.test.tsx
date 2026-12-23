@@ -137,8 +137,13 @@ describe('Irish ISA / SIA page SSR, JSON-LD, sitemap and guardrails', () => {
     expect(html).toContain('€12,000');
     expect(html).toContain('€50,000');
     expect(html).toContain('1% flat annual tax');
-    expect(html).toContain('Finance (No. 2) Bill 2026');
-    expect(html).toContain('Enacted rules today');
+    expect(html).toContain('Finance (No. 2) Act 2026 (No. 46 of 2026)');
+    expect(html).toContain('Rules today (until the account launches on 1 July 2027)');
+    // The account itself is not open yet: never overstated as available now.
+    expect(html).toContain('The account itself is not available yet');
+    expect(html).toContain('now law but not yet in operation');
+    expect(html).not.toContain('proposed in the Bill and not yet in force');
+    expect(html).not.toMatch(/Aleksander|Canchaya|McAllen|ACCA|accountant/i);
     expect(html).toContain('Estimate only, not tax');
     expect(html).toContain('data-testid="irish-isa-calculator"');
     expect(html).toContain('data-testid="sia-status-banner"');

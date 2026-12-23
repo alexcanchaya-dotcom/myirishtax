@@ -7,14 +7,16 @@ import { EXIT_TAX } from '@/lib/exitTax';
  * - Budget 2027 (6 October 2026)
  * - Finance (No. 2) Bill 2026 (Bill 98 of 2026, published 19 October 2026;
  *   passed Dáil Éireann 25 November 2026; completed Seanad Fourth Stage 8 December 2026;
- *   Seanad Fifth Stage and Presidential enactment pending as of Oireachtas update 16 December 2026).
+ *   signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026, No. 46 of 2026).
+ * The account itself is NOT available yet: qualifying providers can offer it from 1 July 2027.
  */
 export const IRISH_SIA_RULES = {
   officialName: 'Investment Account',
   launchDate: '1 July 2027',
-  billName: 'Finance (No. 2) Bill 2026 (Bill 98 of 2026)',
-  statusAsOf: '22 December 2026',
-  enacted: false,
+  billName: 'Finance (No. 2) Act 2026 (No. 46 of 2026)',
+  statusAsOf: '23 December 2026',
+  enacted: true, // legislation signed 22 Dec 2026; account launches 1 July 2027
+  available: false,
   annualContributionCap: 12_000,
   taxFreeThreshold: 50_000,
   annualFlatRateAboveThreshold: 0.01,
@@ -86,7 +88,7 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
  * Compare three Irish retail investment tax wrappers over 1–20 years on the same contributed amounts:
  * 1. New Investment Account (SIA): 0% tax up to €50,000 value, 1% annual flat tax on value above €50,000
  *    (approximated from average yearly balance; statutory rule uses average of daily values).
- * 2. Irish-domiciled / EU UCITS ETF outside the account: exit tax (35% 2027 Bill / 38% 2026 enacted)
+ * 2. Irish-domiciled / EU UCITS ETF outside the account: exit tax (35% from 2027 / 38% 2026, both enacted)
  *    with tranche-by-tranche 8-year deemed disposal and final exit tax.
  * 3. Direct shares outside the account: CGT (31% / 33%) on final disposal after optional €1,270 annual exemption
  *    (capital growth only; dividends taxed separately at marginal income tax + USC + PRSI).

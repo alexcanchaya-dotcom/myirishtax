@@ -45,8 +45,8 @@ export default function IrishIsaCalculator() {
         Investment Account (Irish ISA) vs ETF Exit Tax vs Direct Shares CGT
       </h2>
       <p className="mt-2 text-sm text-ink-muted">
-        Compare estimated after-tax value across Ireland&apos;s proposed Investment Account (Finance
-        (No. 2) Bill 2026, launching 1 July 2027) and existing non-wrapper rules. Estimate only, not
+        Compare estimated after-tax value across Ireland&apos;s new Investment Account (Finance
+        (No. 2) Act 2026, launching 1 July 2027) and existing non-wrapper rules. Estimate only, not
         tax or investment advice.
       </p>
 

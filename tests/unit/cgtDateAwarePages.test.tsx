@@ -97,8 +97,8 @@ describe('/cgt-december-disposals-31-january by day', () => {
   it('keeps the copy rules on both sides of 16 Dec', () => {
     for (const day of ['2026-12-15', '2026-12-16']) {
       const html = dec(day);
-      expect(html).toContain('provisional');
-      expect(html).toContain('around 7 February 2027');
+      expect(html).toContain('The 31% rate is now law');
+      expect(html).not.toContain('around 7 February 2027');
       expect(html).toContain('general information, not tax advice');
       expect(html).toContain('FAQPage');
       expect(html).not.toMatch(/Aleksander|Canchaya|McAllen|ACCA|accountant/i);
@@ -137,7 +137,7 @@ describe('/cgt-payment-deadlines-ireland by day', () => {
   it('keeps the copy rules on both sides of 16 Dec', () => {
     for (const day of ['2026-12-15', '2026-12-16']) {
       const html = deadlines(day);
-      expect(html).toContain('Provisional:');
+      expect(html).toContain('Now law:');
       expect(html).toContain('general information, not tax advice');
       expect(html).not.toMatch(/Aleksander|Canchaya|McAllen|ACCA|accountant/i);
     }
@@ -235,11 +235,12 @@ describe('P1-P4 SEO, FAQ JSON-LD, cross-links, weekend guardrail and TrustStrip 
     expect(html).toContain('our suggestion, not a Revenue rule');
   });
 
-  it('P4: all 3 CGT pages show checked 18 Dec 2026 in TrustStrip and keep provisional 31% flag', () => {
+  it('P4: all 3 CGT pages show checked 23 Dec 2026 in TrustStrip and cite the Finance (No. 2) Act 2026', () => {
     for (const html of [calc('2026-12-18'), dec('2026-12-18'), deadlines('2026-12-18')]) {
-      expect(html).toContain('checked 18 Dec 2026');
+      expect(html).toContain('checked 23 Dec 2026');
       expect(html).not.toContain('checked 30 Nov 2026');
-      expect(html).toMatch(/provisional/i);
+      expect(html).toContain('Finance (No. 2) Act 2026');
+      expect(html).not.toMatch(/not law yet|31% provisional/i);
       expect(html).not.toMatch(/Aleksander|Canchaya|McAllen|ACCA|accountant/i);
     }
   });

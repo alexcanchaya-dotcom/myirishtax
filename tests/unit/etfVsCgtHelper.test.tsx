@@ -30,7 +30,7 @@ describe('compareEtfVsCgt', () => {
     expect(r.etf.effectiveRate).toBeCloseTo(0.38, 9);
     expect(r.cgt.taxable).toBe(8730);
     expect(r.cgt.tax).toBe(2706.3);
-    expect(r.cgt.provisional).toBe(true);
+    expect(r.cgt.provisional).toBe(false);
     expect(r.difference).toBe(1093.7);
     expect(r.cgt.net).toBe(7293.7);
     expect(r.etf.net).toBe(6200);
@@ -87,7 +87,7 @@ describe('EtfVsCgtComparisonHelper SSR', () => {
   );
   it('renders both cards with default December figures', () => {
     expect(html).toContain('UCITS ETF (Exit Tax 38%)');
-    expect(html).toContain('Direct shares (CGT 31% provisional)');
+    expect(html).toContain('Direct shares (CGT 31%)');
     expect(html).toContain('€3,800.00');
     expect(html).toContain('€2,706.30');
     expect(html).toContain('€1,093.70 less tax');

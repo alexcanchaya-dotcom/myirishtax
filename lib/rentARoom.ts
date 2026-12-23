@@ -8,7 +8,7 @@
  * Source: https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-a-room-relief/qualifying-conditions.aspx
  *
  * 2027: €16,000 from 1 January 2027 (Department of Finance, Budget 2027 Tax Policy Changes §3.2, p.6), only while
- * BUDGET_2027.status is 'confirmed'. It still needs the Finance Bill to become law.
+ * BUDGET_2027.status is 'confirmed'. The Finance (No. 2) Act 2026, which gives effect to Budget 2027, was signed into law on 22 Dec 2026.
  */
 import { BUDGET_2027 } from './config/taxYear2027';
 

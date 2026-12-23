@@ -1,7 +1,7 @@
 import { calculateNetIncome } from '../taxEngine';
 import { BUDGET_2027 } from '../config/taxYear2027';
 
-/** Rent Tax Credit maximum by year (Revenue tax relief charts; 2027 from Budget 2027 TPC p.6 and Finance (No. 2) Bill 2026 s.4). */
+/** Rent Tax Credit maximum by year (Revenue tax relief charts; 2027 from Budget 2027 TPC p.6 and Finance (No. 2) Bill 2026 s.4, enacted as the Finance (No. 2) Act 2026). */
 export const RENT_CREDIT: Record<number, { single: number; couple: number } | undefined> = {
   2025: { single: 1000, couple: 2000 },
   2026: { single: 1000, couple: 2000 },

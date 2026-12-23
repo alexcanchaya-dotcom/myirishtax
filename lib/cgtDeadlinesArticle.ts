@@ -64,12 +64,12 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
       items: [
         '**33%** for disposals from 6 December 2012 to 6 October 2026.',
         "**31%** for most disposals from 7 October 2026. Revenue's [how to calculate CGT](https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/how-to-calculate-cgt.aspx) page already shows 31% for most gains.",
-        '**Provisional:** the 31% was introduced by a Financial Resolution on 6 October 2026 and applies until the Finance (No. 2) Bill 2026 is enacted. If the Bill is not enacted, the rate would go back to 33% around 7 February 2027.'
+        '**Now law:** the 31% was introduced by a Financial Resolution on 6 October 2026 and enacted by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026.'
       ]
     },
     {
       k: 'p',
-      t: `Where the Bill stood when we last checked (${CGT_BILL_STATUS.checkedOn}): ${CGT_BILL_STATUS.summary} It is not law yet. Source: [Oireachtas bill tracker](${CGT_BILL_STATUS.source}).`
+      t: `Legislative status (checked ${CGT_BILL_STATUS.checkedOn}): ${CGT_BILL_STATUS.summary} Source: [President of Ireland, 2026 legislation](${CGT_BILL_STATUS.source}).`
     },
     {
       k: 'p',
@@ -183,7 +183,7 @@ export function deadlinesFaq(s: CgtSchedule): FaqItem[] {
     },
     {
       q: 'What is the Irish CGT rate for 2026 disposals?',
-      a: `33% for disposals up to 6 October 2026, and 31% (provisional) for most disposals from 7 October 2026 until the Finance (No. 2) Bill 2026 is enacted. If not enacted, the rate would revert to 33% around 7 February 2027. The Bill was not law when we last checked on ${CGT_BILL_STATUS.checkedOn}.`
+      a: `33% for disposals up to 6 October 2026, and 31% for most disposals from 7 October 2026. The 31% rate is enacted by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law by the President on 22 December 2026.`
     },
     {
       q: 'Can I transfer my €1,270 CGT exemption to my spouse or civil partner?',

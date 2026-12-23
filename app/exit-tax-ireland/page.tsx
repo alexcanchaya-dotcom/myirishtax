@@ -11,9 +11,9 @@ import { Faq } from '@/components/Faq';
 import { EXIT_TAX_FAQ } from '@/lib/exitRentSeo';
 
 export const metadata = pageMeta({
-  title: 'Exit tax in Ireland: 38% now, 35% from 1 January 2027 (Finance Bill) | MyIrishTax',
+  title: 'Exit tax in Ireland: 38% now, 35% from 1 January 2027 (Finance Act) | MyIrishTax',
   description:
-    'Exit tax on Irish funds, ETFs and life assurance policies is 38%. The Finance (No. 2) Bill 2026 cuts it to 35% from 1 January 2027 (section 29); not law until the Bill is passed. Deemed disposal is unchanged. Worked examples. Not advice.',
+    'Exit tax on Irish funds, ETFs and life assurance policies is 38%. The Finance (No. 2) Act 2026, signed 22 December 2026, cuts it to 35% from 1 January 2027. Deemed disposal is unchanged. Worked examples. Not advice.',
   path: '/exit-tax-ireland',
 });
 
@@ -61,12 +61,12 @@ export default function ExitTaxIrelandPage() {
           <div className="mt-4 rounded-xl border border-line bg-white p-4 text-ink" data-testid="budget-2027-exit-tax">
             <p>
               <strong>
-                The Finance (No. 2) Bill 2026 cuts it to {next} from {EXIT_TAX.announced.startDate} (section 29).
+                The Finance (No. 2) Act 2026 cuts it to {next} from {EXIT_TAX.announced.startDate}.
               </strong>
             </p>
             <p className="mt-2">
-              This is in the Bill as presented to the Dáil on 19 October 2026. It becomes law only when the Finance Act is passed
-              and signed, and the Oireachtas can still amend it.
+              This was section 29 of the Finance (No. 2) Bill 2026 as presented to the Dáil on 19 October 2026. The Bill was signed
+              into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026).
             </p>
             <p className="mt-2">Deemed disposal (the 8-year rule) is unchanged.</p>
           </div>

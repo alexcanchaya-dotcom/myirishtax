@@ -45,10 +45,10 @@ describe('CGT rate by disposal date', () => {
     expect(calculateCgt({ ...base, disposalDate: '2026-02-31x' })).toEqual({ supported: false, reason: 'bad-date' });
   });
 
-  it('marks 31% as provisional and shows the 33% comparison; 33% is not provisional', () => {
+  it('31% is enacted (not provisional) after the Finance (No. 2) Act 2026; 33% is not provisional', () => {
     const r = ok({ disposalDate: '2026-11-20', proceeds: 11_270 });
     expect(r.rate).toBe(0.31);
-    expect(r.provisional).toBe(true);
+    expect(r.provisional).toBe(false);
     expect(r.taxableGain).toBe(10_000);
     expect(r.cgtDue).toBe(3_100);
     expect(r.cgtDueAt33).toBe(3_300);
@@ -219,15 +219,16 @@ describe('CGT page wiring and wording', () => {
     expect(client).toContain('<RelatedCalculators current="capital-gains-tax" />');
   });
 
-  it('says 31% is provisional until the Bill is enacted and never claims it is enacted', () => {
-    expect(client).toContain('The 31% rate is provisional');
+  it('says 31% is law under the Finance (No. 2) Act 2026 and drops the not-law-yet wording', () => {
     expect(client).toContain('Financial Resolution No. 3');
-    expect(client).toContain('It is not law yet.');
-    expect(client).toContain('around 7 February');
-    expect(CGT_BILL_STATUS.enacted).toBe(false);
-    expect(CGT_BILL_STATUS.source).toBe('https://www.oireachtas.ie/en/bills/bill/2026/98/');
-    expect(CGT_BILL_STATUS.checkedOn).toBe('18 Dec 2026');
-    expect(CGT_BILL_STATUS.summary).toContain('completed Seanad Second, Third and Fourth Stages on 8 December 2026');
+    expect(client).toContain('enacted by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law on 22 December 2026');
+    expect(client).not.toContain('It is not law yet.');
+    expect(client).not.toContain('That rate is provisional for now.');
+    expect(CGT_BILL_STATUS.enacted).toBe(true);
+    expect(CGT_BILL_STATUS.source).toBe('https://president.ie/en/the-president/2026-legislation');
+    expect(CGT_BILL_STATUS.billSource).toBe('https://www.oireachtas.ie/en/bills/bill/2026/98/');
+    expect(CGT_BILL_STATUS.checkedOn).toBe('23 Dec 2026');
+    expect(CGT_BILL_STATUS.summary).toContain('signed into law by the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026)');
     expect(`${client}${page}`).not.toMatch(/Bill (has been|was) (enacted|signed)/i);
   });
 

@@ -65,8 +65,8 @@ export default function RentARoomReliefPage() {
           <h2 className={h2}>Budget 2027</h2>
           <p className="mt-3">
             Budget 2027 raises the limit from €14,000 to €16,000 from 1 January 2027 (Department of Finance, Budget
-            2027 Tax Policy Changes, section 3.2). Pick 2027 above to check against it. It becomes law with the Finance
-            Bill later this year.
+            2027 Tax Policy Changes, section 3.2). Pick 2027 above to check against it. The Finance (No. 2) Act 2026,
+            which gives effect to Budget 2027, was signed into law on 22 December 2026.
           </p>
         </section>
 

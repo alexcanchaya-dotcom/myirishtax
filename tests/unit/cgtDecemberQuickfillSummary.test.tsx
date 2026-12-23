@@ -83,9 +83,11 @@ describe('formatCgtPaymentSummary', () => {
     expect(summary).toContain('Later period (1 December to 31 December 2026)');
     expect(summary).toContain('Less personal exemption: €1,270.00');
     expect(summary).toContain('Taxable gain: €8,730.00');
-    expect(summary).toContain('CGT rate: 31% (provisional)');
+    expect(summary).toContain('CGT rate: 31%');
+    expect(summary).not.toContain('(provisional)');
+    expect(summary).not.toContain('not enacted');
     expect(summary).toContain('Estimated CGT due: €2,706.30');
-    expect(summary).toContain('€2,880.90');
+    expect(summary).not.toContain('€2,880.90'); // 33% 'if not enacted' note dropped: 31% is law
     expect(summary).toContain('31 January 2027 (Sunday — aim to pay by Friday 29 January 2027 via ROS or myAccount)');
     expect(summary).toContain('CGT return (CG1 / Form 11) deadline: 31 October 2027');
     expect(summary).not.toContain('15 December 2026');

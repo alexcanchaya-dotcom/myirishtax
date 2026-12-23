@@ -122,8 +122,9 @@ describe('/effective-tax-rate-ireland SSR, JSON-LD, sitemap & guardrails', () =>
     expect(html).toContain('What Budget 2027 does to your taxes');
     expect(html).toContain('Effective vs marginal tax rate across Irish salaries');
     expect(html).toContain('<svg');
-    expect(html).toContain('Finance (No. 2) Bill 2026');
-    expect(html).toContain('provisional');
+    expect(html).toContain('Legislative status: Finance (No. 2) Act 2026');
+    expect(html).toContain('The 2027 Income Tax and USC');
+    expect(html).not.toContain('remain provisional');
     expect(html).toContain('Estimate only, not tax advice.');
   });
 

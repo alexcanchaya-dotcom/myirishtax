@@ -68,7 +68,7 @@ describe('cgtSpouseHelper', () => {
       310
     );
     const d = calculateSpouseCgt(g);
-    expect(d.provisional).toBe(true);
+    expect(d.provisional).toBe(false);
     expect(d.due).toContain('31 January 2027');
     expect(d.due).toContain('Friday 29 January 2027');
     expect(PERIODS['jan-oct6'].due).toContain('has passed');

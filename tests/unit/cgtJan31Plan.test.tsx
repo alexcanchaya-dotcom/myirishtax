@@ -123,10 +123,10 @@ describe('calculator page by day', () => {
   it('keeps the provisional-31% caveat, the not-tax-advice line and the Bill status line on every day', () => {
     for (const day of ['2026-12-14', '2026-12-16', '2027-01-15']) {
       const html = page(day);
-      expect(html).toContain('The 31% rate is provisional');
-      expect(html).toContain('around 7 February');
+      expect(html).not.toContain('The 31% rate is provisional');
+      expect(html).not.toContain('around 7 February');
+      expect(html).toContain('Finance (No. 2) Act 2026');
       expect(html).toMatch(/general information, not tax advice/i);
-      expect(html).toContain('Bill status, checked 18 Dec 2026');
     }
   });
 
@@ -186,8 +186,8 @@ describe('new article /cgt-december-disposals-31-january', () => {
       'does not say what happens when that date is a weekend'
     );
     expect(html).toContain('This is our suggestion, not a Revenue rule');
-    expect(html).toContain('provisional');
-    expect(html).toContain('around 7 February 2027');
+    expect(html).toContain('The 31% rate is now law');
+    expect(html).not.toContain('around 7 February 2027');
     expect(html).toContain(
       'cannot transfer the exemption to your spouse or civil partner'
     );

@@ -13,7 +13,7 @@ const PAGE_PATH = '/savings-and-investment-account-ireland';
 const PAGE_TITLE =
   'Irish ISA / Savings & Investment Account (SIA) 2027: rules & calculator | MyIrishTax';
 const PAGE_DESC =
-  'Ireland’s new Investment Account (Irish ISA / SIA) under Finance (No. 2) Bill 2026: €12,000/yr cap, €50,000 tax-free threshold, 1% annual tax above €50,000, launching 1 July 2027. Compare vs ETF exit tax and CGT. Not advice.';
+  'Ireland’s new Investment Account (Irish ISA / SIA) under the Finance (No. 2) Act 2026: €12,000/yr cap, €50,000 tax-free threshold, 1% annual tax above €50,000, launching 1 July 2027. Compare vs ETF exit tax and CGT. Not advice.';
 
 export const metadata = pageMeta({
   title: PAGE_TITLE,
@@ -85,15 +85,15 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
                 of Finance Roadmap and Budget 2027 (6 October 2026).
               </li>
               <li>
-                <strong>Oireachtas stage:</strong> Passed Dáil Éireann (25 November 2026) and
-                completed Seanad Éireann Fourth Stage (8 December 2026). Seanad Fifth Stage and
-                Presidential signature are required before it becomes law.
+                <strong>Legislative status:</strong> The Finance (No. 2) Bill 2026 was signed into law by
+                the President on 22 December 2026 as the Finance (No. 2) Act 2026 (No. 46 of 2026).
+                The account itself is not available yet: providers can offer it from 1 July 2027.
               </li>
               <li>
-                <strong>Enacted rules today (until 1 July 2027):</strong> Outside the new account,
+                <strong>Rules today (until the account launches on 1 July 2027):</strong> Outside the new account,
                 Irish-domiciled and EU ETFs remain subject to 38% exit tax in 2026 (35% from 1
-                January 2027 under the Bill) plus 8-year deemed disposal; direct shares are subject
-                to CGT (31% from 7 October 2026 under the Bill / 33% previously) with a €1,270
+                January 2027 under the Finance (No. 2) Act 2026) plus 8-year deemed disposal; direct shares are subject
+                to CGT (31% from 7 October 2026 under the Finance (No. 2) Act 2026 / 33% previously) with a €1,270
                 annual exemption; bank deposit interest is subject to 33% DIRT.
               </li>
             </ul>
@@ -101,11 +101,11 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
         </section>
 
         <section>
-          <h2 className={h2}>Key rules announced in Finance (No. 2) Bill 2026</h2>
+          <h2 className={h2}>Key rules in the Finance (No. 2) Act 2026</h2>
           <p className="mt-2 text-sm">
             The parameters below come from the Department of Finance press release on Finance (No.
             2) Bill 2026 (19 October 2026) and Dáil PQ 73 (3 December 2026). They are{' '}
-            <strong>proposed in the Bill and not yet in force</strong> until enacted and launched on{' '}
+            <strong>now law but not yet in operation</strong>: the account cannot be opened until it launches on{' '}
             {IRISH_SIA_RULES.launchDate}.
           </p>
           <div className="mt-3 overflow-x-auto">
@@ -192,7 +192,7 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
               <strong>Versus Irish &amp; EU ETFs outside the account:</strong> Outside the
               Investment Account, funds and ETFs face{' '}
               <Link href="/exit-tax-ireland" className={link}>
-                38% exit tax in 2026 (35% from 1 January 2027 in the Bill)
+                38% exit tax in 2026 (35% from 1 January 2027 under the Finance Act)
               </Link>{' '}
               and the 8-year deemed disposal rule, with no annual exemption and no loss offset
               against CGT gains. Inside the Investment Account, gains up to €50,000 account value
@@ -202,7 +202,7 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
               <strong>Versus direct shares (CGT):</strong> Direct shares held outside the account
               are taxed only on disposal under{' '}
               <Link href="/capital-gains-tax-calculator" className={link}>
-                Capital Gains Tax (31% from 7 October 2026 in the Bill, previously 33%)
+                Capital Gains Tax (31% from 7 October 2026, previously 33%)
               </Link>{' '}
               with a €1,270 annual exemption and loss carry-forward, while dividends are taxed
               annually at marginal income tax, USC and PRSI. Remember to track{' '}
@@ -248,7 +248,7 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Houses of the Oireachtas — Finance (No. 2) Bill 2026 (Bill 98 of 2026) legislative
+                Houses of the Oireachtas — Finance (No. 2) Bill 2026 (Bill 98 of 2026, now Act No. 46 of 2026) legislative
                 tracker
               </a>
             </li>

@@ -193,7 +193,7 @@ export default function MarriedCoupleCgtHelper() {
       {r.provisional && (
         <p className="text-xs">
           The 31% rate was introduced by a Financial Resolution on 6 October
-          2026 and applies until the Finance (No. 2) Bill 2026 is enacted.
+          2026 and enacted by the Finance (No. 2) Act 2026.
         </p>
       )}
       <p className="mt-2 text-xs">

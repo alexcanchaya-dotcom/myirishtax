@@ -138,7 +138,7 @@ export function formatCgtPaymentSummary({
 
   if (result.provisional && result.cgtDueAt33 !== null) {
     lines.push(
-      `Note (33% comparison): ${formatEuro(result.cgtDueAt33)} if Finance (No. 2) Bill 2026 is not enacted`,
+      `Note (33% comparison): ${formatEuro(result.cgtDueAt33)} at the pre-7 October 2026 rate`,
     );
   }
   if (result.lossesCarriedForward > 0) {

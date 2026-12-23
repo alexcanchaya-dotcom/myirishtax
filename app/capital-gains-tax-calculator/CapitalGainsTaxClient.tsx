@@ -99,7 +99,7 @@ export default function CapitalGainsTaxClient({
         <p>
           Capital gains tax (CGT) is charged on the profit when you sell or give away an asset, such as
           shares or a property. Enter the date and the figures to estimate the tax, and see when to pay it.
-          The rate is 31% for disposals from 7 October 2026. That rate is provisional for now.
+          The rate is 31% for disposals from 7 October 2026. It is law under the Finance (No. 2) Act 2026, signed on 22 December 2026.
         </p>
         <TrustStrip
           checkedDate={CGT_BILL_STATUS.checkedOn}
@@ -292,9 +292,9 @@ export default function CapitalGainsTaxClient({
                 <p className="mt-2">
                   Bill status, checked {CGT_BILL_STATUS.checkedOn} on the{' '}
                   <a href={CGT_BILL_STATUS.source} className={link} target="_blank" rel="noopener noreferrer">
-                    Oireachtas bill tracker
+                    President of Ireland 2026 legislation list
                   </a>
-                  : {CGT_BILL_STATUS.summary} It is not law yet.
+                  : {CGT_BILL_STATUS.summary}
                 </p>
               </div>
             ) : null}
@@ -339,11 +339,11 @@ export default function CapitalGainsTaxClient({
         <ul className="list-disc space-y-2 pl-5">
           <li>33% for disposals from 6 December 2012 to 6 October 2026.</li>
           <li>
-            31% for disposals from 7 October 2026. This is provisional under{' '}
+            31% for disposals from 7 October 2026, introduced by{' '}
             <a href={FIN_RES} className={link} target="_blank" rel="noopener noreferrer">
               Financial Resolution No. 3
             </a>{' '}
-            until the Finance (No. 2) Bill 2026 is enacted. Revenue&apos;s own pages already show 31%.
+            and enacted by the Finance (No. 2) Act 2026 (No. 46 of 2026), signed into law on 22 December 2026. Revenue&apos;s own pages show 31%.
           </li>
           <li>
             Pay by 15 December for disposals from 1 January to 30 November. Pay by 31 January of the next
