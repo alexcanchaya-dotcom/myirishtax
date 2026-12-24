@@ -83,7 +83,7 @@ export default function RedundancyCalculatorPage() {
   );
 
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
+    <main className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
       <header className="max-w-2xl">
         <h1 className="font-serif text-4xl font-semibold">Redundancy calculator: how much is tax-free?</h1>
         <p className="mt-3 text-ink-muted">Estimate your statutory redundancy, the tax-free part of any extra payment, and the tax on the rest.</p>
@@ -285,6 +285,6 @@ export default function RedundancyCalculatorPage() {
         </Link>
         {' '}if you start other work after redundancy.
       </p>
-    </div>
+    </main>
   );
 }
