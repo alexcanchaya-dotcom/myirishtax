@@ -104,6 +104,19 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        // Alias URL with no page of its own (404). The take-home PAYE calculator lives at /.
+        // Permanent 308 to / so the alias does not become a duplicate page.
+        source: '/tax-calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        // Alias URL with no page of its own (404). Salary after tax is the take-home calculator at /.
+        source: '/salary-after-tax',
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
 };
