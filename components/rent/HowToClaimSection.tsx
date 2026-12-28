@@ -47,8 +47,7 @@ export function HowToClaimSection() {
       <p className="mt-3">
         You claim it online in Revenue myAccount. For rent paid in 2026, use &quot;Manage your tax for the current
         year&quot;. For 2022 to 2025, file an Income Tax Return for each year under &quot;Review your tax for the
-        previous 4 years&quot;. The credit is 20% of your rent, up to €1,000 a year, or €2,000 for a jointly assessed
-        couple.
+        previous 4 years&quot;. The credit is 20% of your rent, up to the yearly limits below.
       </p>
 
       <h3 className={h3}>How much is it?</h3>
@@ -72,10 +71,15 @@ export function HowToClaimSection() {
               <td className="py-2 pr-4">up to €1,000</td>
               <td className="py-2">up to €2,000</td>
             </tr>
-            <tr>
+            <tr className="border-b border-line">
               <td className="py-2 pr-4">2026</td>
               <td className="py-2 pr-4">up to €1,000</td>
               <td className="py-2">up to €2,000</td>
+            </tr>
+            <tr>
+              <td className="py-2 pr-4">2027</td>
+              <td className="py-2 pr-4">up to €1,150</td>
+              <td className="py-2">up to €2,300</td>
             </tr>
           </tbody>
         </table>
@@ -86,7 +90,7 @@ export function HowToClaimSection() {
         <li>If you pay less income tax than the credit, you get only as much as the tax you paid.</li>
         <li>Rent does not include a deposit, repairs, or extras like bills, board or laundry.</li>
       </ul>
-      <p className="mt-3">The credit runs for the tax years 2022 to 2028.</p>
+      <p className="mt-3">The credit runs for the tax years 2022 to 2028. The 2027 limits also apply to 2028, and the existing eligibility conditions continue to apply.</p>
 
       <h3 className={h3}>Can I claim? A quick check</h3>
       <p className="mt-3">You may be able to claim if you pay rent for:</p>
@@ -165,12 +169,12 @@ export function HowToClaimSection() {
       <h3 className={h3}>Couples and people sharing</h3>
       <ul className={list}>
         <li>
-          <strong>Married or civil partners, jointly assessed:</strong> up to €2,000 a year between you. Rent paid by
+          <strong>Married or civil partners, jointly assessed:</strong> up to €2,000 a year between you for 2024 to 2026, or €2,300 for 2027. Rent paid by
           either of you counts.
         </li>
         <li>
           <strong>Everyone else, including unmarried couples:</strong> each person claims for the rent they pay, up to
-          €1,000 each, as long as each has income tax to set it against.
+          €1,000 each for 2024 to 2026, or €1,150 for 2027, as long as each has income tax to set it against.
         </li>
         <li>
           <strong>House shares:</strong> each tenant, or each couple, claims for the rent they pay.
@@ -194,10 +198,11 @@ export function HowToClaimSection() {
           </p>
         </div>
         <div>
-          <p className="font-semibold">Will I get the full €1,000?</p>
+          <p className="font-semibold">Will I get the maximum rent tax credit?</p>
           <p>
-            Only if your rent is at least €5,000 in the year and you pay at least €1,000 in income tax. Our calculator
-            above gives an estimate.
+            For 2024 to 2026, only if your rent is at least €5,000 in the year and you pay at least €1,000 in income
+            tax. For 2027, a single person gets the full €1,150 only with at least €5,750 of rent in the year and at
+            least €1,150 of income tax. Our calculator above gives an estimate.
           </p>
         </div>
       </div>

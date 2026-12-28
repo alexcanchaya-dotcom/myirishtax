@@ -11,7 +11,11 @@ import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { TrustStrip } from '@/components/TrustStrip';
 import Link from 'next/link';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
-import { RENT_CREDIT_FAQ, RENT_CREDIT_APP } from '@/lib/exitRentSeo';
+import {
+  RENT_CREDIT_2027_FAQ as RENT_CREDIT_FAQ,
+  RENT_CREDIT_2027_APP as RENT_CREDIT_APP,
+  RENT_CREDIT_2027_SOURCE,
+} from '@/lib/rentCredit2027-new-version';
 
 // ─── Rent Tax Credit rates ────────────────────────────────────────────────
 type FilingStatus = 'single' | 'jointly';
@@ -27,12 +31,15 @@ const RENT_CREDIT_RATES: Record<number, RentCreditConfig> = {
   2024: { single: 1000, jointly: 2000 },
   2025: { single: 1000, jointly: 2000 },
   2026: { single: 1000, jointly: 2000 },
+  2027: { single: 1150, jointly: 2300 },
 };
 
+// Years included in the existing unclaimed-credits total.
 const TAX_YEARS = [2022, 2023, 2024, 2025, 2026];
+const SELECTABLE_TAX_YEARS = [...TAX_YEARS, 2027];
 
 // ─── Calculator logic ─────────────────────────────────────────────────────
-function calcRentCredit(
+export function calcRentCredit(
   annualRent: number,
   taxYear: number,
   filingStatus: FilingStatus,
@@ -81,7 +88,7 @@ export default function RentTaxCreditPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       <PageHeader title="Rent tax credit: how much, and how to claim">
-        <p>See how much rent credit you can claim for 2022–2026. Free to use — no account needed.</p>
+        <p>See how much rent credit you can claim for 2022–2027. Free to use — no account needed.</p>
         <TrustStrip
           sources={[{ label: 'Revenue', href: 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx' }]}
         />
@@ -107,7 +114,7 @@ export default function RentTaxCreditPage() {
                 label="Tax Year"
                 value={taxYear}
                 onChange={(v) => setTaxYear(Number(v))}
-                options={TAX_YEARS.map((y) => ({ label: `${y} tax year`, value: y }))}
+                options={SELECTABLE_TAX_YEARS.map((y) => ({ label: `${y} tax year`, value: y }))}
               />
               <SelectField
                 label="Filing Status"
@@ -244,6 +251,7 @@ export default function RentTaxCreditPage() {
             {[
               { year: '2022–2023', single: '€500', jointly: '€1,000' },
               { year: '2024–2026', single: '€1,000', jointly: '€2,000' },
+              { year: '2027', single: '€1,150', jointly: '€2,300' },
             ].map((row) => (
               <div key={row.year} className="text-xs rounded-lg bg-gray-50 border border-gray-100 p-3">
                 <div className="font-semibold text-gray-700 mb-1">{row.year}</div>
@@ -273,9 +281,10 @@ export default function RentTaxCreditPage() {
               <p>
                 The Rent Tax Credit is an income tax credit for people who pay rent on their private
                 residential accommodation. It was introduced from 1 January 2022 as part of the
-                Government&apos;s housing cost relief measures and extended through to 2028 in Budget 2026.
-                It is worth up to €1,000 per year for a single person, or €2,000 for a jointly
-                assessed couple (for 2024 onwards).
+                Government&apos;s housing cost relief measures and is available through to the end of 2028.
+                For 2024 to 2026 it is worth up to €1,000 per year for a single person, or €2,000 for a jointly
+                assessed couple. For 2027 and 2028 it is worth up to €1,150 per year for a single person, or €2,300
+                for a jointly assessed couple.
               </p>
             </div>
 
@@ -315,14 +324,18 @@ export default function RentTaxCreditPage() {
             </div>
 
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Budget 2026 update</h3>
+              <h3 className="font-semibold text-gray-900 mb-2">Budget 2027 update</h3>
               <p className="mb-2">
-                In Budget 2026 (announced October 2025), the Minister for Finance confirmed that the
-                Rent Tax Credit would be <strong>extended to 2028</strong>. The credit amounts remain at
-                €1,000 for single individuals and €2,000 for jointly assessed couples.
+                From 1 January 2027, the Rent Tax Credit increases to €1,150 for single individuals and
+                €2,300 for jointly assessed couples, for both 2027 and 2028. It remains 20% of the rent you
+                paid, up to these limits, and the existing eligibility conditions continue to apply.
+                The credit is available <strong>through to the end of 2028</strong>.{' '}
+                <a href={RENT_CREDIT_2027_SOURCE} className="underline" target="_blank" rel="noopener noreferrer">
+                  Department of Finance announcement
+                </a>
               </p>
               <div className="rounded-lg bg-amber-100 border border-amber-300 px-3 py-2 text-amber-900 text-xs font-medium">
-                Credit extended to 2028 — plan your claims accordingly
+                Credit available to end of 2028 — plan your claims accordingly
               </div>
             </div>
 
@@ -335,6 +348,7 @@ export default function RentTaxCreditPage() {
                   { year: '2024', deadline: '31 December 2028' },
                   { year: '2025', deadline: '31 December 2029' },
                   { year: '2026', deadline: '31 December 2030' },
+                  { year: '2027', deadline: '31 December 2031' },
                 ].map(({ year, deadline }) => (
                   <div key={year} className="flex justify-between border-b border-orange-200 pb-1">
                     <span className="font-medium">{year} claim</span>
