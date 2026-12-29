@@ -111,7 +111,11 @@ export default function ContractorCalculatorPage() {
       <PageHeader title="Sole trader / self-employed tax (Class S)">
         <p>
           Estimate income tax, USC and Class S PRSI on your profit as a sole trader or self-employed person for
-          the {formatTaxYearLabel(taxYear)}. Not for umbrella or limited company pay. Free to use — no account needed.
+          the {formatTaxYearLabel(taxYear)}. Not for umbrella or limited company pay. Free to use — no account needed.{' '}
+          <Link href="/contractor-vs-employee" className="text-ink underline decoration-line underline-offset-2 hover:text-brand-700">
+            Compare the same income as a PAYE employee
+          </Link>
+          .
         </p>
         <p className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink">
           <strong className="font-semibold">Deadline:</strong> your 2025 tax return (Form 11) and 2026 preliminary tax

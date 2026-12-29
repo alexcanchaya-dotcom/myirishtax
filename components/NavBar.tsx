@@ -19,6 +19,7 @@ const mobileGroups: { heading: string; links: { href: string; label: string }[] 
     links: [
       { href: '/', label: 'Take-home pay (PAYE)' },
       { href: '/contractor-calculator', label: 'Contractor' },
+      { href: '/contractor-vs-employee', label: 'Contractor vs employee' },
       { href: '/redundancy-calculator', label: 'Redundancy' },
       { href: '/auto-enrolment-calculator', label: 'Auto-enrolment' },
       { href: '/rent-tax-credit', label: 'Rent credit' },
