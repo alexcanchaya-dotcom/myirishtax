@@ -9,7 +9,9 @@ import { headlineWeekly } from '@/lib/budget/compareYears';
 import { Budget2027Compare } from '@/components/budget/Budget2027Compare';
 import { TrustStrip } from '@/components/TrustStrip';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
-import { BUDGET_2027_FAQ } from '@/lib/budgetSecondIncomeFaq';
+import { BUDGET_2027_FAQ_WITH_JANUARY_2027_PAYE as BUDGET_2027_FAQ } from '@/lib/january2027PayeFaq-new-version';
+import { Budget2027PayeChanges } from '@/components/budget/Budget2027PayeChanges-new-version';
+import { January2027PayslipCheck } from '@/components/budget/January2027PayslipCheck-new-version';
 
 // Live once BUDGET_2027.status is 'confirmed' (Al, 10 Oct 2026). While pending, PendingPage reads no figures,
 // so partial figures can never reach the page.
@@ -305,6 +307,7 @@ export default function Budget2027Page() {
                 <li key={l}>{l}</li>
               ))}
             </ul>
+            <Budget2027PayeChanges />
             <p className="mt-3">
               See also the{' '}
               <Link href="/rent-tax-credit" className={link}>
@@ -318,6 +321,8 @@ export default function Budget2027Page() {
             </p>
           </section>
         ) : null}
+
+        <January2027PayslipCheck />
 
         <section>
           <h2 className={h2}>Try your own numbers</h2>
