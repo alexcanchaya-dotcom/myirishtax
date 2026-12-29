@@ -28,7 +28,7 @@ export const EMERGENCY_TAX_FAQ: FaqItem[] = [
   },
   {
     q: 'How much does emergency tax take?',
-    a: 'With no PPSN, all your pay is taxed at 40%. With a PPSN but the job not registered, you get the single 20% band for the week for the first four weeks, then 40% on all pay from week 5. No tax credits are given, and USC is a flat 8% (2026).',
+    a: 'With no PPSN, all your pay is taxed at 40%. With a PPSN but the job not registered, you get the single 20% band for the week for the first four weeks, then 40% on all pay from week 5. No tax credits are given, and USC is a flat 8% (2026 and 2027).',
   },
   {
     q: 'How do I get off emergency tax?',

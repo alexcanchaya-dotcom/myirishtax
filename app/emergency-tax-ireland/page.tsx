@@ -65,8 +65,12 @@ export default function EmergencyTaxPage() {
               the week, with 40% on the rest. From week 5, all your pay is taxed at 40%.
             </li>
             <li>No tax credits are given while you are on emergency tax.</li>
-            <li>USC is a flat 8% on all your pay (2026).</li>
+            <li>USC is charged at a flat emergency rate of 8% on all your pay. Revenue&apos;s emergency rates table shows 8% for both 2026 and 2027.</li>
           </ul>
+          <p className="mt-3">
+            In 2027 the weekly 20% band used for emergency tax in weeks 1 to 4 is €894.24 (it was €846.16 in 2026),
+            because the single person&apos;s standard rate band is €46,500 in 2027.
+          </p>
         </section>
 
         <section>
@@ -194,6 +198,18 @@ export default function EmergencyTaxPage() {
               </a>{' '}
               (Example 2: €190.77 a week for weeks 1 to 4, €360.00 from week 5; &quot;The emergency rate of USC is a
               flat percentage rate (8% in 2026)&quot;)
+            </li>
+            <li>
+              <a
+                href="https://www.revenue.ie/en/jobs-and-pensions/documents/emergency-rates.pdf"
+                className={link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Revenue: Emergency basis of tax and USC deduction, 2023 to 2027
+              </a>{' '}
+              (2027 weekly cut-off point for weeks 1 to 4: €894.24; 2026: €846.16; emergency USC rate 8% in 2027.
+              2027 figures checked 29 Dec 2026)
             </li>
             <li>
               <a href={R_STOP} className={link} target="_blank" rel="noopener noreferrer">

@@ -6,6 +6,8 @@ import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { AffiliateRefundCTA } from '@/components/AffiliateRefundCTA';
 import { pageMeta } from '@/lib/pageMeta';
 import { refundYears } from '@/lib/refundYears';
+import { Faq } from '@/components/Faq';
+import { PAYE_REFUND_CHECK_FAQ } from '@/lib/payeRefundFaq-new-version';
 
 export const metadata = pageMeta({
   title: 'PAYE refund check: claim tax back for the past 4 years | MyIrishTax',
@@ -49,7 +51,7 @@ export default function PayeRefundCheckPage() {
         <section>
           <h2 className={h2}>Things people often miss</h2>
           <ul className={list}>
-            <li><Link href="/rent-tax-credit" className={link}>Rent tax credit</Link> for past years, if you rented privately.</li>
+            <li><Link href="/rent-tax-credit" className={link}>Rent tax credit</Link> for past years, if you rented privately. The deadline for a 2022 claim is 31 December 2026.</li>
             <li>Emergency tax in a job you started or left. See <Link href="/emergency-tax-ireland" className={link}>emergency tax</Link>.</li>
             <li>A second job or extra income where credits weren&apos;t split. See <Link href="/second-income-form-12" className={link}>second income and Form 12</Link>.</li>
             <li>A year you left Ireland part way through. See <Link href="/tax-back-leaving-ireland" className={link}>tax back when leaving Ireland</Link>.</li>
@@ -60,6 +62,16 @@ export default function PayeRefundCheckPage() {
             <Link href="/" className={link}>take-home pay calculator</Link>.
           </p>
         </section>
+
+        <section>
+          <h2 className={h2}>Current year</h2>
+          <p className="mt-3">
+            For the current year, PAYE workers can add credits in myAccount under &quot;Manage your tax for the
+            current year&quot;. For example, Revenue says the rent tax credit for 2026 can be claimed in-year there.
+          </p>
+        </section>
+
+        <Faq items={PAYE_REFUND_CHECK_FAQ} />
 
         <AffiliateRefundCTA page="paye-refund-check" />
 
@@ -75,6 +87,10 @@ export default function PayeRefundCheckPage() {
             </li>
             <li>
               <a href={R_REVIEW} className={link} target="_blank" rel="noopener noreferrer">Revenue: Reviewing your taxes in myAccount</a>
+            </li>
+            <li>
+              <a href="https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx" className={link} target="_blank" rel="noopener noreferrer">Revenue: How to claim the Rent Tax Credit</a>{' '}
+              (in-year claim under &quot;Manage your tax for the current year&quot;)
             </li>
           </ul>
         </section>
