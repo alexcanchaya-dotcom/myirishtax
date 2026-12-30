@@ -42,7 +42,7 @@ describe('ads, consent banner and ads.txt are OFF by default', () => {
   it('banner is mounted once in the layout; ad script only inside AdSlot after consent', () => {
     expect(read('app/layout.tsx')).toContain('<ConsentBanner />');
     const slot = read('components/AdSlot.tsx');
-    expect(slot).toContain("if (!cfg || !slotId || !consented) return null;");
+    expect(slot).toContain("if (!cfg || !slotId || !allowed || !ready) return null;");
     expect(read('app/layout.tsx')).not.toMatch(/googlesyndication|adsbygoogle/);
   });
 });

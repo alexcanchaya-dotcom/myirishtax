@@ -18,6 +18,7 @@ const FLAGGED = [
   'components/AffiliateRefundCTA.tsx',
   'lib/monetisation/',
   'components/AdSlot.tsx',
+  'components/SiteAdvert.tsx',
   'components/ConsentBanner.tsx',
   'lib/ads.ts',
   'app/ads.txt/',
