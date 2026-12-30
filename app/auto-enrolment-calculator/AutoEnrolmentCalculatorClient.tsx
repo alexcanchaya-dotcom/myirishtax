@@ -268,7 +268,7 @@ export default function AutoEnrolmentCalculatorPage() {
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <Calendar className="h-5 w-5 text-emerald-600" />
-              Current Year Contribution Breakdown (2026)
+              2026 Contribution Breakdown
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-3 text-sm">

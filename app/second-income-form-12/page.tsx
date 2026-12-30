@@ -220,7 +220,7 @@ export default function SecondIncomeForm12Page() {
             <li>Click &quot;Next&quot;, then &quot;Sign and submit&quot;.</li>
           </ol>
           <p className="mt-3">Your Statement of Liability usually arrives in about five working days.</p>
-          <p className="mt-3 font-semibold text-ink">For this year (2026):</p>
+          <p className="mt-3 font-semibold text-ink">For the current year:</p>
           <p className="mt-1">
             Go to &quot;PAYE Services&quot; → &quot;Manage your tax for the current year&quot; to declare extra income
             as it comes in. Revenue can then code it into your tax credits. Some income types can&apos;t be added
@@ -232,11 +232,15 @@ export default function SecondIncomeForm12Page() {
           <h2 className={h2}>Deadlines</h2>
           <ul className={list}>
             <li>
-              <strong className="text-ink">Form 12 for 2025:</strong> by 31 October 2026.
+              <strong className="text-ink">Form 12 for 2025:</strong> was due by 31 October 2026.
             </li>
             <li>
-              <strong className="text-ink">Form 11 for 2025:</strong> by 31 October 2026. If you pay and file through
-              ROS, the deadline is 18 November 2026. Preliminary tax for 2026 is due at the same time.
+              <strong className="text-ink">Form 11 for 2025:</strong> was due by 31 October 2026. For payment and filing
+              through ROS, the deadline was 18 November 2026. Preliminary tax for 2026 was due at the same time.
+            </li>
+            <li>
+              <strong className="text-ink">Next filing date:</strong> 31 October 2027, the standard date for Form 12 and
+              Form 11 returns for 2026 and for 2027 preliminary tax.
             </li>
             <li>
               <strong className="text-ink">Refunds and extra credits:</strong> you have four years from the end of a

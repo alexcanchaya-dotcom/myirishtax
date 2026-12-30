@@ -1,7 +1,7 @@
 /** FAQ and schema copy for /exit-tax-ireland and /rent-tax-credit (figures only from those pages). */
 import type { FaqItem } from '@/components/Faq';
 
-export const EXIT_TAX_FAQ: FaqItem[] = [
+const exitTaxFaqItems: FaqItem[] = [
   {
     q: 'What is the exit tax rate in Ireland?',
     a: 'For individuals the rate is 38% since 1 January 2026. The Finance (No. 2) Bill 2026 cuts it to 35% from 1 January 2027 (section 29), but that only becomes law when the Finance Act is passed and signed.',
@@ -19,6 +19,14 @@ export const EXIT_TAX_FAQ: FaqItem[] = [
     a: 'Funds outside Ireland cannot deduct Irish exit tax for you, so for EU, EEA and OECD funds and ETFs you report and pay it yourself through your tax return (Form 11).',
   },
 ];
+
+export const EXIT_TAX_FAQ: FaqItem[] = exitTaxFaqItems.map((item) => ({
+  ...item,
+  a: item.a.replace(
+    'For individuals the rate is 38% since 1 January 2026.',
+    'For individuals the 2026 rate is 38% (from 1 January 2026 to 31 December 2026).',
+  ),
+}));
 
 export const RENT_CREDIT_FAQ: FaqItem[] = [
   {
