@@ -225,8 +225,8 @@ export default function RentTaxCreditPage() {
               )}
               {claim2022Open === false && (
                 <>
-                  If you haven&apos;t claimed for 2023–2027, here&apos;s what you could still recover. The total
-                  covers the past years 2023 to 2026 and the current year, 2027. The deadline for a 2022 claim was
+                  If you haven&apos;t claimed for 2023–2026, here&apos;s what you could still recover, plus an
+                  estimate for 2027. The 2027 amount assumes you pay the rent you entered by the end of 2027. The deadline for a 2022 claim was
                   31 December 2026, so 2022 can no longer be claimed. The 2022 amount is shown for reference only and
                   is not included in the total.
                 </>
@@ -235,7 +235,8 @@ export default function RentTaxCreditPage() {
                 <>
                   During 2026, if you haven&apos;t claimed for 2022–2026, the total below shows what you could still
                   recover. From 1 January 2027, 2022 can no longer be claimed, and the total covers 2023–2027. Each
-                  total covers the past years still within the four-year limit and the current year.
+                  total covers the past years still within the four-year limit and the current year. The current
+                  year&apos;s amount assumes you pay the rent you entered by the end of that year.
                 </>
               )}
             </p>
@@ -270,14 +271,16 @@ export default function RentTaxCreditPage() {
                   <span className="text-2xl font-bold">{fmt(totalThrough2026)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold">From 1 January 2027, you could claim up to (2023–2027, including the current year)</span>
+                  <span className="font-semibold">From 1 January 2027, you could claim up to (2023–2026, plus an estimate for 2027)</span>
                   <span className="text-2xl font-bold">{fmt(totalFrom2023)}</span>
                 </div>
               </div>
             ) : (
               <div className="rounded-lg bg-orange-700 text-white px-4 py-3 flex items-center justify-between">
                 <span className="font-semibold">
-                  You could claim up to ({claim2022Open ? '2022–2026' : '2023–2027'}, including the current year)
+                  {claim2022Open
+                    ? 'You could claim up to (2022–2026, including the current year)'
+                    : 'You could claim up to (2023–2026, plus an estimate for 2027)'}
                 </span>
                 <span className="text-2xl font-bold">{fmt(allYearsTotal)}</span>
               </div>

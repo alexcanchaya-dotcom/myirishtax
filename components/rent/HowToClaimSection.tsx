@@ -6,6 +6,9 @@ const list = 'mt-3 list-disc space-y-1 pl-5';
 const steps = 'mt-3 list-decimal space-y-1 pl-5';
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 
+const DEPARTMENT_OF_FINANCE_2027_SOURCE =
+  'https://www.gov.ie/en/department-of-finance/press-releases/rent-tax-credit-to-rise-to-2300-for-couples-from-new-year-t%C3%A1naiste/';
+
 const SOURCES = [
   {
     label:
@@ -243,7 +246,7 @@ export function HowToClaimSection() {
 
       <TaxDisclaimer className="mt-8" />
 
-      <h3 className={h3}>Sources (checked Sun 4 Oct 2026)</h3>
+      <h3 className={h3}>Sources</h3>
       <ul className={`${list} text-sm`}>
         {SOURCES.map((s) => (
           <li key={s.href}>
@@ -254,6 +257,19 @@ export function HowToClaimSection() {
           </li>
         ))}
       </ul>
+      <p className="mt-2 text-sm text-ink-muted">Sources above checked Sun 4 Oct 2026.</p>
+      <ul className={`${list} text-sm`}>
+        <li>
+          <a href={DEPARTMENT_OF_FINANCE_2027_SOURCE} className={link} rel="noopener noreferrer" target="_blank">
+            Department of Finance – Rent Tax Credit to rise to €2,300 for couples from New Year (28 December 2026;
+            €1,150 and €2,300 for 2027 and 2028)
+          </a>{' '}
+          <span className="text-ink-muted">
+            ({new URL(DEPARTMENT_OF_FINANCE_2027_SOURCE).hostname.replace(/^www\./, '')})
+          </span>
+        </li>
+      </ul>
+      <p className="mt-2 text-sm text-ink-muted">Department of Finance release checked Wed 30 Dec 2026.</p>
     </section>
   );
 }

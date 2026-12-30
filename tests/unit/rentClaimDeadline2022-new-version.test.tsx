@@ -114,14 +114,15 @@ describe('2022 claim deadline on /rent-tax-credit (new version)', () => {
 
   it('from 1 January 2027 the unclaimed total drops 2022, adds the current year 2027, and 2022 is marked not claimable', () => {
     const t = text(renderWithDay('2027-01-01'));
-    expect(t).toContain('You could claim up to (2023–2027, including the current year)€4,650');
-    expect(t).toContain('the current year, 2027');
+    expect(t).toContain('You could claim up to (2023–2026, plus an estimate for 2027)€4,650');
+    expect(t).toContain("If you haven't claimed for 2023–2026, here's what you could still recover, plus an estimate for 2027. The 2027 amount assumes you pay the rent you entered by the end of 2027.");
+    expect(t).not.toContain('could still recover. The total covers the past years 2023 to 2026 and the current year, 2027');
     expect(t).toContain('2027€1,150');
     expect(t).not.toContain('(2022–2026, including the current year)');
     expect(t).toContain('No longer claimable');
     expect(t).toContain('2022€500');
     const joint = text(renderWithDay('2027-01-01', 2026, 'jointly'));
-    expect(joint).toContain('You could claim up to (2023–2027, including the current year)€9,300');
+    expect(joint).toContain('You could claim up to (2023–2026, plus an estimate for 2027)€9,300');
   });
 
   it('a 2022 calculation stays available after the deadline but is not described as claimable', () => {
@@ -151,7 +152,11 @@ describe('2022 claim deadline on /rent-tax-credit (new version)', () => {
     jest.useRealTimers();
     expect(after).toBe(before);
     expect(before).toContain('During 2026, you could claim up to (2022–2026, including the current year) €4,000');
-    expect(before).toContain('From 1 January 2027, you could claim up to (2023–2027, including the current year) €4,650');
+    expect(before).toContain('From 1 January 2027, you could claim up to (2023–2026, plus an estimate for 2027) €4,650');
+    expect(before).toContain("The current year's amount assumes you pay the rent you entered by the end of that year.");
+    expect(before).toContain('Sources above checked Sun 4 Oct 2026.');
+    expect(before).toContain('Department of Finance release checked Wed 30 Dec 2026.');
+    expect(before).toContain('Department of Finance – Rent Tax Credit to rise to €2,300 for couples from New Year');
     expect(before).toContain('In the total from 1 January 2027');
     expect(before).toContain('Claim for the current year, step by step');
     expect(before).not.toContain('Claim for this year (2026)');

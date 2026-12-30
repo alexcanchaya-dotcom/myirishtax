@@ -218,12 +218,12 @@ describe('rent tax credit 2027 (new version)', () => {
     let tree = renderInteractive();
     const text = allText(tree);
     expect(text).toContain('During 2026, you could claim up to (2022–2026, including the current year)€4,000');
-    expect(text).toContain('From 1 January 2027, you could claim up to (2023–2027, including the current year)€4,650');
+    expect(text).toContain('From 1 January 2027, you could claim up to (2023–2026, plus an estimate for 2027)€4,650');
     set('Filing Status', 'jointly');
     tree = renderInteractive();
     const joint = allText(tree);
     expect(joint).toContain('During 2026, you could claim up to (2022–2026, including the current year)€8,000');
-    expect(joint).toContain('From 1 January 2027, you could claim up to (2023–2027, including the current year)€9,300');
+    expect(joint).toContain('From 1 January 2027, you could claim up to (2023–2026, plus an estimate for 2027)€9,300');
   });
 
   it('keeps visible copy, metadata, FAQ and JSON-LD consistent with 2027', () => {
