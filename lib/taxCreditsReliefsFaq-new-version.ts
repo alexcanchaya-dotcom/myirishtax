@@ -4,7 +4,7 @@ import type { FaqItem } from '@/components/Faq';
 export const TAX_CREDITS_RELIEFS_FAQ: FaqItem[] = [
   {
     q: 'Can I still claim the rent tax credit for 2022?',
-    a: 'Only until 31 December 2026. A return must be made within four years after the end of the tax year, so that is the last day for a 2022 claim.',
+    a: 'Only up to 31 December 2026. A return must be made within four years after the end of the tax year, so that is the last day for a 2022 claim. From 1 January 2027, 2022 can no longer be claimed.',
   },
   {
     q: 'Is the small benefit exemption changing in 2027?',

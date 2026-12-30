@@ -9,6 +9,7 @@ import { TAX_CREDITS_RELIEFS_FAQ } from '@/lib/taxCreditsReliefsFaq-new-version'
 import { buildBudgetTable } from '@/lib/budget/budgetTable';
 import { calculateTaxInsightSnapshot } from '@/lib/taxInsights';
 import sitemap, { SITEMAP_LASTMOD } from '@/app/sitemap';
+import { refundYears } from '@/lib/refundYears';
 
 const root = path.join(__dirname, '..', '..');
 const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -109,10 +110,25 @@ describe('January 2027 PAYE articles B (new version): /tax-credits-reliefs-irela
       expect(tct).toContain(s);
     }
   });
-  it('does not say the 2022 deadline has already passed', () => {
-    expect(tct).toContain('The last day for a 2022 claim is 31 December 2026');
-    expect(tct).not.toContain('was 31 December 2026');
-    expect(TAX_CREDITS_RELIEFS_FAQ[0].a).not.toContain('was 31 December 2026');
+  it('states the 2022 deadline in a way that stays true on 31 December 2026 and on 1 January 2027', () => {
+    expect(tct).toContain('The deadline for a 2022 claim is 31 December 2026, because a return must be made within four years after the end of the tax year. From 1 January 2027, 2022 can no longer be claimed.');
+    expect(tc).toMatch(/<strong[^>]*>The deadline for a 2022 claim is 31 December 2026<\/strong>/);
+    expect(TAX_CREDITS_RELIEFS_FAQ[0].a).toBe('Only up to 31 December 2026. A return must be made within four years after the end of the tax year, so that is the last day for a 2022 claim. From 1 January 2027, 2022 can no longer be claimed.');
+    for (const t of [tct, TAX_CREDITS_RELIEFS_FAQ[0].a]) {
+      expect(t).not.toContain('was 31 December 2026');
+    }
+  });
+  it('past-years sentence names both 2026 and 2027 windows, so it is true on either side of 1 January 2027', () => {
+    expect(tct).toContain('A return must be made within four years after the end of the tax year. During 2026, the past years you can still review are 2022 to 2025. During 2027, they are 2023 to 2026.');
+    expect(tct).not.toContain('once 2026 has ended');
+    // Matches lib/refundYears.ts: in year Y the past years are Y-4 to Y-1.
+    expect(refundYears(2026)).toEqual({ first: 2022, last: 2025, expiring: 2022 });
+    expect(refundYears(2027)).toEqual({ first: 2023, last: 2026, expiring: 2023 });
+  });
+  it('cites the enacted Finance (No. 2) Act 2026, not the Bill', () => {
+    const src = read('app/tax-credits-reliefs-ireland/page.tsx');
+    expect(src).toContain('https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf');
+    expect(src).not.toContain('bill/2026/98');
   });
   it('links down to the existing guides, all live on main', () => {
     internalLinksOk(tc);

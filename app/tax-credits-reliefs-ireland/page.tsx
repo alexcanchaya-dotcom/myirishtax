@@ -40,8 +40,8 @@ const SOURCES = [
     note: '',
   },
   {
-    label: 'Finance (No. 2) Bill 2026, as deemed passed by both Houses (Oireachtas)',
-    href: 'https://data.oireachtas.ie/ie/oireachtas/bill/2026/98/eng/ver_c/b98c26d.pdf',
+    label: 'Finance (No. 2) Act 2026 (No. 46 of 2026), enacted text (Oireachtas)',
+    href: 'https://data.oireachtas.ie/ie/oireachtas/act/2026/46/eng/enacted/a4626.pdf',
     note: 'sections 3 and 4.',
   },
   {
@@ -67,8 +67,9 @@ export default function TaxCreditsReliefsIrelandPage() {
             jointly assessed couple. For 2022 and 2023 it was up to €500 (€1,000 for a couple). For 2027 and 2028 it is
             up to €1,150 (€2,300 for a couple taxed jointly), as set out in the Finance (No. 2) Act 2026. It only
             reduces income tax, not USC or PRSI. You claim it in Revenue myAccount.{' '}
-            <strong className="text-ink">The last day for a 2022 claim is 31 December 2026</strong>, because a return
-            must be made within four years after the end of the tax year. See the{' '}
+            <strong className="text-ink">The deadline for a 2022 claim is 31 December 2026</strong>, because a return
+            must be made within four years after the end of the tax year. From 1 January 2027, 2022 can no longer be
+            claimed. See the{' '}
             <Link href="/rent-tax-credit" className={link}>
               rent tax credit guide
             </Link>
@@ -120,8 +121,8 @@ export default function TaxCreditsReliefsIrelandPage() {
           <h2 className={h2}>Past years</h2>
           <p className="mt-3">
             If you missed a credit, you can claim it back for up to 4 years. A return must be made within four years
-            after the end of the tax year, so once 2026 has ended, the past years you can still review are 2023 to
-            2026. See the{' '}
+            after the end of the tax year. During 2026, the past years you can still review are 2022 to 2025. During
+            2027, they are 2023 to 2026. See the{' '}
             <Link href="/paye-refund-check" className={link}>
               PAYE refund check
             </Link>
