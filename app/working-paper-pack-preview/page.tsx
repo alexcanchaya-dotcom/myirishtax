@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/PageHeader';
 import { WorkingPaperPackClient } from '@/components/WorkingPaperPackClient';
-import { isWorkingPaperPackEnabled } from '@/lib/workingPaperPack';
+import { isWorkingPaperPackEnabled, workingPaperStatusLabels } from '@/lib/workingPaperPack';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +27,7 @@ export default function WorkingPaperPackPreviewPage() {
         <PageHeader title="2026/2027 CGT & PAYE Working-Paper Pack">
           <p>
             Generate a clean, printable A4 working paper combining your 2026 vs 2027 Irish PAYE, USC &amp; PRSI
-            summary, your 2026 CGT disposal split (33% pre-7 Oct / 31% provisional from 7 Oct), and your Revenue
+            summary, your 2026 CGT disposal split (33% pre-7 Oct / {workingPaperStatusLabels().pageRate}), and your Revenue
             filing checklist.
           </p>
         </PageHeader>

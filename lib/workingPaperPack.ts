@@ -336,7 +336,33 @@ function formatSignedPp(n: number): string {
  * Renders a self-contained, print-ready A4 HTML document with @media print styling,
  * zero external dependencies, and full HTML escaping.
  */
+/** Labels for the working paper. They follow CGT_BILL_STATUS, so they change when that status changes. */
+export function workingPaperStatusLabels(enacted: boolean = CGT_BILL_STATUS.enacted) {
+  return enacted
+    ? {
+        pageRate: '31% from 7 Oct',
+        year2027: '2027',
+        difference: '33% Comparison Difference',
+        decCgt: 'Dec 2026 CGT (31%)',
+        cgt31: 'CGT at 31% (from 7 Oct 2026)',
+        cgt33: 'CGT at 33% (pre-7 Oct 2026 / comparison)',
+        printCgt33: 'Estimated CGT at 33% (pre-7 Oct 2026 / comparison)',
+        status: 'under the Finance (No. 2) Act 2026',
+      }
+    : {
+        pageRate: '31% provisional from 7 Oct',
+        year2027: '2027 (Provisional)',
+        difference: '33% Fallback Difference',
+        decCgt: 'Dec 2026 CGT (31% Prov.)',
+        cgt31: 'CGT at 31% (provisional from 7 Oct 2026)',
+        cgt33: 'CGT at 33% (pre-7 Oct 2026 / fallback)',
+        printCgt33: 'Estimated CGT at 33% (pre-7 Oct 2026 / fallback rate)',
+        status: 'provisionally under Financial Resolution No. 3 until the Finance (No. 2) Bill 2026 is enacted',
+      };
+}
+
 export function renderWorkingPaperHtml(pack: WorkingPaperPack): string {
+  const statusLabels = workingPaperStatusLabels(pack.cgt.billEnacted);
   const safeTitle = escapeHtml(pack.referenceLabel);
   const safeDate = escapeHtml(pack.generatedDate);
   const safeProfile = escapeHtml(pack.paye.profileLabel);
@@ -420,7 +446,7 @@ export function renderWorkingPaperHtml(pack: WorkingPaperPack): string {
     '        <div class="kpi"><div class="kpi-label">Budget 2027 Policy Impact</div><div class="kpi-value">' + formatSignedEur(budget2027PolicyImpact.takeHomeDiffAnnual) + '/yr</div><div class="kpi-sub">' + formatSignedEur(budget2027PolicyImpact.takeHomeDiffMonthly) + '/mo on ' + formatEur(y2027.grossIncome) + '</div></div>',
     '      </div>',
     '      <table>',
-    '        <thead><tr><th>Component</th><th class="num">2026</th><th class="num">2027 (Provisional)</th><th class="num">Change</th></tr></thead>',
+    '        <thead><tr><th>Component</th><th class="num">2026</th><th class="num">' + statusLabels.year2027 + '</th><th class="num">Change</th></tr></thead>',
     '        <tbody>',
     '          <tr><td>Gross Annual Income</td><td class="num">' + formatEur(y2026.grossIncome) + '</td><td class="num">' + formatEur(y2027.grossIncome) + '</td><td class="num">' + formatSignedEur(y2027.grossIncome - y2026.grossIncome) + '</td></tr>',
     '          <tr><td>Income Tax (PAYE after credits)</td><td class="num">' + formatEur(y2026.incomeTax) + '</td><td class="num">' + formatEur(y2027.incomeTax) + '</td><td class="num">' + formatSignedEur(y2027.incomeTax - y2026.incomeTax) + '</td></tr>',
@@ -437,8 +463,8 @@ export function renderWorkingPaperHtml(pack: WorkingPaperPack): string {
     '    <section aria-labelledby="sec-cgt">',
     '      <h2 id="sec-cgt">Section 2: 2026 CGT Disposal Working Paper</h2>',
     '      <div class="grid-3">',
-    '        <div class="kpi"><div class="kpi-label">Dec 2026 CGT (31% Prov.)</div><div class="kpi-value">' + formatEur(cgt.split.cgtDueAt31) + '</div><div class="kpi-sub">Due ' + escapeHtml(cgt.decemberPaymentDueDate) + ' (aim for ' + escapeHtml(cgt.suggestedPayByDate) + ')</div></div>',
-    '        <div class="kpi"><div class="kpi-label">33% Fallback Difference</div><div class="kpi-value">+' + formatEur(cgt.split.rateDifference) + '</div><div class="kpi-sub">Dec at 33%: ' + formatEur(cgt.split.cgtDueAt33) + '</div></div>',
+    '        <div class="kpi"><div class="kpi-label">' + statusLabels.decCgt + '</div><div class="kpi-value">' + formatEur(cgt.split.cgtDueAt31) + '</div><div class="kpi-sub">Due ' + escapeHtml(cgt.decemberPaymentDueDate) + ' (aim for ' + escapeHtml(cgt.suggestedPayByDate) + ')</div></div>',
+    '        <div class="kpi"><div class="kpi-label">' + statusLabels.difference + '</div><div class="kpi-value">+' + formatEur(cgt.split.rateDifference) + '</div><div class="kpi-sub">Dec at 33%: ' + formatEur(cgt.split.cgtDueAt33) + '</div></div>',
     '        <div class="kpi"><div class="kpi-label">€1,270 Exemption Remaining</div><div class="kpi-value">' + formatEur(cgt.split.exemptionUnusedTotal) + '</div><div class="kpi-sub">Used: ' + formatEur(cgt.annualExemptionLimit - cgt.split.exemptionUnusedTotal) + ' of ' + formatEur(cgt.annualExemptionLimit) + '</div></div>',
     '      </div>',
     '      <table>',
@@ -448,11 +474,11 @@ export function renderWorkingPaperHtml(pack: WorkingPaperPack): string {
     '          <tr><td>Less: Prior-Year Unused CGT Losses Applied</td><td class="num">' + formatEur(-cgt.priorLossesAppliedToJanNov) + '</td><td class="num">' + formatEur(-cgt.priorLossesAppliedToDec) + '</td><td class="num">' + formatEur(-cgt.priorLossesUsedTotal) + '</td></tr>',
     '          <tr><td>Less: Annual Personal Exemption (€1,270 max)</td><td class="num">' + formatEur(-cgt.split.exemptionUsedEarlier) + '</td><td class="num">' + formatEur(-cgt.split.exemptionUsedDecember) + '</td><td class="num">' + formatEur(-(cgt.split.exemptionUsedEarlier + cgt.split.exemptionUsedDecember)) + '</td></tr>',
     '          <tr class="total-row"><td>Taxable Gain</td><td class="num">' + formatEur(cgt.janNovTaxableGain) + '</td><td class="num">' + formatEur(cgt.split.decemberTaxableGain) + '</td><td class="num">' + formatEur(cgt.janNovTaxableGain + cgt.split.decemberTaxableGain) + '</td></tr>',
-    '          <tr><td>Estimated CGT at 31% (provisional from 7 Oct 2026)</td><td class="num">' + formatEur(cgt.janNovCgtAt31) + '</td><td class="num">' + formatEur(cgt.split.cgtDueAt31) + '</td><td class="num">' + formatEur(cgt.totalCgtAllAt31) + '</td></tr>',
-    '          <tr><td>Estimated CGT at 33% (pre-7 Oct 2026 / fallback rate)</td><td class="num">' + formatEur(cgt.janNovCgtAt33) + '</td><td class="num">' + formatEur(cgt.split.cgtDueAt33) + '</td><td class="num">' + formatEur(cgt.totalCgtAllAt33Fallback) + '</td></tr>',
+    '          <tr><td>Estimated ' + statusLabels.cgt31 + '</td><td class="num">' + formatEur(cgt.janNovCgtAt31) + '</td><td class="num">' + formatEur(cgt.split.cgtDueAt31) + '</td><td class="num">' + formatEur(cgt.totalCgtAllAt31) + '</td></tr>',
+    '          <tr><td>' + statusLabels.printCgt33 + '</td><td class="num">' + formatEur(cgt.janNovCgtAt33) + '</td><td class="num">' + formatEur(cgt.split.cgtDueAt33) + '</td><td class="num">' + formatEur(cgt.totalCgtAllAt33Fallback) + '</td></tr>',
     '        </tbody>',
     '      </table>',
-    '      <div class="note"><strong>Key Dates &amp; Rates:</strong> Disposals from 1 Jan to 6 Oct 2026 are taxed at 33%; disposals on or after 7 Oct 2026 are taxed at 31% provisionally under Financial Resolution No. 3 until the Finance (No. 2) Bill 2026 is enacted. Payment for 1 Jan – 30 Nov 2026 disposals was due <strong>' + escapeHtml(cgt.janNovPaymentDueDate) + '</strong>. Payment for 1 Dec – 31 Dec 2026 disposals is due <strong>' + escapeHtml(cgt.decemberPaymentDueDate) + '</strong> (a Sunday — aim for Friday <strong>' + escapeHtml(cgt.suggestedPayByDate) + '</strong> as a practical buffer, our suggestion and not a Revenue rule). Prior-year losses remaining to carry forward to 2027: <strong>' + formatEur(cgt.priorLossesCarryForward) + '</strong>.</div>',
+    '      <div class="note"><strong>Key Dates &amp; Rates:</strong> Disposals from 1 Jan to 6 Oct 2026 are taxed at 33%; disposals on or after 7 Oct 2026 are taxed at 31% ' + statusLabels.status + '. Payment for 1 Jan – 30 Nov 2026 disposals was due <strong>' + escapeHtml(cgt.janNovPaymentDueDate) + '</strong>. Payment for 1 Dec – 31 Dec 2026 disposals is due <strong>' + escapeHtml(cgt.decemberPaymentDueDate) + '</strong> (a Sunday — aim for Friday <strong>' + escapeHtml(cgt.suggestedPayByDate) + '</strong> as a practical buffer, our suggestion and not a Revenue rule). Prior-year losses remaining to carry forward to 2027: <strong>' + formatEur(cgt.priorLossesCarryForward) + '</strong>.</div>',
     '    </section>',
     '    <section aria-labelledby="sec-checklist">',
     '      <h2 id="sec-checklist">Section 3: Revenue Form CG1 / Form 11 / myAccount Checklist</h2>',

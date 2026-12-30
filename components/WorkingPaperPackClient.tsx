@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import {
   buildWorkingPaperPack,
   renderWorkingPaperHtml,
+  workingPaperStatusLabels,
   WORKING_PAPER_DISCLAIMER,
   WORKING_PAPER_PROTOTYPE_BADGE,
 } from '@/lib/workingPaperPack';
@@ -76,6 +77,7 @@ export function WorkingPaperPackClient() {
     URL.revokeObjectURL(url);
   };
 
+  const statusLabels = workingPaperStatusLabels(pack.cgt.billEnacted);
   return (
     <div className="space-y-8">
       <div className="print:hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
@@ -290,7 +292,7 @@ export function WorkingPaperPackClient() {
                 <tr className="border-b border-line bg-slate-50 text-left text-xs text-ink-muted">
                   <th className="px-2 py-2">Component</th>
                   <th className="px-2 py-2 text-right">2026</th>
-                  <th className="px-2 py-2 text-right">2027 (Provisional)</th>
+                  <th className="px-2 py-2 text-right">{statusLabels.year2027}</th>
                   <th className="px-2 py-2 text-right">Change</th>
                 </tr>
               </thead>
@@ -347,14 +349,14 @@ export function WorkingPaperPackClient() {
           </h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-line bg-slate-50 p-3">
-              <p className="text-xs uppercase text-ink-muted">Dec 2026 CGT (31% Prov.)</p>
+              <p className="text-xs uppercase text-ink-muted">{statusLabels.decCgt}</p>
               <p className="mt-0.5 text-lg font-bold text-ink">{eur(pack.cgt.split.cgtDueAt31)}</p>
               <p className="text-xs text-ink-muted">
                 Due {pack.cgt.decemberPaymentDueDate} (aim for {pack.cgt.suggestedPayByDate})
               </p>
             </div>
             <div className="rounded-lg border border-line bg-slate-50 p-3">
-              <p className="text-xs uppercase text-ink-muted">33% Fallback Difference</p>
+              <p className="text-xs uppercase text-ink-muted">{statusLabels.difference}</p>
               <p className="mt-0.5 text-lg font-bold text-ink">+{eur(pack.cgt.split.rateDifference)}</p>
               <p className="text-xs text-ink-muted">Dec at 33%: {eur(pack.cgt.split.cgtDueAt33)}</p>
             </div>
@@ -409,13 +411,13 @@ export function WorkingPaperPackClient() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="px-2 py-1.5">CGT at 31% (provisional from 7 Oct 2026)</td>
+                  <td className="px-2 py-1.5">{statusLabels.cgt31}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.janNovCgtAt31)}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.split.cgtDueAt31)}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.totalCgtAllAt31)}</td>
                 </tr>
                 <tr>
-                  <td className="px-2 py-1.5">CGT at 33% (pre-7 Oct 2026 / fallback)</td>
+                  <td className="px-2 py-1.5">{statusLabels.cgt33}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.janNovCgtAt33)}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.split.cgtDueAt33)}</td>
                   <td className="px-2 py-1.5 text-right tabular-nums">{eur(pack.cgt.totalCgtAllAt33Fallback)}</td>

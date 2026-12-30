@@ -1,3 +1,6 @@
+import { CGT_BILL_STATUS } from '@/lib/capitalGainsTax';
+import { createElement } from 'react';
+import { WorkingPaperPackClient } from '@/components/WorkingPaperPackClient';
 import fs from 'fs';
 import path from 'path';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -11,6 +14,7 @@ import {
   escapeHtml,
   isWorkingPaperPackEnabled,
   renderWorkingPaperHtml,
+  workingPaperStatusLabels,
   WORKING_PAPER_DISCLAIMER,
   WORKING_PAPER_PROTOTYPE_BADGE,
 } from '@/lib/workingPaperPack';
@@ -104,7 +108,11 @@ describe('buildWorkingPaperPack engine consistency', () => {
       expect(pack.paye.y2027).toEqual(expected2027);
       expect(pack.paye.budget2027PolicyImpact).toEqual(expectedPolicy);
       expect(pack.paye.netAnnualChange).toBeCloseTo(expected2027.netAnnual - expected2026.netAnnual, 2);
-      expect(pack.paye.provisionalStatusNote).toContain('Finance (No. 2) Bill 2026');
+      expect(pack.paye.provisionalStatusNote).toContain(
+        CGT_BILL_STATUS.enacted
+          ? 'Budget 2027 tax changes and the 31% CGT rate have been enacted.'
+          : 'Finance (No. 2) Bill 2026',
+      );
     }
   });
 
@@ -220,5 +228,50 @@ describe('workingPaperPack guardrails', () => {
         expect(text).not.toMatch(rx);
       }
     }
+  });
+});
+
+describe('working paper labels follow the legislative status (new version)', () => {
+  const make = () =>
+    buildWorkingPaperPack({
+      profile: 'single',
+      grossSalary2026: 75000,
+      grossSalary2027: 75000,
+      janNovNetCgtGain2026: 4500,
+      decNetCgtGain2026: 6200,
+      priorYearCgtLosses: 1000,
+      generatedDate: '2026-12-22',
+    });
+
+  it('prints the label for the current status', () => {
+    const pack = make();
+    expect(pack.cgt.billEnacted).toBe(CGT_BILL_STATUS.enacted);
+    const html = renderWorkingPaperHtml(pack);
+    const client = renderToStaticMarkup(createElement(WorkingPaperPackClient));
+    if (CGT_BILL_STATUS.enacted) {
+      expect(html).toContain('<th class="num">2027</th>');
+      expect(html).toContain('31% under the Finance (No. 2) Act 2026.');
+      for (const out of [html, client]) {
+        expect(out).toContain('33% Comparison Difference');
+        expect(out).not.toMatch(/Provisional\)|provisional from|31% Prov\.|33% Fallback Difference/);
+      }
+    } else {
+      expect(html).toContain('<th class="num">2027 (Provisional)</th>');
+      expect(html).toContain('31% provisionally under Financial Resolution No. 3 until the Finance (No. 2) Bill 2026 is enacted.');
+      for (const out of [html, client]) {
+        expect(out).toContain('33% Fallback Difference');
+        expect(out).not.toContain('33% Comparison Difference');
+      }
+    }
+  });
+
+  it.each([false, true])('prints matching labels when enacted is %s', (enacted) => {
+    const pack = make();
+    const html = renderWorkingPaperHtml({ ...pack, cgt: { ...pack.cgt, billEnacted: enacted } });
+    const labels = workingPaperStatusLabels(enacted);
+    for (const label of [labels.year2027, labels.difference, labels.decCgt, labels.printCgt33, labels.status]) {
+      expect(html).toContain(label);
+    }
+    expect(labels.year2027).toBe(enacted ? '2027' : '2027 (Provisional)');
   });
 });
