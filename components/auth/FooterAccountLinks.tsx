@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
+import { accountsEnabled, publicAccountsEnv } from '@/lib/accounts';
 
-/** Small Sign in / Create account links in the footer (moved out of the main header). */
-export function FooterAccountLinks() {
+function FooterAccountLinksInner() {
   const { status } = useSession();
   if (status === 'authenticated') return null;
   return (
@@ -18,4 +18,13 @@ export function FooterAccountLinks() {
       </Link>
     </p>
   );
+}
+
+/**
+ * Small Sign in / Create account links in the footer. Renders nothing unless NEXT_PUBLIC_ACCOUNTS_ENABLED=true
+ * (lib/accounts), so the site is unchanged while accounts are off.
+ */
+export function FooterAccountLinks({ env }: { env?: Record<string, string | undefined> }) {
+  if (!accountsEnabled(env ?? publicAccountsEnv())) return null;
+  return <FooterAccountLinksInner />;
 }

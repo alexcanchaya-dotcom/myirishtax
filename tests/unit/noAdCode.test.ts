@@ -12,7 +12,7 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-// Updated 23 Oct 2026 (Al: scaffold monetisation behind flags that default OFF). Ad/affiliate markup may live
+// Updated 23 Oct 2026 (the site owner: scaffold monetisation behind flags that default OFF). Ad/affiliate markup may live
 // ONLY in the flag-gated files below; those files have their own tests proving they render nothing when off.
 const FLAGGED = [
   'components/AffiliateRefundCTA.tsx',

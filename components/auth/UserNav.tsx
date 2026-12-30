@@ -4,9 +4,9 @@ import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { User, LogOut, Settings, CreditCard } from "lucide-react";
+import { accountsEnabled, publicAccountsEnv } from "@/lib/accounts";
 
-/** In the header only a signed-in account menu shows; Sign in / Create account live in the footer. */
-export function UserNav({ signedOutLinks = true }: { signedOutLinks?: boolean } = {}) {
+function UserNavInner({ signedOutLinks = true }: { signedOutLinks?: boolean } = {}) {
   const { data: session, status } = useSession();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -134,4 +134,16 @@ export function UserNav({ signedOutLinks = true }: { signedOutLinks?: boolean } 
       )}
     </div>
   );
+}
+
+/**
+ * In the header only a signed-in account menu shows; Sign in / Create account live in the footer.
+ * Renders nothing unless NEXT_PUBLIC_ACCOUNTS_ENABLED=true (lib/accounts).
+ */
+export function UserNav({
+  signedOutLinks = true,
+  env,
+}: { signedOutLinks?: boolean; env?: Record<string, string | undefined> }) {
+  if (!accountsEnabled(env ?? publicAccountsEnv())) return null;
+  return <UserNavInner signedOutLinks={signedOutLinks} />;
 }
