@@ -36,6 +36,6 @@ export const SECOND_INCOME_FAQ: FaqItem[] = [
   },
   {
     q: 'What are the deadlines for Form 12, Form 11 and PAYE refund claims?',
-    a: 'Form 12 and Form 11 for 2025 are due by 31 October 2026 (18 November 2026 if you pay and file Form 11 through ROS, with 2026 preliminary tax due at the same time). For refunds and extra credits, you have four years from the end of a tax year, so 2022 returns must be in by 31 December 2026.',
+    a: 'Form 12 and Form 11 for 2025 are due by 31 October 2026 (18 November 2026 if you pay and file Form 11 through ROS, with 2026 preliminary tax due at the same time). For refunds and extra credits, you have four years from the end of a tax year. The deadline for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.',
   },
 ];
