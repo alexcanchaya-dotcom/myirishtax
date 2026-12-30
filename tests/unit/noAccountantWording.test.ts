@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-// PM rule (7 Oct 2026): "No accountant wording anywhere." Al: nothing suggesting an accountant or ACCA member reviews the numbers.
+// PM rule (7 Oct 2026): "No accountant wording anywhere." the site owner: nothing suggesting an accountant or ACCA member reviews the numbers.
 const ROOTS = ['app', 'components', 'lib', 'public'];
 function walk(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
