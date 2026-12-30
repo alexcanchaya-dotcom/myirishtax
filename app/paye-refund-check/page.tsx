@@ -6,6 +6,9 @@ import { RelatedCalculators } from '@/components/RelatedCalculators';
 import { AffiliateRefundCTA } from '@/components/AffiliateRefundCTA';
 import { pageMeta } from '@/lib/pageMeta';
 import { refundYears } from '@/lib/refundYears';
+import { irishToday } from '@/lib/cgtDeadlinePhase';
+import { Faq } from '@/components/Faq';
+import { PAYE_REFUND_CHECK_FAQ } from '@/lib/payeRefundFaq-new-version';
 
 export const metadata = pageMeta({
   title: 'PAYE refund check: claim tax back for the past 4 years | MyIrishTax',
@@ -13,6 +16,9 @@ export const metadata = pageMeta({
     'PAYE workers can claim back overpaid income tax and USC for the previous 4 years in Revenue myAccount, for free. Which years you can still claim, how to do it, and what people often miss. Estimate only; not financial or tax advice.',
   path: '/paye-refund-check',
 });
+
+// Rebuild at most hourly, so the claim years roll over on 1 January without a deploy (as on the CGT pages).
+export const revalidate = 3600;
 
 const R_PAYE_RETURN = 'https://www.revenue.ie/en/jobs-and-pensions/end-of-year-process/paye-income-tax-return.aspx';
 const R_REVIEW =
@@ -23,7 +29,8 @@ const list = 'mt-3 list-disc space-y-2 pl-5';
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 
 export default function PayeRefundCheckPage() {
-  const { first, last, expiring } = refundYears(new Date().getFullYear());
+  // Current year in Ireland, not the server's time zone.
+  const { first, last, expiring } = refundYears(Number(irishToday().slice(0, 4)));
   return (
     <main className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
       <PageHeader title="PAYE refund check: the past 4 years">
@@ -49,7 +56,7 @@ export default function PayeRefundCheckPage() {
         <section>
           <h2 className={h2}>Things people often miss</h2>
           <ul className={list}>
-            <li><Link href="/rent-tax-credit" className={link}>Rent tax credit</Link> for past years, if you rented privately.</li>
+            <li><Link href="/rent-tax-credit" className={link}>Rent tax credit</Link> for past years, if you rented privately. The deadline for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.</li>
             <li>Emergency tax in a job you started or left. See <Link href="/emergency-tax-ireland" className={link}>emergency tax</Link>.</li>
             <li>A second job or extra income where credits weren&apos;t split. See <Link href="/second-income-form-12" className={link}>second income and Form 12</Link>.</li>
             <li>A year you left Ireland part way through. See <Link href="/tax-back-leaving-ireland" className={link}>tax back when leaving Ireland</Link>.</li>
@@ -60,6 +67,16 @@ export default function PayeRefundCheckPage() {
             <Link href="/" className={link}>take-home pay calculator</Link>.
           </p>
         </section>
+
+        <section>
+          <h2 className={h2}>Current year</h2>
+          <p className="mt-3">
+            For the current year, PAYE workers can add credits in myAccount under &quot;Manage your tax for the
+            current year&quot;. For example, Revenue says the rent tax credit for the current year can be claimed in-year there.
+          </p>
+        </section>
+
+        <Faq items={PAYE_REFUND_CHECK_FAQ} />
 
         <AffiliateRefundCTA page="paye-refund-check" />
 
@@ -75,6 +92,10 @@ export default function PayeRefundCheckPage() {
             </li>
             <li>
               <a href={R_REVIEW} className={link} target="_blank" rel="noopener noreferrer">Revenue: Reviewing your taxes in myAccount</a>
+            </li>
+            <li>
+              <a href="https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/how-to-claim.aspx" className={link} target="_blank" rel="noopener noreferrer">Revenue: How to claim the Rent Tax Credit</a>{' '}
+              (in-year claim under &quot;Manage your tax for the current year&quot;)
             </li>
           </ul>
         </section>
