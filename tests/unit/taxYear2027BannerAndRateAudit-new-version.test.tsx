@@ -19,6 +19,7 @@ import { BUDGET_2027 } from '@/lib/config/taxYear2027';
 import { calculateNetIncome } from '@/lib/taxEngine';
 import { RENT_A_ROOM_YEARS, RENT_A_ROOM_LIMIT } from '@/lib/rentARoom';
 import { MARGINAL_YEAR } from '@/lib/marginalRate';
+import RentTaxCredit from '@/app/rent-tax-credit/RentTaxCreditClient';
 
 const root = path.join(__dirname, '..', '..');
 const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -141,10 +142,31 @@ describe('Calculator-by-calculator 2027 support audit (main sources)', () => {
     expect(read('app/rent-a-room-relief/RentARoomClient.tsx')).toContain('useState(2026)');
   });
 
-  it('GAP: /rent-tax-credit stops at 2026 although Budget 2027 raised the credit for 2027', () => {
+  it('/rent-tax-credit year selector agrees with its configured rates, with or without 2027', () => {
     const c = read('app/rent-tax-credit/RentTaxCreditClient.tsx');
-    expect(c).toContain('const TAX_YEARS = [2022, 2023, 2024, 2025, 2026]');
-    expect(c).not.toMatch(/2027: \{ single/);
+    const table = c.match(/const RENT_CREDIT_RATES[^=]*=\s*\{([\s\S]*?)\n\};/);
+    expect(table).not.toBeNull();
+    const rates = new Map<number, { single: number; jointly: number }>();
+    for (const m of table![1].matchAll(/(\d{4}):\s*\{\s*single:\s*(\d+),\s*jointly:\s*(\d+)\s*\}/g)) {
+      rates.set(Number(m[1]), { single: Number(m[2]), jointly: Number(m[3]) });
+    }
+    // Read the years the page actually offers.
+    const page = renderToStaticMarkup(React.createElement(RentTaxCredit));
+    const offered = [...page.matchAll(/<option[^>]*value="(\d{4})"[^>]*>(\d{4}) tax year<\/option>/g)].map((m) => {
+      expect(m[1]).toBe(m[2]);
+      return Number(m[1]);
+    });
+    expect(offered.length).toBeGreaterThan(0);
+    expect(offered).toEqual([...rates.keys()]);
+    for (const year of [2022, 2023, 2024, 2025, 2026]) expect(offered).toContain(year);
+    expect(rates.get(2026)).toEqual({ single: 1000, jointly: 2000 });
+    // Before 2027 is added to the page this remains a known gap; once it is offered, it must use Budget 2027.
+    if (offered.includes(2027)) {
+      expect(rates.get(2027)).toEqual({
+        single: BUDGET_2027.credits.rentSingle,
+        jointly: BUDGET_2027.credits.rentCouple,
+      });
+    }
     expect(BUDGET_2027.credits.rentSingle).toBe(1150);
     expect(BUDGET_2027.credits.rentCouple).toBe(2300);
   });
