@@ -240,7 +240,8 @@ export default function SecondIncomeForm12Page() {
             </li>
             <li>
               <strong className="text-ink">Refunds and extra credits:</strong> you have four years from the end of a
-              tax year. So 2022 returns must be in by 31 December 2026.
+              tax year. The deadline for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no
+              longer be claimed.
             </li>
           </ul>
         </section>
