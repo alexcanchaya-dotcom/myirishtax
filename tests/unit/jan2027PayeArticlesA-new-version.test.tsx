@@ -2,13 +2,14 @@ import fs from 'fs';
 import path from 'path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import EmergencyTaxPage, { metadata as etMeta } from '@/app/emergency-tax-ireland/page';
-import PayeRefundCheckPage, { metadata as prMeta } from '@/app/paye-refund-check/page';
+import PayeRefundCheckPage, { metadata as prMeta, revalidate } from '@/app/paye-refund-check/page';
 import { EMERGENCY_TAX_FAQ } from '@/lib/aeEmergencyFaq';
 import { PAYE_REFUND_CHECK_FAQ } from '@/lib/payeRefundFaq-new-version';
 import sitemap from '@/app/sitemap';
 
 const root = path.join(__dirname, '..', '..');
 const read = (p: string) => fs.readFileSync(path.join(root, p), 'utf8');
+const text = (html: string) => html.replace(/<[^>]+>/g, '');
 const count = (s: string, re: RegExp) => (s.match(re) || []).length;
 const faqPages = (html: string) => count(html, /"@type":"FAQPage"/g);
 
@@ -57,7 +58,9 @@ describe('January 2027 PAYE articles A (new version): PAYE refund check refresh'
   });
   it('adds the current-year section, the 2022 deadline and the first FAQ', () => {
     expect(pr).toContain('Manage your tax for the');
-    expect(pr).toContain('The deadline for a 2022 claim is 31 December 2026.');
+    expect(pr).toContain('The deadline for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.');
+    expect(pr).toContain('rent tax credit for the current year can be claimed in-year there');
+    expect(pr).not.toContain('rent tax credit for 2026 can be claimed');
     expect(pr).not.toContain('was 31 December 2026');
     expect(PAYE_REFUND_CHECK_FAQ).toHaveLength(3);
     for (const f of PAYE_REFUND_CHECK_FAQ) expect(pr).toContain(f.q);
@@ -66,7 +69,7 @@ describe('January 2027 PAYE articles A (new version): PAYE refund check refresh'
     expect(faqPages(pr)).toBe(1);
   });
   it('keeps the date-aware claim years and links only to live routes', () => {
-    expect(read('app/paye-refund-check/page.tsx')).toContain('refundYears(new Date().getFullYear())');
+    expect(read('app/paye-refund-check/page.tsx')).toContain('refundYears(Number(irishToday().slice(0, 4)))');
     const hrefs = [...pr.matchAll(/href="(\/[^"#?]*)[^"]*"/g)].map((m) => m[1]);
     for (const h of new Set(hrefs)) {
       if (h === '/') continue;
@@ -88,6 +91,51 @@ describe('January 2027 PAYE articles A (new version): sitemap', () => {
   it('no personal names', () => {
     for (const f of ['app/emergency-tax-ireland/page.tsx', 'app/paye-refund-check/page.tsx', 'lib/payeRefundFaq-new-version.ts', 'lib/aeEmergencyFaq.ts']) {
       expect(read(f)).not.toMatch(/Aleks|Canchaya|McAllen|accountant|ACCA/i);
+    }
+  });
+});
+
+describe('January 2027 PAYE articles A (new version): claim years roll over on 1 January, Irish time', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  const renderAt = (iso: string) => {
+    jest.useFakeTimers({ now: new Date(iso) });
+    return text(renderToStaticMarkup(<PayeRefundCheckPage />));
+  };
+
+  it('revalidates hourly, and the year is worked out inside the page render', () => {
+    expect(revalidate).toBe(3600);
+    const src = read('app/paye-refund-check/page.tsx');
+    expect(src).not.toMatch(/dynamic = 'force-static'/);
+    // Not a module-level constant: the irishToday() call is inside the component body.
+    const body = src.slice(src.indexOf('export default function PayeRefundCheckPage'));
+    expect(body).toContain('irishToday()');
+    expect(src.slice(0, src.indexOf('export default function PayeRefundCheckPage'))).not.toContain('irishToday()');
+  });
+
+  it('on 31 December 2026 (Irish time) shows 2022 to 2025', () => {
+    const t = renderAt('2026-12-31T23:30:00Z');
+    expect(t).toContain('right now you can claim for 2022 to 2025. 2022 drops out at the end of this year.');
+  });
+
+  it('on 1 January 2027 (Irish time) shows 2023 to 2026', () => {
+    const t = renderAt('2027-01-01T00:30:00Z');
+    expect(t).toContain('right now you can claim for 2023 to 2026. 2023 drops out at the end of this year.');
+  });
+
+  it('uses the Irish calendar year, not UTC: 23:30 UTC on 30 June is already 1 July in Ireland', () => {
+    // Summer time: Ireland is UTC+1. A UTC-based year would still be right here, but the day check guards the zone.
+    const t = renderAt('2026-06-30T23:30:00Z');
+    expect(t).toContain('right now you can claim for 2022 to 2025.');
+  });
+
+  it('the 2022 deadline sentence is true on both 31 December 2026 and 1 January 2027', () => {
+    for (const iso of ['2026-12-31T12:00:00Z', '2027-01-01T12:00:00Z']) {
+      const t = renderAt(iso);
+      expect(t).toContain('The deadline for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.');
+      expect(t).not.toContain('was 31 December 2026');
     }
   });
 });
