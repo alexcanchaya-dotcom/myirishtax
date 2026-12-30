@@ -128,7 +128,7 @@ export function HowToClaimSection() {
         records in case Revenue asks.
       </p>
 
-      <h3 className={h3}>Claim for this year (2026), step by step</h3>
+      <h3 className={h3}>Claim for the current year, step by step</h3>
       <p className="mt-3">For PAYE workers:</p>
       <ol className={steps}>
         <li>Sign in to myAccount.</li>
@@ -141,7 +141,10 @@ export function HowToClaimSection() {
         What happens next: the part of the credit for the months already passed can come back as a refund through
         your payroll. The rest is added to your tax credits, so less tax comes off your pay for the rest of the year.
       </p>
-      <p className="mt-3">You can also wait and claim 2026 on your 2026 Income Tax Return in 2027.</p>
+      <p className="mt-3">
+        You can also wait and claim the current year on that year&apos;s Income Tax Return after the year ends.
+        Revenue&apos;s guide for 2026 says you can claim 2026 by completing your Income Tax Return for 2026 in 2027.
+      </p>
 
       <h3 className={h3}>Claim for past years, step by step</h3>
       <p className="mt-3">
@@ -166,8 +169,9 @@ export function HowToClaimSection() {
       <h3 className={h3}>If you are self-assessed</h3>
       <p className="mt-3">
         File your yearly Form 11 in ROS (Revenue Online Service): My Services → File Return → Income Tax → pick the
-        year → fill in the &quot;Rent Tax Credit&quot; section. If you are self-assessed and also have PAYE income, you
-        can claim for 2026 in-year through &quot;Manage Your Tax 2026&quot; in myAccount in ROS.
+        year → fill in the &quot;Rent Tax Credit&quot; section. Revenue&apos;s guide for 2026 says that if you are
+        self-assessed and also have PAYE income, you can claim in-year through &quot;Manage Your Tax 2026&quot; in
+        myAccount in ROS.
       </p>
 
       <h3 className={h3}>Couples and people sharing</h3>

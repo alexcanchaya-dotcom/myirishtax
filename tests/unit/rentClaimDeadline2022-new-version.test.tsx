@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   irishCalendarDay,
   canClaim2022On,
-  unclaimedTotalYears
+  unclaimedTotalYears,
+  unclaimedBreakdownYears
 } from '../../lib/rentClaimWindow2022-new-version';
 
 // Same hook stand-in as the 2027 rent tests, so the Irish day can be set directly.
@@ -95,26 +96,32 @@ describe('2022 claim deadline on /rent-tax-credit (new version)', () => {
     expect(canClaim2022On(null)).toBeNull();
     expect(unclaimedTotalYears(true)).toEqual([2022, 2023, 2024, 2025, 2026]);
     expect(unclaimedTotalYears(null)).toEqual([2022, 2023, 2024, 2025, 2026]);
-    expect(unclaimedTotalYears(false)).toEqual([2023, 2024, 2025, 2026]);
+    expect(unclaimedTotalYears(false)).toEqual([2023, 2024, 2025, 2026, 2027]);
+    expect(unclaimedBreakdownYears(true)).toEqual([2022, 2023, 2024, 2025, 2026]);
+    expect(unclaimedBreakdownYears(false)).toEqual([2022, 2023, 2024, 2025, 2026, 2027]);
+    expect(unclaimedBreakdownYears(null)).toEqual([2022, 2023, 2024, 2025, 2026, 2027]);
   });
 
   it('on 31 December 2026 the unclaimed total still includes 2022', () => {
     const t = text(renderWithDay('2026-12-31'));
-    expect(t).toContain('You could claim up to€4,000');
+    expect(t).toContain('You could claim up to (2022–2026, including the current year)€4,000');
+    expect(t).not.toContain('In the total from 1 January 2027');
     expect(t).toContain("If you haven't claimed for 2022–2026");
     expect(t).not.toContain('No longer claimable');
     const joint = text(renderWithDay('2026-12-31', 2026, 'jointly'));
-    expect(joint).toContain('You could claim up to€8,000');
+    expect(joint).toContain('You could claim up to (2022–2026, including the current year)€8,000');
   });
 
-  it('from 1 January 2027 the unclaimed total drops 2022 and 2022 is marked not claimable', () => {
+  it('from 1 January 2027 the unclaimed total drops 2022, adds the current year 2027, and 2022 is marked not claimable', () => {
     const t = text(renderWithDay('2027-01-01'));
-    expect(t).toContain('You could claim up to (2023–2026)€3,500');
-    expect(t).not.toContain('You could claim up to€4,000');
+    expect(t).toContain('You could claim up to (2023–2027, including the current year)€4,650');
+    expect(t).toContain('the current year, 2027');
+    expect(t).toContain('2027€1,150');
+    expect(t).not.toContain('(2022–2026, including the current year)');
     expect(t).toContain('No longer claimable');
     expect(t).toContain('2022€500');
     const joint = text(renderWithDay('2027-01-01', 2026, 'jointly'));
-    expect(joint).toContain('You could claim up to (2023–2026)€7,000');
+    expect(joint).toContain('You could claim up to (2023–2027, including the current year)€9,300');
   });
 
   it('a 2022 calculation stays available after the deadline but is not described as claimable', () => {
@@ -143,8 +150,16 @@ describe('2022 claim deadline on /rent-tax-credit (new version)', () => {
     const after = plain(renderToStaticMarkup(<RentTaxCreditPage />));
     jest.useRealTimers();
     expect(after).toBe(before);
-    expect(before).toContain('During 2026, you could claim up to (2022–2026)');
-    expect(before).toContain('From 1 January 2027, you could claim up to (2023–2026)');
+    expect(before).toContain('During 2026, you could claim up to (2022–2026, including the current year) €4,000');
+    expect(before).toContain('From 1 January 2027, you could claim up to (2023–2027, including the current year) €4,650');
+    expect(before).toContain('In the total from 1 January 2027');
+    expect(before).toContain('Claim for the current year, step by step');
+    expect(before).not.toContain('Claim for this year (2026)');
+    expect(before).not.toContain('claim for 2026 in-year');
+    expect(before).toContain(
+      'Revenue\'s guide for 2026 says that if you are self-assessed and also have PAYE income'
+    );
+    expect(before).toContain('You can also wait and claim the current year on that year\'s Income Tax Return after the year ends.');
     expect(before).not.toContain('Right now you can claim 2022');
     expect(before).not.toContain('past years (2022 to 2025)');
     expect(before).toContain(

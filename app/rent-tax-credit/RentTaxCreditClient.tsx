@@ -20,6 +20,7 @@ import {
   irishCalendarDay,
   canClaim2022On,
   unclaimedTotalYears,
+  unclaimedBreakdownYears,
 } from '@/lib/rentClaimWindow2022-new-version';
 
 // ─── Rent Tax Credit rates ────────────────────────────────────────────────
@@ -87,7 +88,8 @@ export default function RentTaxCreditPage() {
   // of the 2022 deadline.
   const irishDay = useSyncExternalStore(subscribeToNothing, clientIrishDay, serverIrishDay);
   const claim2022Open = canClaim2022On(irishDay);
-  const totalYears = unclaimedTotalYears(claim2022Open);
+  const totalYears = useMemo(() => unclaimedTotalYears(claim2022Open), [claim2022Open]);
+  const breakdownYears = unclaimedBreakdownYears(claim2022Open);
   const selected2022Closed = taxYear === 2022 && claim2022Open === false;
 
   const result = useMemo(
@@ -216,26 +218,29 @@ export default function RentTaxCreditPage() {
             <p className="text-sm text-gray-600 mb-4">
               {claim2022Open === true && (
                 <>
-                  If you haven&apos;t claimed for 2022–2026, here&apos;s what you could still recover. The deadline
-                  for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
+                  If you haven&apos;t claimed for 2022–2026, here&apos;s what you could still recover. The total
+                  covers the past years 2022 to 2025 and the current year, 2026. The deadline for a 2022 claim is
+                  31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
                 </>
               )}
               {claim2022Open === false && (
                 <>
-                  If you haven&apos;t claimed for 2023–2026, here&apos;s what you could still recover. The deadline
-                  for a 2022 claim was 31 December 2026, so 2022 can no longer be claimed. The 2022 amount is shown
-                  for reference only and is not included in the total.
+                  If you haven&apos;t claimed for 2023–2027, here&apos;s what you could still recover. The total
+                  covers the past years 2023 to 2026 and the current year, 2027. The deadline for a 2022 claim was
+                  31 December 2026, so 2022 can no longer be claimed. The 2022 amount is shown for reference only and
+                  is not included in the total.
                 </>
               )}
               {claim2022Open === null && (
                 <>
                   During 2026, if you haven&apos;t claimed for 2022–2026, the total below shows what you could still
-                  recover. From 1 January 2027, 2022 can no longer be claimed, and the total covers 2023–2026.
+                  recover. From 1 January 2027, 2022 can no longer be claimed, and the total covers 2023–2027. Each
+                  total covers the past years still within the four-year limit and the current year.
                 </>
               )}
             </p>
             <div className="grid grid-cols-3 gap-2 mb-4 sm:grid-cols-5">
-              {TAX_YEARS.map((year) => {
+              {breakdownYears.map((year) => {
                 const { creditClaimed } = calcRentCredit(annualRent, year, filingStatus);
                 return (
                   <div
@@ -251,6 +256,9 @@ export default function RentTaxCreditPage() {
                     {year === 2022 && claim2022Open === false && (
                       <div className="text-[10px] leading-tight text-gray-500 mt-1">No longer claimable</div>
                     )}
+                    {year === 2027 && claim2022Open === null && (
+                      <div className="text-[10px] leading-tight text-gray-500 mt-1">In the total from 1 January 2027</div>
+                    )}
                   </div>
                 );
               })}
@@ -258,18 +266,18 @@ export default function RentTaxCreditPage() {
             {claim2022Open === null ? (
               <div className="rounded-lg bg-orange-700 text-white px-4 py-3 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold">During 2026, you could claim up to (2022–2026)</span>
+                  <span className="font-semibold">During 2026, you could claim up to (2022–2026, including the current year)</span>
                   <span className="text-2xl font-bold">{fmt(totalThrough2026)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold">From 1 January 2027, you could claim up to (2023–2026)</span>
+                  <span className="font-semibold">From 1 January 2027, you could claim up to (2023–2027, including the current year)</span>
                   <span className="text-2xl font-bold">{fmt(totalFrom2023)}</span>
                 </div>
               </div>
             ) : (
               <div className="rounded-lg bg-orange-700 text-white px-4 py-3 flex items-center justify-between">
                 <span className="font-semibold">
-                  You could claim up to{claim2022Open ? '' : ' (2023–2026)'}
+                  You could claim up to ({claim2022Open ? '2022–2026' : '2023–2027'}, including the current year)
                 </span>
                 <span className="text-2xl font-bold">{fmt(allYearsTotal)}</span>
               </div>

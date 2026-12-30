@@ -27,7 +27,16 @@ export function canClaim2022On(irishDay: string | null): boolean | null {
   return irishDay <= LAST_DAY_FOR_2022_CLAIM;
 }
 
-/** Years in the "Unclaimed credits across all years" total. 2022 drops out from 1 January 2027. */
+/**
+ * Years in the "Unclaimed credits across all years" total: the four past years still within the
+ * four-year window, plus the current year. 2022–2026 through 31 December 2026; 2023–2027 from
+ * 1 January 2027. Before the day is known, callers show both totals.
+ */
 export function unclaimedTotalYears(claim2022Open: boolean | null): number[] {
-  return claim2022Open === false ? [2023, 2024, 2025, 2026] : [2022, 2023, 2024, 2025, 2026];
+  return claim2022Open === false ? [2023, 2024, 2025, 2026, 2027] : [2022, 2023, 2024, 2025, 2026];
+}
+
+/** Years shown in the breakdown: the total's years, plus 2022 for reference once it can no longer be claimed. */
+export function unclaimedBreakdownYears(claim2022Open: boolean | null): number[] {
+  return claim2022Open === true ? [2022, 2023, 2024, 2025, 2026] : [2022, 2023, 2024, 2025, 2026, 2027];
 }
