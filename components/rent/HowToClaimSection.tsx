@@ -45,8 +45,9 @@ export function HowToClaimSection() {
     <section id="how-to-claim" className="card mt-10 text-base leading-relaxed text-ink">
       <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink">How to claim the rent tax credit</h2>
       <p className="mt-3">
-        You claim it online in Revenue myAccount. For rent paid in 2026, use &quot;Manage your tax for the current
-        year&quot;. For 2022 to 2025, file an Income Tax Return for each year under &quot;Review your tax for the
+        You claim it online in Revenue myAccount. For rent paid in the current year, use &quot;Manage your tax for the
+        current year&quot;. During 2026, the past years you can still review are 2022 to 2025. During 2027, they are
+        2023 to 2026. For those past years, file an Income Tax Return for each year under &quot;Review your tax for the
         previous 4 years&quot;. The credit is 20% of your rent, up to the yearly limits below.
       </p>
 
@@ -142,7 +143,10 @@ export function HowToClaimSection() {
       </p>
       <p className="mt-3">You can also wait and claim 2026 on your 2026 Income Tax Return in 2027.</p>
 
-      <h3 className={h3}>Claim for past years (2022 to 2025), step by step</h3>
+      <h3 className={h3}>Claim for past years, step by step</h3>
+      <p className="mt-3">
+        During 2026, the past years you can still review are 2022 to 2025. During 2027, they are 2023 to 2026.
+      </p>
       <p className="mt-3">For PAYE workers:</p>
       <ol className={steps}>
         <li>Sign in to myAccount.</li>
@@ -155,8 +159,8 @@ export function HowToClaimSection() {
       </ol>
       <p className="mt-3">File one return for each year.</p>
       <p className="mt-3">
-        <strong>Deadline:</strong> you have four years from the end of a tax year to file the return. So the last day
-        for a 2022 claim is 31 December 2026.
+        <strong>Deadline:</strong> you have four years from the end of a tax year to file the return. The deadline
+        for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
       </p>
 
       <h3 className={h3}>If you are self-assessed</h3>
@@ -186,8 +190,9 @@ export function HowToClaimSection() {
         <div>
           <p className="font-semibold">Can I claim the rent tax credit for previous years?</p>
           <p>
-            Yes. Right now you can claim 2022, 2023, 2024 and 2025 through &quot;Review your tax for the previous 4
-            years&quot; in myAccount. The 2022 window closes on 31 December 2026.
+            Yes. During 2026, the past years you can still review are 2022 to 2025. During 2027, they are 2023 to
+            2026. Use &quot;Review your tax for the previous 4 years&quot; in myAccount. The deadline for a 2022 claim
+            is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
           </p>
         </div>
         <div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useSyncExternalStore } from 'react';
 import { CalculatorInput } from '@/components/CalculatorInput';
 import { SelectField } from '@/components/SelectField';
 import { Home, Info, CheckCircle, Calendar, ArrowRight } from 'lucide-react';
@@ -16,6 +16,11 @@ import {
   RENT_CREDIT_2027_APP as RENT_CREDIT_APP,
   RENT_CREDIT_2027_SOURCE,
 } from '@/lib/rentCredit2027-new-version';
+import {
+  irishCalendarDay,
+  canClaim2022On,
+  unclaimedTotalYears,
+} from '@/lib/rentClaimWindow2022-new-version';
 
 // ─── Rent Tax Credit rates ────────────────────────────────────────────────
 type FilingStatus = 'single' | 'jointly';
@@ -34,9 +39,14 @@ const RENT_CREDIT_RATES: Record<number, RentCreditConfig> = {
   2027: { single: 1150, jointly: 2300 },
 };
 
-// Years included in the existing unclaimed-credits total.
+// Years shown in the "Unclaimed credits across all years" breakdown.
 const TAX_YEARS = [2022, 2023, 2024, 2025, 2026];
 const SELECTABLE_TAX_YEARS = [...TAX_YEARS, 2027];
+
+// The Irish day does not change while the page is open in a way we track; read it once on the client.
+const subscribeToNothing = () => () => {};
+const clientIrishDay = (): string | null => irishCalendarDay();
+const serverIrishDay = (): string | null => null;
 
 // ─── Calculator logic ─────────────────────────────────────────────────────
 export function calcRentCredit(
@@ -59,8 +69,9 @@ export function calcRentCredit(
 function calcAllYearsTotal(
   annualRent: number,
   filingStatus: FilingStatus,
+  years: number[],
 ): number {
-  return TAX_YEARS.reduce((sum, year) => {
+  return years.reduce((sum, year) => {
     const { creditClaimed } = calcRentCredit(annualRent, year, filingStatus);
     return sum + creditClaimed;
   }, 0);
@@ -71,6 +82,13 @@ export default function RentTaxCreditPage() {
   const [annualRent, setAnnualRent] = useState<number>(18000);
   const [taxYear, setTaxYear] = useState<number>(2026);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
+  // Irish day, read in the browser only. null on the server and on first paint, so statically
+  // rendered HTML never freezes the build date; until it is known the copy is true on both sides
+  // of the 2022 deadline.
+  const irishDay = useSyncExternalStore(subscribeToNothing, clientIrishDay, serverIrishDay);
+  const claim2022Open = canClaim2022On(irishDay);
+  const totalYears = unclaimedTotalYears(claim2022Open);
+  const selected2022Closed = taxYear === 2022 && claim2022Open === false;
 
   const result = useMemo(
     () => calcRentCredit(annualRent, taxYear, filingStatus),
@@ -78,7 +96,15 @@ export default function RentTaxCreditPage() {
   );
 
   const allYearsTotal = useMemo(
-    () => calcAllYearsTotal(annualRent, filingStatus),
+    () => calcAllYearsTotal(annualRent, filingStatus, totalYears),
+    [annualRent, filingStatus, totalYears],
+  );
+  const totalThrough2026 = useMemo(
+    () => calcAllYearsTotal(annualRent, filingStatus, TAX_YEARS),
+    [annualRent, filingStatus],
+  );
+  const totalFrom2023 = useMemo(
+    () => calcAllYearsTotal(annualRent, filingStatus, unclaimedTotalYears(false)),
     [annualRent, filingStatus],
   );
 
@@ -88,7 +114,7 @@ export default function RentTaxCreditPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       <PageHeader title="Rent tax credit: how much, and how to claim">
-        <p>See how much rent credit you can claim for 2022–2027. Free to use — no account needed.</p>
+        <p>See how much the rent tax credit is for 2022–2027. Free to use — no account needed.</p>
         <TrustStrip
           sources={[{ label: 'Revenue', href: 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-credit/index.aspx' }]}
         />
@@ -175,7 +201,7 @@ export default function RentTaxCreditPage() {
                 <span className="font-semibold text-gray-900">{fmt(result.maxCredit)}</span>
               </div>
               <div className="flex justify-between py-1 font-bold text-base text-gray-900">
-                <span>Credit you can claim ({taxYear})</span>
+                <span>{selected2022Closed ? 'Credit for 2022 (no longer claimable)' : `Credit you can claim (${taxYear})`}</span>
                 <span className="text-green-700">{fmt(result.creditClaimed)}</span>
               </div>
             </div>
@@ -188,7 +214,25 @@ export default function RentTaxCreditPage() {
               Unclaimed credits across all years
             </h2>
             <p className="text-sm text-gray-600 mb-4">
-              If you haven&apos;t claimed for 2022–2026, here&apos;s what you could still recover.
+              {claim2022Open === true && (
+                <>
+                  If you haven&apos;t claimed for 2022–2026, here&apos;s what you could still recover. The deadline
+                  for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
+                </>
+              )}
+              {claim2022Open === false && (
+                <>
+                  If you haven&apos;t claimed for 2023–2026, here&apos;s what you could still recover. The deadline
+                  for a 2022 claim was 31 December 2026, so 2022 can no longer be claimed. The 2022 amount is shown
+                  for reference only and is not included in the total.
+                </>
+              )}
+              {claim2022Open === null && (
+                <>
+                  During 2026, if you haven&apos;t claimed for 2022–2026, the total below shows what you could still
+                  recover. From 1 January 2027, 2022 can no longer be claimed, and the total covers 2023–2026.
+                </>
+              )}
             </p>
             <div className="grid grid-cols-3 gap-2 mb-4 sm:grid-cols-5">
               {TAX_YEARS.map((year) => {
@@ -204,14 +248,32 @@ export default function RentTaxCreditPage() {
                   >
                     <div className="text-xs font-semibold text-gray-700 mb-1">{year}</div>
                     <div className="text-sm font-bold text-orange-700">{fmt(creditClaimed)}</div>
+                    {year === 2022 && claim2022Open === false && (
+                      <div className="text-[10px] leading-tight text-gray-500 mt-1">No longer claimable</div>
+                    )}
                   </div>
                 );
               })}
             </div>
-            <div className="rounded-lg bg-orange-700 text-white px-4 py-3 flex items-center justify-between">
-              <span className="font-semibold">You could claim up to</span>
-              <span className="text-2xl font-bold">{fmt(allYearsTotal)}</span>
-            </div>
+            {claim2022Open === null ? (
+              <div className="rounded-lg bg-orange-700 text-white px-4 py-3 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">During 2026, you could claim up to (2022–2026)</span>
+                  <span className="text-2xl font-bold">{fmt(totalThrough2026)}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">From 1 January 2027, you could claim up to (2023–2026)</span>
+                  <span className="text-2xl font-bold">{fmt(totalFrom2023)}</span>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-lg bg-orange-700 text-white px-4 py-3 flex items-center justify-between">
+                <span className="font-semibold">
+                  You could claim up to{claim2022Open ? '' : ' (2023–2026)'}
+                </span>
+                <span className="text-2xl font-bold">{fmt(allYearsTotal)}</span>
+              </div>
+            )}
             <p className="text-xs text-gray-500 mt-2">
               Amounts are for the rent you entered. You have 4 years from the end of each tax year to make a claim.
             </p>
@@ -229,7 +291,7 @@ export default function RentTaxCreditPage() {
               {fmt(result.creditClaimed)}
             </div>
             <p className="text-sm text-gray-600">
-              Tax credit claimable for {taxYear}
+              {selected2022Closed ? 'Credit for 2022, which can no longer be claimed' : `Tax credit claimable for ${taxYear}`}
             </p>
             <div className="mt-4 pt-4 border-t border-orange-200 text-sm text-gray-700 space-y-1">
               <div className="flex justify-between">
@@ -356,7 +418,8 @@ export default function RentTaxCreditPage() {
                   </div>
                 ))}
                 <p className="text-xs text-gray-500 pt-1">
-                  You have 4 years from the end of the relevant tax year to claim.
+                  You have 4 years from the end of the relevant tax year to claim. The deadline for a 2022 claim is
+                  31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
                 </p>
               </div>
             </div>

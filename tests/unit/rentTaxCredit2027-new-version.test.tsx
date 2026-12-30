@@ -20,6 +20,8 @@ jest.mock('react', () => {
     },
     useMemo: (fn: () => unknown, deps: unknown[]) =>
       mockHooks.active ? fn() : actual.useMemo(fn, deps),
+    // Irish day comes from mockHooks.state[3] when set; otherwise unknown (null), so results do not depend on the real date.
+    useSyncExternalStore: (_sub: unknown, _client: () => unknown, server: () => unknown) => (mockHooks.active ? (mockHooks.state.length > 3 ? mockHooks.state[3] : null) : server()),
     useId: () => (mockHooks.active ? 'mock-id' : actual.useId()),
     useEffect: (fn: () => void, deps?: unknown[]) => {
       if (!mockHooks.active) actual.useEffect(fn, deps);
@@ -211,13 +213,17 @@ describe('rent tax credit 2027 (new version)', () => {
     }
   });
 
-  it('keeps the 2022–2026 unclaimed-credits total unchanged', () => {
+  it('before the Irish day is known, shows both unclaimed-credits totals (2022–2026 and 2023–2026)', () => {
     set('Tax Year', '2027');
     let tree = renderInteractive();
-    expect(allText(tree)).toContain('You could claim up to€4,000');
+    const text = allText(tree);
+    expect(text).toContain('During 2026, you could claim up to (2022–2026)€4,000');
+    expect(text).toContain('From 1 January 2027, you could claim up to (2023–2026)€3,500');
     set('Filing Status', 'jointly');
     tree = renderInteractive();
-    expect(allText(tree)).toContain('You could claim up to€8,000');
+    const joint = allText(tree);
+    expect(joint).toContain('During 2026, you could claim up to (2022–2026)€8,000');
+    expect(joint).toContain('From 1 January 2027, you could claim up to (2023–2026)€7,000');
   });
 
   it('keeps visible copy, metadata, FAQ and JSON-LD consistent with 2027', () => {
@@ -232,7 +238,7 @@ describe('rent tax credit 2027 (new version)', () => {
 
     const visible = plain(html.replace(/<script[\s\S]*?<\/script>/g, ''));
     expect(visible).toContain(
-      'See how much rent credit you can claim for 2022–2027.'
+      'See how much the rent tax credit is for 2022–2027.'
     );
     expect(visible).toContain('Budget 2027 update');
     expect(visible).toContain('31 December 2031');

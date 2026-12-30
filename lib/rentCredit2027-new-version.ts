@@ -15,7 +15,11 @@ export const RENT_CREDIT_2027_FAQ: FaqItem[] = [
     q: 'What changes for the rent tax credit in 2027?',
     a: 'From 1 January 2027, the maximum credit increases to €1,150 for a single person and €2,300 for a jointly assessed couple, for both 2027 and 2028. The credit is still 20% of your rent, up to that limit. A single person reaches the maximum at €5,750 of rent in the year, and a jointly assessed couple at €11,500. The existing eligibility conditions continue to apply, and the credit runs until the end of 2028.'
   },
-  ...RENT_CREDIT_FAQ.slice(1)
+  {
+    q: 'What is the deadline to claim the rent tax credit for 2022?',
+    a: 'You have 4 years from the end of the tax year to claim, so the 2022 claim deadline is 31 December 2026 and the 2023 deadline is 31 December 2027. From 1 January 2027, 2022 can no longer be claimed.'
+  },
+  ...RENT_CREDIT_FAQ.slice(2)
 ];
 
 export const RENT_CREDIT_2027_APP = {
