@@ -6,6 +6,9 @@ const list = 'mt-3 list-disc space-y-1 pl-5';
 const steps = 'mt-3 list-decimal space-y-1 pl-5';
 const link = 'text-ink underline decoration-line underline-offset-2 hover:text-brand-700';
 
+const DEPARTMENT_OF_FINANCE_2027_SOURCE =
+  'https://www.gov.ie/en/department-of-finance/press-releases/rent-tax-credit-to-rise-to-2300-for-couples-from-new-year-t%C3%A1naiste/';
+
 const SOURCES = [
   {
     label:
@@ -45,10 +48,10 @@ export function HowToClaimSection() {
     <section id="how-to-claim" className="card mt-10 text-base leading-relaxed text-ink">
       <h2 className="font-serif text-2xl font-semibold tracking-tight text-ink">How to claim the rent tax credit</h2>
       <p className="mt-3">
-        You claim it online in Revenue myAccount. For rent paid in 2026, use &quot;Manage your tax for the current
-        year&quot;. For 2022 to 2025, file an Income Tax Return for each year under &quot;Review your tax for the
-        previous 4 years&quot;. The credit is 20% of your rent, up to €1,000 a year, or €2,000 for a jointly assessed
-        couple.
+        You claim it online in Revenue myAccount. For rent paid in the current year, use &quot;Manage your tax for the
+        current year&quot;. During 2026, the past years you can still review are 2022 to 2025. During 2027, they are
+        2023 to 2026. For those past years, file an Income Tax Return for each year under &quot;Review your tax for the
+        previous 4 years&quot;. The credit is 20% of your rent, up to the yearly limits below.
       </p>
 
       <h3 className={h3}>How much is it?</h3>
@@ -72,10 +75,15 @@ export function HowToClaimSection() {
               <td className="py-2 pr-4">up to €1,000</td>
               <td className="py-2">up to €2,000</td>
             </tr>
-            <tr>
+            <tr className="border-b border-line">
               <td className="py-2 pr-4">2026</td>
               <td className="py-2 pr-4">up to €1,000</td>
               <td className="py-2">up to €2,000</td>
+            </tr>
+            <tr>
+              <td className="py-2 pr-4">2027</td>
+              <td className="py-2 pr-4">up to €1,150</td>
+              <td className="py-2">up to €2,300</td>
             </tr>
           </tbody>
         </table>
@@ -86,7 +94,7 @@ export function HowToClaimSection() {
         <li>If you pay less income tax than the credit, you get only as much as the tax you paid.</li>
         <li>Rent does not include a deposit, repairs, or extras like bills, board or laundry.</li>
       </ul>
-      <p className="mt-3">The credit runs for the tax years 2022 to 2028.</p>
+      <p className="mt-3">The credit runs for the tax years 2022 to 2028. The 2027 limits also apply to 2028, and the existing eligibility conditions continue to apply.</p>
 
       <h3 className={h3}>Can I claim? A quick check</h3>
       <p className="mt-3">You may be able to claim if you pay rent for:</p>
@@ -123,7 +131,7 @@ export function HowToClaimSection() {
         records in case Revenue asks.
       </p>
 
-      <h3 className={h3}>Claim for this year (2026), step by step</h3>
+      <h3 className={h3}>Claim for the current year, step by step</h3>
       <p className="mt-3">For PAYE workers:</p>
       <ol className={steps}>
         <li>Sign in to myAccount.</li>
@@ -136,9 +144,15 @@ export function HowToClaimSection() {
         What happens next: the part of the credit for the months already passed can come back as a refund through
         your payroll. The rest is added to your tax credits, so less tax comes off your pay for the rest of the year.
       </p>
-      <p className="mt-3">You can also wait and claim 2026 on your 2026 Income Tax Return in 2027.</p>
+      <p className="mt-3">
+        You can also wait and claim the current year on that year&apos;s Income Tax Return after the year ends.
+        Revenue&apos;s guide for 2026 says you can claim 2026 by completing your Income Tax Return for 2026 in 2027.
+      </p>
 
-      <h3 className={h3}>Claim for past years (2022 to 2025), step by step</h3>
+      <h3 className={h3}>Claim for past years, step by step</h3>
+      <p className="mt-3">
+        During 2026, the past years you can still review are 2022 to 2025. During 2027, they are 2023 to 2026.
+      </p>
       <p className="mt-3">For PAYE workers:</p>
       <ol className={steps}>
         <li>Sign in to myAccount.</li>
@@ -151,26 +165,27 @@ export function HowToClaimSection() {
       </ol>
       <p className="mt-3">File one return for each year.</p>
       <p className="mt-3">
-        <strong>Deadline:</strong> you have four years from the end of a tax year to file the return. So the last day
-        for a 2022 claim is 31 December 2026.
+        <strong>Deadline:</strong> you have four years from the end of a tax year to file the return. The deadline
+        for a 2022 claim is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
       </p>
 
       <h3 className={h3}>If you are self-assessed</h3>
       <p className="mt-3">
         File your yearly Form 11 in ROS (Revenue Online Service): My Services → File Return → Income Tax → pick the
-        year → fill in the &quot;Rent Tax Credit&quot; section. If you are self-assessed and also have PAYE income, you
-        can claim for 2026 in-year through &quot;Manage Your Tax 2026&quot; in myAccount in ROS.
+        year → fill in the &quot;Rent Tax Credit&quot; section. Revenue&apos;s guide for 2026 says that if you are
+        self-assessed and also have PAYE income, you can claim in-year through &quot;Manage Your Tax 2026&quot; in
+        myAccount in ROS.
       </p>
 
       <h3 className={h3}>Couples and people sharing</h3>
       <ul className={list}>
         <li>
-          <strong>Married or civil partners, jointly assessed:</strong> up to €2,000 a year between you. Rent paid by
+          <strong>Married or civil partners, jointly assessed:</strong> up to €2,000 a year between you for 2024 to 2026, or €2,300 for 2027. Rent paid by
           either of you counts.
         </li>
         <li>
           <strong>Everyone else, including unmarried couples:</strong> each person claims for the rent they pay, up to
-          €1,000 each, as long as each has income tax to set it against.
+          €1,000 each for 2024 to 2026, or €1,150 for 2027, as long as each has income tax to set it against.
         </li>
         <li>
           <strong>House shares:</strong> each tenant, or each couple, claims for the rent they pay.
@@ -182,8 +197,9 @@ export function HowToClaimSection() {
         <div>
           <p className="font-semibold">Can I claim the rent tax credit for previous years?</p>
           <p>
-            Yes. Right now you can claim 2022, 2023, 2024 and 2025 through &quot;Review your tax for the previous 4
-            years&quot; in myAccount. The 2022 window closes on 31 December 2026.
+            Yes. During 2026, the past years you can still review are 2022 to 2025. During 2027, they are 2023 to
+            2026. Use &quot;Review your tax for the previous 4 years&quot; in myAccount. The deadline for a 2022 claim
+            is 31 December 2026; from 1 January 2027, 2022 can no longer be claimed.
           </p>
         </div>
         <div>
@@ -194,10 +210,11 @@ export function HowToClaimSection() {
           </p>
         </div>
         <div>
-          <p className="font-semibold">Will I get the full €1,000?</p>
+          <p className="font-semibold">Will I get the maximum rent tax credit?</p>
           <p>
-            Only if your rent is at least €5,000 in the year and you pay at least €1,000 in income tax. Our calculator
-            above gives an estimate.
+            For 2024 to 2026, only if your rent is at least €5,000 in the year and you pay at least €1,000 in income
+            tax. For 2027, a single person gets the full €1,150 only with at least €5,750 of rent in the year and at
+            least €1,150 of income tax. Our calculator above gives an estimate.
           </p>
         </div>
       </div>
@@ -229,7 +246,7 @@ export function HowToClaimSection() {
 
       <TaxDisclaimer className="mt-8" />
 
-      <h3 className={h3}>Sources (checked Sun 4 Oct 2026)</h3>
+      <h3 className={h3}>Sources</h3>
       <ul className={`${list} text-sm`}>
         {SOURCES.map((s) => (
           <li key={s.href}>
@@ -240,6 +257,19 @@ export function HowToClaimSection() {
           </li>
         ))}
       </ul>
+      <p className="mt-2 text-sm text-ink-muted">Sources above checked Sun 4 Oct 2026.</p>
+      <ul className={`${list} text-sm`}>
+        <li>
+          <a href={DEPARTMENT_OF_FINANCE_2027_SOURCE} className={link} rel="noopener noreferrer" target="_blank">
+            Department of Finance – Rent Tax Credit to rise to €2,300 for couples from New Year (28 December 2026;
+            €1,150 and €2,300 for 2027 and 2028)
+          </a>{' '}
+          <span className="text-ink-muted">
+            ({new URL(DEPARTMENT_OF_FINANCE_2027_SOURCE).hostname.replace(/^www\./, '')})
+          </span>
+        </li>
+      </ul>
+      <p className="mt-2 text-sm text-ink-muted">Department of Finance release checked Wed 30 Dec 2026.</p>
     </section>
   );
 }
