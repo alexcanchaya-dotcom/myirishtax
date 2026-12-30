@@ -12,7 +12,7 @@ export const metadata = pageMeta({
 export default function CookiesPage() {
   return (
     <LegalArticle badge="Cookies" title="Cookie Policy">
-      <p>Last updated: September 2026</p>
+      <p>Last updated: December 2026</p>
       <p>
         We use cookies that are needed to run the site, such as keeping you signed in if you create
         an account. We do not run advertising or analytics cookies unless that is clearly turned on
@@ -27,6 +27,13 @@ export default function CookiesPage() {
         <li>
           <strong>Optional analytics or ads:</strong> not active on this app unless separately
           enabled.
+        </li>
+        <li>
+          <strong>Google Analytics 4 (optional):</strong> not active unless MyIrishTax switches it on. If it is
+          switched on, it sets analytics cookies (names starting with _ga) only after you accept optional cookies
+          in the cookie banner. Until you accept, and if you reject, no Google Analytics script is loaded and no
+          analytics cookies are set. You can change or withdraw your choice at any time with Cookie settings in
+          the footer.
         </li>
       </ul>
 

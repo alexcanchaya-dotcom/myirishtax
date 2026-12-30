@@ -5,6 +5,8 @@ import { SessionProvider } from '@/components/auth/SessionProvider';
 import { NavBar } from '@/components/NavBar';
 import Link from 'next/link';
 import { BUDGET_2027 } from '@/lib/config/taxYear2027';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { Ga4CookieSettingsLink } from '@/components/Ga4CookieSettingsLink';
 import { Analytics } from '@vercel/analytics/next';
 import { ConsentBanner } from '@/components/ConsentBanner';
 
@@ -108,6 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     <li><Link href="/about" className="hover:text-brand-700">About</Link></li>
                     <li><Link href="/privacy" className="hover:text-brand-700">Privacy</Link></li>
                     <li><Link href="/terms" className="hover:text-brand-700">Terms</Link></li>
+                    <Ga4CookieSettingsLink />
                     <li><Link href="/cookies" className="hover:text-brand-700">Cookies</Link></li>
                     <li><Link href="/disclaimer" className="hover:text-brand-700">Disclaimer</Link></li>
                   </ul>
@@ -135,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </footer>
         </SessionProvider>
+        <GoogleAnalytics />
         <Analytics />
         <ConsentBanner />
       </body>
