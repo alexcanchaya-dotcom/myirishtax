@@ -237,6 +237,11 @@ export default function SmallBenefitExemptionPage() {
                 Auto-enrolment pension calculator
               </Link>
             </li>
+            <li>
+              <Link href="/tax-credits-reliefs-ireland" className={link}>
+                Tax credits and reliefs to check for 2026 and 2027
+              </Link>
+            </li>
           </ul>
         </section>
 

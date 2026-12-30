@@ -10,7 +10,9 @@ describe('budget-2027 + second-income-form-12 SEO patch', () => {
   const lib = read('lib/budgetSecondIncomeFaq.ts');
 
   it('budget-2027 renders FAQ (FAQPage JSON-LD) and WebApplication JSON-LD', () => {
+    // January 2027 PAYE articles (new version) merge extra questions into the same single FAQ list.
     expect(b27).toContain('<Faq items={BUDGET_2027_FAQ} />');
+    expect(b27).toContain('BUDGET_2027_FAQ_WITH_JANUARY_2027_PAYE as BUDGET_2027_FAQ');
     expect(b27).toContain('<WebAppJsonLd');
     expect(b27).toContain('path="/budget-2027"');
   });

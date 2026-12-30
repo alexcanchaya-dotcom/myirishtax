@@ -24,6 +24,7 @@ export const SITEMAP_LASTMOD: Record<string, string> = {
   '/effective-tax-rate-ireland': '2026-12-22',
   '/emergency-tax-ireland': '2026-10-15',
   '/paye-refund-check': '2026-10-23',
+  '/tax-credits-reliefs-ireland': '2026-12-29',
   '/tax-back-leaving-ireland': '2026-10-23',
   '/capital-gains-tax-calculator': '2026-12-14',
   '/cgt-payment-deadlines-ireland': '2026-12-13',
