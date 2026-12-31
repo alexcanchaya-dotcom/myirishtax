@@ -135,7 +135,7 @@ export function deadlinesBlocks(s: CgtSchedule): Block[] {
     },
     {
       k: 'p',
-      t: 'Many funds and ETFs are not taxed under CGT. Gains on Irish-domiciled investment funds, and equivalent funds in other EU, EEA and OECD countries, are taxed through exit tax instead. That rate is 38% from 1 January 2026 ([Revenue eBrief 016/26](https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0162026.aspx)). Our [exit tax guide](/exit-tax-ireland) explains the 8-year deemed disposal rule.'
+      t: 'Many funds and ETFs are not taxed under CGT. Gains on Irish-domiciled investment funds, and equivalent funds in other EU, EEA and OECD countries, are taxed through exit tax instead. That rate is 38% in 2026 ([Revenue eBrief 016/26](https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0162026.aspx)) and 35% from 1 January 2027. Our [exit tax guide](/exit-tax-ireland) explains the 8-year deemed disposal rule.'
     },
     {
       k: 'h2',

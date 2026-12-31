@@ -46,7 +46,7 @@ export function cgtCalculatorFaq(s: CgtSchedule): FaqItem[] {
     },
     {
       q: 'Is tax on ETFs and funds the same as CGT?',
-      a: 'Usually not. Many funds and ETFs are taxed under exit tax instead: 38% from 1 January 2026, with a deemed disposal every 8 years. See the exit tax guide on this site.'
+      a: 'Usually not. Many funds and ETFs are taxed under exit tax instead: 38% in 2026, 35% from 1 January 2027, with a deemed disposal every 8 years. See the exit tax guide on this site.'
     }
   ];
 }

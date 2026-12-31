@@ -159,7 +159,7 @@ export default function EffectiveTaxRateIrelandPage() {
               <Link href="/exit-tax-ireland" className={link}>
                 Irish ETF &amp; fund exit tax guide
               </Link>{' '}
-              — how the 38% exit tax rate and 8-year deemed disposal work on funds.
+              — how exit tax (38% in 2026, 35% from 1 January 2027) and 8-year deemed disposal work on funds.
             </li>
             <li>
               <Link href="/capital-gains-tax-calculator" className={link}>
