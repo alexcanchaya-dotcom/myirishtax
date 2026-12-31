@@ -21,7 +21,7 @@ export const BUDGET_2027_FAQ: FaqItem[] = [
 ];
 
 /** Plain-text FAQ built only from what /second-income-form-12 already says (drives the visible FAQ and FAQPage JSON-LD). */
-export const SECOND_INCOME_FAQ: FaqItem[] = [
+const secondIncomeFaqItems: FaqItem[] = [
   {
     q: 'My rental profit is €6,000. Can I use Form 12?',
     a: 'No. Over €5,000 net, you must register for self-assessment and file a Form 11 through ROS.',
@@ -39,3 +39,11 @@ export const SECOND_INCOME_FAQ: FaqItem[] = [
     a: 'Form 12 and Form 11 for 2025 are due by 31 October 2026 (18 November 2026 if you pay and file Form 11 through ROS, with 2026 preliminary tax due at the same time). For refunds and extra credits, you have four years from the end of a tax year, so 2022 returns must be in by 31 December 2026.',
   },
 ];
+
+export const SECOND_INCOME_FAQ: FaqItem[] = secondIncomeFaqItems.map((item) => ({
+  ...item,
+  a: item.a.replace(
+    'Form 12 and Form 11 for 2025 are due by 31 October 2026 (18 November 2026 if you pay and file Form 11 through ROS, with 2026 preliminary tax due at the same time).',
+    'Form 12 and Form 11 for 2025 were due by 31 October 2026 (18 November 2026 for payment and filing of Form 11 through ROS, with 2026 preliminary tax due at the same time). The next standard filing date, for 2026 returns, is 31 October 2027.',
+  ),
+}));

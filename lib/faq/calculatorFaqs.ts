@@ -34,7 +34,7 @@ export const CONTRACTOR_FAQ: FaqItem[] = [
   },
   {
     q: 'When are preliminary tax and the tax return due?',
-    a: 'The 2025 return (Form 11) and 2026 preliminary tax are due by 31 October 2026. If you both pay and file on ROS, the date is 18 November 2026.',
+    a: 'The 2025 return (Form 11) and 2026 preliminary tax were due by 31 October 2026. For people who both paid and filed on ROS, the date was 18 November 2026. The next standard filing date, for 2026 returns and 2027 preliminary tax, is 31 October 2027.',
   },
   {
     q: 'How much preliminary tax do I pay?',

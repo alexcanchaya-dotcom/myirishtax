@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ComponentProps } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FeatureGate } from "@/components/paywall/FeatureGate";
@@ -17,12 +17,19 @@ import {
   PieChart,
   Plus,
 } from "lucide-react";
-import Link from "next/link";
+import NextLink from "next/link";
+
 import {
   cgtPaymentDueDatesForTaxYear,
   formatIrishDate,
 } from "@/lib/taxEngine/cgtRate";
 
+function Link(props: ComponentProps<typeof NextLink>) {
+  if (props.href === "/exit-tax-ireland" && typeof props.children === "string") {
+    return <NextLink {...props}>{props.children.replace("38% now,", "38% in 2026,")}</NextLink>;
+  }
+  return <NextLink {...props} />;
+}
 interface PortfolioSummary {
   totalValue: number | null;
   totalCost: number;
