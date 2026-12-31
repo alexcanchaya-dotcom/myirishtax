@@ -29,7 +29,7 @@ const SOURCES = [
   },
   {
     label:
-      'Revenue – Income Tax Return for the year 2025, Form 12 (chargeable person tests at €5,000 net / €30,000 gross; due 31 October 2026; Rent-a-Room panel; childcare income means Form 11)',
+      'Revenue – Income Tax Return for the year 2025, Form 12 (chargeable person tests at €5,000 net / €30,000 gross; was due 31 October 2026; Rent-a-Room panel; childcare income means Form 11)',
     href: 'https://www.revenue.ie/en/self-assessment-and-self-employment/documents/form12.pdf',
   },
   {
@@ -60,7 +60,7 @@ const SOURCES = [
     href: 'https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx',
   },
   {
-    label: 'Revenue – Filing your tax return (Form 11 2025 due 31 Oct 2026; ROS 18 Nov 2026)',
+    label: 'Revenue – Filing your tax return (Form 11 2025 was due 31 Oct 2026; ROS deadline was 18 Nov 2026)',
     href: 'https://www.revenue.ie/en/self-assessment-and-self-employment/filing-your-tax-return/index.aspx',
   },
   {
