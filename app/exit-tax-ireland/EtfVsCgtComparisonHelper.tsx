@@ -32,7 +32,7 @@ export default function EtfVsCgtComparisonHelper() {
       className="rounded-xl border border-line bg-white p-4 text-ink"
     >
       <h2 className="text-xl font-semibold text-ink">
-        ETF exit tax (38%) vs direct shares CGT (31% / 33%)
+        2026 gains: ETF exit tax (38%) vs direct shares CGT (31% / 33%)
       </h2>
       <p className="mt-2 text-sm text-ink-muted">
         Compare the tax on the same 2026 gain under each regime. Estimate only,
@@ -120,8 +120,8 @@ export default function EtfVsCgtComparisonHelper() {
       </p>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink-muted">
         <li>
-          €1,270 annual exemption: CGT only. Exit tax has no exemption, so the
-          ETF pays 38% from the first euro.
+          €1,270 annual exemption: CGT only. Exit tax has no exemption, so in this
+          2026 comparison the ETF pays 38% from the first euro.
         </li>
         <li>
           Capital losses: set against CGT gains only. They do not reduce exit

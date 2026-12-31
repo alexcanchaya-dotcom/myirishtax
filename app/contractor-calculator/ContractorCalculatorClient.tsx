@@ -114,7 +114,7 @@ export default function ContractorCalculatorPage() {
           the {formatTaxYearLabel(taxYear)}. Not for umbrella or limited company pay. Free to use — no account needed.
         </p>
         <p className="rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink">
-          <strong className="font-semibold">Deadline passed:</strong> your 2025 tax return (Form 11) and 2026 preliminary
+          <strong className="font-semibold">Tax deadlines:</strong> your 2025 tax return (Form 11) and 2026 preliminary
           tax were due by Saturday 31 October 2026. The extended date to pay and file on ROS was Wednesday 18 November
           2026. The next standard filing date, for 2026 returns and 2027 preliminary tax, is 31 October 2027.{' '}
           <a

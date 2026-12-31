@@ -140,7 +140,7 @@ export default function ExitTaxIrelandPage() {
           <ul className={list}>
             <li>Irish funds (ICAVs, investment companies and unit trusts): {now} → {next}.</li>
             <li>Life assurance policies with Irish life companies since 2001: {now} → {next}.</li>
-            <li>Equivalent EU, EEA and OECD funds, including ETFs taxed under that regime: {now} → {next}.</li>
+            <li>Equivalent EU, EEA and OECD funds (OECD countries need a double taxation agreement with Ireland), including ETFs taxed under that regime: {now} → {next}.</li>
             <li>Certain foreign life assurance policies: {now} → {next}.</li>
             <li>Not covered: personal portfolio funds and policies (PPIU / PPLAP), and companies.</li>
           </ul>
