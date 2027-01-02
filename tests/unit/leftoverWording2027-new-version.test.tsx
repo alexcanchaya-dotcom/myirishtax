@@ -11,7 +11,7 @@ import { Faq } from '@/components/Faq';
 import { PortfolioCgtDeadline, PreliminaryTaxLabel } from '@/components/DeadlineWording-new-version';
 import { TAKE_HOME_FAQ } from '@/lib/faq/calculatorFaqs';
 import { getDefaultTaxYear, listSupportedYears } from '@/lib/config/taxYearConfig';
-import { irishDayNewVersion } from '@/lib/deadlineWording-new-version';
+import { irishDayNewVersion, rentClaimDeadlineText } from '@/lib/deadlineWording-new-version';
 import { cgtPaymentDueDatesForTaxYear, formatIrishDate } from '@/lib/taxEngine/cgtRate';
 
 function portfolioText(taxYear: number): string {
@@ -111,8 +111,12 @@ describe('leftover deadline wording by Irish date (new version)', () => {
     );
 
     const rent = decode(renderToStaticMarkup(<RentTaxCreditClient />));
-    expect(rent).toContain('2022 claimDeadline: 31 December 2026' + (rentPassed ? ' (passed)' : ''));
-    if (!rentPassed) expect(rent).not.toContain('31 December 2026 (passed)');
+    expect(rent).toContain('2022 claimDeadline: 31 December 2026');
+    expect(rent).not.toContain('31 December 2026 (passed)');
+    expect(rentClaimDeadlineText('2022', '31 December 2026', irishDayNewVersion())).toBe(
+      'Deadline: 31 December 2026' + (rentPassed ? ' (passed)' : '')
+    );
+    expect(rentClaimDeadlineText('2023', '31 December 2027', irishDayNewVersion())).toBe('Deadline: 31 December 2027');
     expect(rent).toContain('2023 claimDeadline: 31 December 2027');
     expect(rent).not.toContain('31 December 2027 (passed)');
 

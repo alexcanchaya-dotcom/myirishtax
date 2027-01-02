@@ -51,9 +51,11 @@ export function PortfolioCgtDeadline({
 
 export function RentClaimDeadline({ year, deadline }: { year: string; deadline: string }) {
   const { day, phase } = useIrishDay();
+  // Keep prebuilt rent credit HTML independent of the build date; mark the row after the browser loads it.
+  const text = phase === 'server' ? 'Deadline: ' + deadline : rentClaimDeadlineText(year, deadline, day);
   return (
-    <span key={phase} className="text-orange-700 font-semibold" suppressHydrationWarning>
-      {rentClaimDeadlineText(year, deadline, day)}
+    <span className="text-orange-700 font-semibold">
+      {text}
     </span>
   );
 }
