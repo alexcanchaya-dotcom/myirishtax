@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import {
   irishDayNewVersion,
-  portfolioDeadlineText,
   preliminaryTaxLabels,
   rentClaimDeadlineText,
 } from '@/lib/deadlineWording-new-version';
@@ -30,9 +29,24 @@ export function PreliminaryTaxLabel({ dueDate, part }: { dueDate: string; part: 
   return <span key={phase} suppressHydrationWarning>{preliminaryTaxLabels(dueDate, day)[part]}</span>;
 }
 
-export function PortfolioCgtDeadline({ taxYear }: { taxYear: number }) {
+export function PortfolioCgtDeadline({
+  taxYear,
+  due,
+  labels,
+}: {
+  taxYear: number;
+  due: { janToNov: string; december: string };
+  labels: { janToNov: string; december: string };
+}) {
   const { day, phase } = useIrishDay();
-  return <span key={phase} suppressHydrationWarning>{portfolioDeadlineText(taxYear, day)}</span>;
+  const first = day > due.janToNov ? 'was due' : 'is due';
+  const second = day > due.december ? 'was due' : 'is due';
+  return (
+    <span key={phase} suppressHydrationWarning>
+      {'CGT on disposals from 1 January to 30 November ' + taxYear + ' ' + first + ' by ' + labels.janToNov + '. ' +
+        'CGT on December ' + taxYear + ' disposals ' + second + ' by ' + labels.december + '.'}
+    </span>
+  );
 }
 
 export function RentClaimDeadline({ year, deadline }: { year: string; deadline: string }) {

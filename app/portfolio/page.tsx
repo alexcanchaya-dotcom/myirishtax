@@ -20,6 +20,10 @@ import {
   Plus,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  cgtPaymentDueDatesForTaxYear,
+  formatIrishDate,
+} from "@/lib/taxEngine/cgtRate";
 
 interface PortfolioSummary {
   totalValue: number | null;
@@ -43,8 +47,16 @@ interface Holding {
   gainPercent: number | null;
 }
 
+/** Revenue: 1 Jan to 30 Nov disposals are paid by 15 Dec the same year; December disposals by 31 Jan the next year. */
 function cgtDeadlineText(taxYear: number) {
-  return <PortfolioCgtDeadline taxYear={taxYear} />;
+  const due = cgtPaymentDueDatesForTaxYear(taxYear);
+  return (
+    <PortfolioCgtDeadline
+      taxYear={taxYear}
+      due={due}
+      labels={{ janToNov: formatIrishDate(due.janToNov), december: formatIrishDate(due.december) }}
+    />
+  );
 }
 
 export default function PortfolioPage() {

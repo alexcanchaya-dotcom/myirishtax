@@ -1,6 +1,4 @@
 // New version: date wording for deadlines. The deadline day itself is still due; only later Irish days are past.
-import { cgtPaymentDueDatesForTaxYear, formatIrishDate } from './taxEngine/cgtRate';
-
 export function irishDayNewVersion(now: Date = new Date()): string {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Dublin',
@@ -18,16 +16,6 @@ export function preliminaryTaxLabels(dueDate: string, today: string) {
   return passed
     ? { heading: 'Preliminary Tax', date: 'Was due: ' + dueDate }
     : { heading: 'Preliminary Tax Due', date: 'Due: ' + dueDate };
-}
-
-export function portfolioDeadlineText(taxYear: number, today: string): string {
-  const due = cgtPaymentDueDatesForTaxYear(taxYear);
-  const first = today > due.janToNov ? 'was due' : 'is due';
-  const second = today > due.december ? 'was due' : 'is due';
-  return (
-    'CGT on disposals from 1 January to 30 November ' + taxYear + ' ' + first + ' by ' + formatIrishDate(due.janToNov) + '. ' +
-    'CGT on December ' + taxYear + ' disposals ' + second + ' by ' + formatIrishDate(due.december) + '.'
-  );
 }
 
 export function portfolioYears(currentYear: number, selectedYear: number): number[] {

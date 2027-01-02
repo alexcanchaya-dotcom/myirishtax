@@ -12,6 +12,18 @@ import { PortfolioCgtDeadline, PreliminaryTaxLabel } from '@/components/Deadline
 import { TAKE_HOME_FAQ } from '@/lib/faq/calculatorFaqs';
 import { getDefaultTaxYear, listSupportedYears } from '@/lib/config/taxYearConfig';
 import { irishDayNewVersion } from '@/lib/deadlineWording-new-version';
+import { cgtPaymentDueDatesForTaxYear, formatIrishDate } from '@/lib/taxEngine/cgtRate';
+
+function portfolioText(taxYear: number): string {
+  const due = cgtPaymentDueDatesForTaxYear(taxYear);
+  return renderToStaticMarkup(
+    <PortfolioCgtDeadline
+      taxYear={taxYear}
+      due={due}
+      labels={{ janToNov: formatIrishDate(due.janToNov), december: formatIrishDate(due.december) }}
+    />
+  );
+}
 import { calculateContractorTax } from '@/lib/taxEngine/contractorCalculator';
 import { IRISH_SIA_RULES } from '@/lib/irishIsa';
 
@@ -89,11 +101,11 @@ describe('leftover deadline wording by Irish date (new version)', () => {
     jest.setSystemTime(new Date(at));
     expect(irishDayNewVersion()).toBe(at.slice(0, 10));
 
-    const cgt = decode(renderToStaticMarkup(<PortfolioCgtDeadline taxYear={2026} />));
+    const cgt = decode(portfolioText(2026));
     expect(cgt).toContain('CGT on disposals from 1 January to 30 November 2026 was due by 15 December 2026.');
     expect(cgt).toContain('CGT on December 2026 disposals ' + (decemberPassed ? 'was due' : 'is due') + ' by 31 January 2027.');
 
-    const future = decode(renderToStaticMarkup(<PortfolioCgtDeadline taxYear={2027} />));
+    const future = decode(portfolioText(2027));
     expect(future).toBe(
       'CGT on disposals from 1 January to 30 November 2027 is due by 15 December 2027. CGT on December 2027 disposals is due by 31 January 2028.'
     );
@@ -122,9 +134,9 @@ describe('leftover deadline wording by Irish date (new version)', () => {
     expect(decode(renderToStaticMarkup(<PreliminaryTaxLabel dueDate="October 31, 2026" part="date" />))).toBe('Was due: October 31, 2026');
 
     jest.setSystemTime(new Date('2026-12-15T12:00:00Z'));
-    expect(decode(renderToStaticMarkup(<PortfolioCgtDeadline taxYear={2026} />))).toContain('30 November 2026 is due by 15 December 2026');
+    expect(decode(portfolioText(2026))).toContain('30 November 2026 is due by 15 December 2026');
     jest.setSystemTime(new Date('2026-12-16T00:00:00Z'));
-    expect(decode(renderToStaticMarkup(<PortfolioCgtDeadline taxYear={2026} />))).toContain('30 November 2026 was due by 15 December 2026');
+    expect(decode(portfolioText(2026))).toContain('30 November 2026 was due by 15 December 2026');
   });
 
   it('uses Irish summer time', () => {
