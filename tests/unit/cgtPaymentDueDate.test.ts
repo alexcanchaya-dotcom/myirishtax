@@ -74,7 +74,8 @@ describe('/portfolio deadline text', () => {
   it('uses the shared deadline helper for the selected tax year', () => {
     expect(page).toContain('cgtPaymentDueDatesForTaxYear(taxYear)');
     expect(page).toContain('{cgtDeadlineText(selectedYear)}');
-    expect(page).toContain('December \${taxYear} disposals is due by \${formatIrishDate(due.december)}');
+    expect(page).toContain('formatIrishDate(due.december)');
+    expect(page).toContain('<PortfolioCgtDeadline');
   });
 
   it('does not hardcode a CGT rate', () => {

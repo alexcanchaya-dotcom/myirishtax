@@ -1,4 +1,6 @@
 import type { FaqItem } from '@/components/Faq';
+import { getDefaultTaxYear } from '@/lib/config/taxYearConfig';
+import { otherCalculatorYearsText } from '@/lib/calculatorYearsText-new-version';
 
 // Every answer here is shown on the page (the Faq component renders it) and matches the engine and the
 // sources quoted in the PRs: Revenue tax relief charts, gov.ie PRSI pages, Revenue eBrief 034/26,
@@ -7,7 +9,7 @@ import type { FaqItem } from '@/components/Faq';
 export const TAKE_HOME_FAQ: FaqItem[] = [
   {
     q: 'Which tax year does it use?',
-    a: 'The 2026 tax year by default. You can switch to 2025, 2024 or 2023 in the Tax year box.',
+    a: 'The ' + getDefaultTaxYear() + ' tax year by default. You can switch to ' + otherCalculatorYearsText('or') + ' in the Tax year box.',
   },
   {
     q: 'Why did my pay go down in October 2026?',

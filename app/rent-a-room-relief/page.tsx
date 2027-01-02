@@ -9,7 +9,7 @@ import { pageMeta } from '@/lib/pageMeta';
 export const metadata = pageMeta({
   title: 'Rent-a-Room Relief checker: is your lodger income tax-free? | MyIrishTax',
   description:
-    'Check whether income from letting a room in your home is tax-free under Rent-a-Room Relief: the €14,000 limit, what counts, who is excluded and how to claim. Estimate only; not financial or tax advice.',
+    'Check whether income from letting a room in your home is tax-free under Rent-a-Room Relief: the limits (€14,000 in 2026, €16,000 from 2027), what counts, who is excluded and how to claim. Estimate only; not financial or tax advice.',
   path: '/rent-a-room-relief',
 });
 
@@ -37,8 +37,8 @@ export default function RentARoomReliefPage() {
           <h2 className={h2}>How it works</h2>
           <ul className={list}>
             <li>
-              If you let a room in your home and the gross income is <strong className="text-ink">€14,000 or less</strong> in
-              the year, you pay no income tax, USC or PRSI on it.
+              If you let a room in your home and the gross income for the year is <strong className="text-ink">€14,000 or less in
+              2026, or €16,000 or less from 2027</strong>, you pay no income tax, USC or PRSI on it.
             </li>
             <li>The limit is on gross income, before expenses, and includes charges for meals, laundry and the like.</li>
             <li>Go over the limit and the whole amount is taxed, not just the part over.</li>

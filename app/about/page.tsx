@@ -1,6 +1,8 @@
 import { PageHeader } from '@/components/PageHeader';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/pageMeta';
+import { getDefaultTaxYear } from '@/lib/config/taxYearConfig';
+import { otherCalculatorYearsText } from '@/lib/calculatorYearsText-new-version';
 
 export const metadata = pageMeta({
   title: 'About MyIrishTax',
@@ -29,7 +31,7 @@ export default function AboutPage() {
         <section>
           <h2 className="text-xl font-semibold text-ink">How the numbers are treated</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
-            <li>PAYE, USC and PRSI use the 2026 tax year figures in our rate book (2025 is still available).</li>
+            <li>PAYE, USC and PRSI use the {getDefaultTaxYear()} tax year figures in our rate book ({otherCalculatorYearsText('and')} are also available).</li>
             <li>Results are estimates, not a Revenue assessment.</li>
             <li>
               The free PAYE estimate is worked out in your browser. Some other tools send the

@@ -102,7 +102,7 @@ export default function IrishIsaCalculator() {
             onChange={(e) => setEtfRate(e.target.value)}
           >
             <option value={String(IRISH_SIA_RULES.etfExitTax2027Bill)}>
-              35% — Finance (No. 2) Bill 2026 (from 1 Jan 2027)
+              35% — Finance (No. 2) Act 2026 (from 1 Jan 2027)
             </option>
             <option value={String(IRISH_SIA_RULES.etfExitTax2026)}>
               38% — Enacted 2026 rate
@@ -118,7 +118,7 @@ export default function IrishIsaCalculator() {
             onChange={(e) => setCgtRate(e.target.value)}
           >
             <option value={String(IRISH_SIA_RULES.cgtRateFromOct2026)}>
-              31% — From 7 Oct 2026 (Finance (No. 2) Bill 2026)
+              31% — From 7 Oct 2026 (Finance (No. 2) Act 2026)
             </option>
             <option value={String(IRISH_SIA_RULES.cgtRatePreOct2026)}>
               33% — Pre-7 Oct 2026 enacted rate
@@ -156,7 +156,7 @@ export default function IrishIsaCalculator() {
           }`}
         >
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
-            Bill 2026 · Launches 1 Jul 2027
+            Finance (No. 2) Act 2026 · Launches 1 Jul 2027
           </p>
           <h3 className="mt-1 font-semibold text-ink">New Investment Account (SIA)</h3>
           <p className="mt-2 text-2xl font-semibold text-ink">{eur(result.sia.finalNetValue)}</p>
@@ -271,7 +271,7 @@ export default function IrishIsaCalculator() {
 
       <p className="mt-3 text-xs text-ink-muted">
         Model notes: Investment Account annual 1% tax above €50,000 is approximated from average
-        start-of-year and end-of-year value (Finance (No. 2) Bill 2026 uses the average of daily
+        start-of-year and end-of-year value (Finance (No. 2) Act 2026 uses the average of daily
         values). Excludes provider fees, inflation, and dividend withholding taxes. Estimate only,
         not tax advice.
       </p>
