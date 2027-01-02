@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { CalculatorInput } from '@/components/CalculatorInput';
 import { SelectField } from '@/components/SelectField';
 import { Home, Info, CheckCircle, Calendar, ArrowRight } from 'lucide-react';
+import { RentClaimDeadline } from '@/components/DeadlineWording-new-version';
 import { PageHeader } from '@/components/PageHeader';
 import { TaxDisclaimer } from '@/components/TaxDisclaimer';
 import { HowToClaimSection } from '@/components/rent/HowToClaimSection';
@@ -338,7 +339,7 @@ export default function RentTaxCreditPage() {
                 ].map(({ year, deadline }) => (
                   <div key={year} className="flex justify-between border-b border-orange-200 pb-1">
                     <span className="font-medium">{year} claim</span>
-                    <span className="text-orange-700 font-semibold">Deadline: {deadline}</span>
+                    <RentClaimDeadline year={year} deadline={deadline} />
                   </div>
                 ))}
                 <p className="text-xs text-gray-500 pt-1">

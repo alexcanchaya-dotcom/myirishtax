@@ -56,7 +56,7 @@ const CALCULATORS: { key: CalculatorKey; href: string; label: string; blurb: str
     key: 'rent-a-room',
     href: '/rent-a-room-relief',
     label: 'Rent-a-room relief',
-    blurb: 'Tax-free rent from a room in your home, up to €14,000.',
+    blurb: 'Tax-free rent from a room in your home, up to €14,000 in 2026, €16,000 from 2027.',
   },
   {
     key: 'marginal-rate',

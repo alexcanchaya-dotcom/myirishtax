@@ -23,6 +23,7 @@ import { TrustStrip } from '@/components/TrustStrip';
 import { GOV_PRSI_CLASS_S, REVENUE_RATES } from '@/lib/config/siteRates';
 import { Faq, WebAppJsonLd } from '@/components/Faq';
 import { CONTRACTOR_FAQ } from '@/lib/faq/calculatorFaqs';
+import { PreliminaryTaxLabel } from '@/components/DeadlineWording-new-version';
 
 // Class S logic isn't part of the Budget 2027 work, so the contractor tool stays on 2026 and earlier.
 const years = listSupportedYears().filter((y) => y <= 2026);
@@ -365,13 +366,13 @@ export default function ContractorCalculatorPage() {
               {result.preliminaryTax && (
                 <div className="rounded-xl border border-yellow-200 bg-yellow-50 p-6 shadow-sm">
                   <h3 className="font-semibold text-gray-900 mb-2">
-                    Preliminary Tax Due
+                    <PreliminaryTaxLabel dueDate={result.preliminaryTax.dueDate} part="heading" />
                   </h3>
                   <div className="text-2xl font-bold text-yellow-900 mb-2">
                     {euro(result.preliminaryTax.amount)}
                   </div>
                   <p className="text-sm text-yellow-800">
-                    Due: {result.preliminaryTax.dueDate}
+                    <PreliminaryTaxLabel dueDate={result.preliminaryTax.dueDate} part="date" />
                   </p>
                   <p className="text-xs text-yellow-700 mt-2">
                     Based on {result.preliminaryTax.method === 'current_year' ? '90% of current year' : '100% of previous year'}

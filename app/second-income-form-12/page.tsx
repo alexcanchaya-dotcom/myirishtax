@@ -46,7 +46,7 @@ const SOURCES = [
     href: 'https://www.revenue.ie/en/property/rental-income/irish-rental-income/how-do-you-declare-your-rental-income.aspx',
   },
   {
-    label: 'Revenue – Rent-a-Room Relief (€14,000 limit, whole amount taxed if over)',
+    label: 'Revenue – Rent-a-Room Relief (€14,000 limit in 2026, €16,000 from 2027, whole amount taxed if over)',
     href: 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/land-and-property/rent-a-room-relief/index.aspx',
   },
   {
@@ -162,7 +162,7 @@ export default function SecondIncomeForm12Page() {
             <div>
               <p className="font-semibold text-ink">Renting a room in your home.</p>
               <p>
-                Rent-a-Room Relief can make this income tax-free if it is €14,000 or less a year (
+                Rent-a-Room Relief can make this income tax-free if it is €14,000 or less in 2026, or €16,000 or less from 2027 (
                 <Link href="/rent-a-room-relief" className={link}>
                   check yours
                 </Link>

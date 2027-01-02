@@ -113,7 +113,7 @@ export default function SavingsAndInvestmentAccountIrelandPage() {
               <thead>
                 <tr className="border-b border-line text-ink">
                   <th className="py-2 pr-4 font-semibold">Feature</th>
-                  <th className="py-2 font-semibold">Finance (No. 2) Bill 2026 rule</th>
+                  <th className="py-2 font-semibold">Finance (No. 2) Act 2026 rule</th>
                 </tr>
               </thead>
               <tbody>

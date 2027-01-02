@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FeatureGate } from "@/components/paywall/FeatureGate";
+import { PortfolioCgtDeadline } from "@/components/DeadlineWording-new-version";
+import { irishDayNewVersion, portfolioYears } from "@/lib/deadlineWording-new-version";
 import type { PortfolioSummaryResult } from "@/lib/portfolio/summary";
 import {
   TrendingUp,
@@ -18,10 +20,6 @@ import {
   Plus,
 } from "lucide-react";
 import Link from "next/link";
-import {
-  cgtPaymentDueDatesForTaxYear,
-  formatIrishDate,
-} from "@/lib/taxEngine/cgtRate";
 
 interface PortfolioSummary {
   totalValue: number | null;
@@ -45,13 +43,8 @@ interface Holding {
   gainPercent: number | null;
 }
 
-/** Revenue: 1 Jan to 30 Nov disposals are paid by 15 Dec the same year; December disposals by 31 Jan the next year. */
-function cgtDeadlineText(taxYear: number): string {
-  const due = cgtPaymentDueDatesForTaxYear(taxYear);
-  return (
-    `CGT on disposals from 1 January to 30 November ${taxYear} is due by ${formatIrishDate(due.janToNov)}. ` +
-    `CGT on December ${taxYear} disposals is due by ${formatIrishDate(due.december)}.`
-  );
+function cgtDeadlineText(taxYear: number) {
+  return <PortfolioCgtDeadline taxYear={taxYear} />;
 }
 
 export default function PortfolioPage() {
@@ -242,7 +235,7 @@ export default function PortfolioPage() {
               onChange={(e) => setSelectedYear(Number(e.target.value))}
               className="border border-gray-300 rounded-lg px-3 py-2"
             >
-              {[2024, 2025, 2026].map((year) => (
+              {portfolioYears(Number(irishDayNewVersion().slice(0, 4)), selectedYear).map((year) => (
                 <option key={year} value={year}>
                   {year}
                 </option>
